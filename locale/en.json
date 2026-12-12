@@ -1,203 +1,322 @@
 {
   "meta": {
-    "title": "Resources & prompts",
-    "description": "Manage your resource library and saved prompt in one place."
+    "title": "Context Hub",
+    "description": "Compression, memory, and context insight in one plugin: SQLite-backed recall, auto-extraction, an optional 8-section compactor, and a status and governance panel."
   },
-  "context-hub": {
-    "title": "Resources & prompts",
-    "resources": "Resource library",
-    "prompts": "Prompts"
+  "commands": {
+    "help": {
+      "description": "Show context hub commands",
+      "usage": "/context-hub <command> [args]",
+      "examples": "Examples"
+    },
+    "status": {
+      "description": "Show context pressure, folded regions, memory composition",
+      "title": "📊 Context Hub Status",
+      "sections": {
+        "contextPressure": "Context Pressure",
+        "memoryStats": "Memory Statistics",
+        "compactionStats": "Compaction Statistics",
+        "recallStats": "Recall Statistics"
+      }
+    },
+    "doctor": {
+      "description": "Check FTS5, vector, rewrite, rerank, compactor and watermark",
+      "title": "🩺 Capability Check",
+      "sections": {
+        "fts5": "FTS5 Full-text Search",
+        "vector": "Vector Recall",
+        "rewrite": "Query Rewrite",
+        "rerank": "Rerank",
+        "compactor": "Compactor",
+        "watermark": "Watermark"
+      }
+    },
+    "probe": {
+      "description": "Search probe: check memory recall quality",
+      "title": "🧪 Search Probe",
+      "hitRate": "Hit Rate",
+      "sampleSize": "Sample Size",
+      "confidenceInterval": "Confidence Interval"
+    },
+    "explain": {
+      "description": "Recall debug: show keyword scoring details",
+      "title": "🔍 Recall Debug",
+      "query": "Query",
+      "budget": "Recall Budget",
+      "candidates": "Candidate Memories",
+      "notSelected": "Not Selected Reason"
+    },
+    "history": {
+      "description": "Search history messages (including folded regions)",
+      "title": "📜 History Messages",
+      "query": "Query Keywords",
+      "limit": "Max Results",
+      "noResults": "No matching messages found"
+    },
+    "log": {
+      "description": "View observation event timeline",
+      "title": "📅 Event Timeline",
+      "events": "Events",
+      "recall": "Recall",
+      "extract": "Extract",
+      "compact": "Compact"
+    },
+    "remember": {
+      "description": "Write to long-term memory",
+      "title": "💾 Memory Saved",
+      "kind": "Kind",
+      "scope": "Scope",
+      "tags": "Tags"
+    },
+    "search": {
+      "description": "Search long-term memory",
+      "title": "🔎 Memory Search",
+      "query": "Query",
+      "results": "Search Results",
+      "noResults": "No relevant memories found"
+    },
+    "compact": {
+      "description": "Manually trigger compaction",
+      "title": "📦 Compaction Complete",
+      "compressed": "Compressed Region",
+      "tokens": "Tokens Saved",
+      "chars": "Characters"
+    },
+    "unfold": {
+      "description": "Expand compressed summary",
+      "title": "📤 Expanded",
+      "steps": "Steps Expanded",
+      "chars": "Characters"
+    },
+    "exportJsonl": {
+      "description": "Export memories as JSONL format",
+      "title": "📤 Export Complete",
+      "output": "Output File",
+      "count": "Exported Count",
+      "scope": "Scope"
+    },
+    "importJsonl": {
+      "description": "Import JSONL memory file",
+      "title": "📥 Import Complete",
+      "input": "Input File",
+      "imported": "Imported Count",
+      "duplicates": "Duplicates Skipped",
+      "errors": "Error Count"
+    },
+    "graph": {
+      "description": "Show memory relationship graph",
+      "title": "🕸️ Memory Graph",
+      "memory": "Memory",
+      "relations": "Relations",
+      "maxDepth": "Max Depth",
+      "maxNodes": "Max Nodes"
+    },
+    "timeline": {
+      "description": "Show memory timeline",
+      "title": "📅 Memory Timeline",
+      "scope": "Scope",
+      "date": "Date",
+      "memory": "Memory"
+    },
+    "conflicts": {
+      "description": "Show conflict chain",
+      "title": "⚠️ Conflict Chain",
+      "memory": "Memory",
+      "supersededBy": "Superseded By",
+      "supersedes": "Supersedes",
+      "chainLength": "Chain Length"
+    },
+    "config": {
+      "description": "View or modify configuration",
+      "title": "⚙️ Configuration",
+      "key": "Key",
+      "value": "Value",
+      "updated": "Updated",
+      "invalid": "Invalid Config"
+    },
+    "stats": {
+      "description": "Show memory statistics",
+      "title": "📊 Statistics",
+      "total": "Total",
+      "byKind": "By Kind",
+      "byScope": "By Scope",
+      "byStatus": "By Status"
+    },
+    "clean": {
+      "description": "Clean expired memories",
+      "title": "🧹 Cleanup Complete",
+      "archived": "Archived Count",
+      "deleted": "Deleted Count"
+    },
+    "locale": {
+      "description": "Set or view language",
+      "title": "🌐 Language Settings",
+      "current": "Current Language",
+      "available": "Available Languages",
+      "switched": "Switched",
+      "unsupported": "Unsupported Language"
+    }
   },
-  "resource-library": {
-    "title": "Resource library",
-    "add": "Add",
-    "edit": "Edit resource",
-    "addNew": "Add resource",
-    "chooseFileOrFolder": "Choose file or folder",
-    "name": "Resource name",
-    "namePlaceholder": "e.g. API documentation",
-    "path": "Path",
-    "pathPlaceholder": "Enter a file or folder path",
-    "type": "Type",
-    "file": "File",
-    "folder": "Folder",
-    "mode": "Read mode",
-    "auto": "Every AI request",
-    "trigger": "Keyword trigger",
-    "autoDescription": "Auto read (every AI request)",
-    "triggerDescription": "Keyword trigger (matching questions only)",
-    "keywords": "Trigger keywords (commas or new lines)",
-    "keywordsPlaceholder": "API, interface, documentation",
-    "keywordsLabel": "Keywords",
-    "include": "Include patterns (one per line)",
-    "includePlaceholder": "*.md\n*.txt",
-    "exclude": "Excluded names (one per line)",
-    "excludePlaceholder": "node_modules\n.git",
-    "recursive": "Read subfolders recursively",
-    "maxChars": "Maximum characters per resource",
-    "note": "Note (optional)",
-    "notePlaceholder": "What this resource is used for",
-    "save": "Save",
-    "saving": "Saving…",
+  "panel": {
+    "title": "Context Hub Panel",
+    "tabs": {
+      "status": "Status",
+      "memory": "Memory",
+      "recall": "Recall",
+      "compaction": "Compaction",
+      "settings": "Settings"
+    },
+    "sections": {
+      "contextPressure": {
+        "title": "Context Pressure",
+        "tokens": "Token Usage",
+        "turns": "Conversation Turns",
+        "compression": "Compression Ratio"
+      },
+      "memoryOverview": {
+        "title": "Memory Overview",
+        "total": "Total",
+        "session": "Session",
+        "project": "Project",
+        "global": "Global"
+      },
+      "recallMetrics": {
+        "title": "Recall Metrics",
+        "hitRate": "Hit Rate",
+        "avgLatency": "Avg Latency",
+        "timeoutRate": "Timeout Rate"
+      },
+      "compactionMetrics": {
+        "title": "Compaction Metrics",
+        "totalCompressions": "Total Compressions",
+        "avgCompression": "Avg Compression",
+        "lastCompact": "Last Compact"
+      }
+    },
+    "actions": {
+      "refresh": "Refresh",
+      "export": "Export",
+      "settings": "Settings",
+      "help": "Help"
+    }
+  },
+  "errors": {
+    "database": "Database error: {error}",
+    "query": "Query error: {error}",
+    "timeout": "Operation timeout",
+    "notFound": "Not found: {item}",
+    "invalidConfig": "Invalid config: {key}",
+    "permission": "Insufficient permission",
+    "memory": "Out of memory",
+    "network": "Network error",
+    "unknown": "Unknown error"
+  },
+  "validation": {
+    "required": "Required field",
+    "invalidFormat": "Invalid format",
+    "outOfRange": "Out of range",
+    "tooShort": "Too short",
+    "tooLong": "Too long",
+    "duplicate": "Already exists"
+  },
+  "common": {
+    "yes": "Yes",
+    "no": "No",
+    "ok": "OK",
     "cancel": "Cancel",
-    "delete": "Delete",
-    "deleteConfirm": "Delete this resource?",
-    "empty": "No resources yet. Add one file or folder to get started.",
-    "firstStepsTitle": "Get started with your first resource",
-    "firstStepsBody": "Add the file or folder the AI should refer to. Choose when it is read, then save. You can start with the defaults.",
-    "stepAddResource": "1. Add a file or folder",
-    "stepChooseRead": "2. Choose when it is read",
-    "stepSaveResource": "3. Save",
-    "advancedOptions": "Advanced options",
-    "advancedTools": "Advanced tools",
-    "advancedHelp": "Optional: control file filters, reading size, and test a sample question.",
-    "readModeHelp": "Every AI request is simplest. Choose keyword trigger to read only when a question contains one of your keywords.",
-    "choosePathHelp": "Choose one file, or a folder to include matching files.",
-    "noResourcesYet": "Add a file or folder to give the AI trusted reference material.",
-    "libraryPaused": "The whole library is paused. Enable it below to include resources in AI requests.",
-    "savedSettingsStatus": "Library settings saved.",
-    "defaultModeHelp": "Recommended for most people: read this resource before every AI request.",
-    "pathRequired": "Enter a resource path.",
-    "nameRequired": "Enter a resource name.",
-    "maxCharsInvalid": "Enter a whole number from 200 to 200000.",
-    "loading": "Loading…",
-    "retry": "Retry",
-    "saved": "Saved.",
-    "loadFailed": "Could not load the library.",
-    "saveFailed": "Could not save. Your draft has been kept.",
-    "operationError": "{action} {message}",
-    "invalidResponse": "The server returned an invalid response (HTTP {status}).",
-    "requestFailed": "Request failed (HTTP {status}).",
-    "checking": "Checking…",
-    "check": "Check files",
-    "checkFailed": "Could not check files.",
-    "fileSummary": "Files: {count} · Mode: {mode}",
-    "enabledResource": "Enable {name}",
-    "basic": "Basic information",
-    "choosePath": "Choose path",
-    "preview": "Preview",
-    "browse": "Browse",
-    "browsing": "Browsing…",
-    "browsePlaceholder": "Enter a path and press Enter",
-    "browseFailed": "Could not browse this path.",
-    "parent": "Up one folder",
-    "roots": "Drives and home folder",
-    "useFolder": "Use this folder",
-    "useFile": "Use this file",
-    "selectedPath": "Selected {kind}: {path}",
-    "noEntries": "This folder is empty.",
-    "generatePreview": "Generate preview",
-    "generating": "Generating…",
-    "previewFailed": "Could not generate a preview.",
-    "previewSummary": "{chars} characters",
-    "truncated": "Content was truncated to its character limit.",
-    "noPreview": "No readable content.",
-    "settings": "Library settings",
-    "enabled": "Enable the library",
-    "maxTotalChars": "Maximum total characters per AI request",
-    "totalInvalid": "Enter a whole number from 500 to 400000.",
-    "saveSettings": "Save settings",
-    "testTitle": "Test a question",
-    "testHelp": "Tests the saved library settings and resources. Save changes before testing.",
-    "question": "Question",
-    "questionPlaceholder": "Enter a question to check which resources would be read",
-    "test": "Test injection",
-    "testing": "Testing…",
-    "testFailed": "Could not test this question.",
-    "testResult": "Injection preview ({chars} characters)",
-    "noInjection": "No resources would be injected.",
-    "reasonAlways": "Every AI request",
-    "reasonKeyword": "Keyword matched",
-    "reasonSkip": "No keyword matched",
-    "reasonDisabled": "Disabled",
-    "reasonEmpty": "No matching files",
-    "reasonBudget": "Character budget exhausted",
-    "reasonNoText": "No readable text",
-    "reasonOk": "Ready",
-    "reasonUnknown": "Unavailable"
-  },
-  "prompt-manager": {
-    "title": "Prompt manager",
-    "description": "Manage one prompt for this profile. Saved changes apply to all subsequent AI requests in this profile.",
-    "enabled": "Enable this prompt",
-    "enableHelp": "Turning this off keeps the saved text. Save to apply changes.",
-    "editor": "Prompt text",
-    "placeholder": "Enter your prompt here, or import a UTF-8 TXT or Markdown file.",
-    "import": "Import TXT or MD",
-    "importHelp": "UTF-8 .txt or .md only, up to 1 MiB. Import replaces the draft; save to apply it. 1 MiB is the storage limit; using the full prompt depends on the model’s context window.",
-    "importing": "Importing…",
-    "manual": "Manual input",
-    "source": "Source: {name}",
-    "bytes": "{bytes} / {limit} bytes (UTF-8)",
-    "limit": "The prompt exceeds 1 MiB. Shorten it before saving.",
-    "invalidType": "Choose a .txt or .md file.",
-    "invalidName": "The file must have a simple file name without path separators.",
-    "fileTooLarge": "This file exceeds 1 MiB. Choose a smaller file.",
-    "invalidUtf8": "This file is not valid UTF-8. Save it as UTF-8 and import it again.",
-    "importFailed": "Could not read this file. Your draft has been kept.",
-    "imported": "File imported into the draft. Save to apply it.",
     "save": "Save",
-    "saving": "Saving…",
-    "saved": "Saved.",
-    "unchanged": "No unsaved changes",
-    "unsaved": "Unsaved changes",
-    "reload": "Reload saved prompt",
-    "reloading": "Reloading…",
-    "retry": "Retry",
-    "loading": "Loading…",
-    "loadFailed": "Could not load the saved prompt.",
-    "saveFailed": "Could not save. Your draft has been kept.",
-    "conflict": "The saved prompt changed in another window. Your draft has been kept. Copy any text you want to keep, then reload the saved prompt and apply your changes again.",
-    "reloadConfirm": "Replace the current draft with the saved prompt? Unsaved changes will be lost.",
-    "importConfirm": "Replace the current unsaved draft with this file?",
-    "reloaded": "Saved prompt reloaded.",
-    "invalidResponse": "The server returned an invalid response.",
-    "requestFailed": "Request failed (HTTP {status}).",
-    "networkFailed": "Could not connect to the server.",
-    "details": "{action} {message}",
-    "empty": "The prompt is empty. No prompt text will be added until you enter and save some text.",
-    "snapshotsTitle": "Prompt snapshots",
-    "snapshotHelp": "Keep a named copy of the prompt that is saved now. Save edits above first if you want them in the copy.",
-    "firstStepsTitle": "Use a prompt in three steps",
-    "firstStepsBody": "Write or import your prompt, save your changes, then enable it and save again to apply it. You can keep snapshots before making changes.",
-    "stepWritePrompt": "1. Write or import",
-    "stepSavePrompt": "2. Save",
-    "stepEnablePrompt": "3. Turn it on and save again",
-    "snapshotSectionHelp": "A snapshot is a saved checkpoint. Preview it before restoring; restore replaces the current saved prompt.",
-    "savedEnabledStatus": "After you save, this enabled prompt is added to future AI requests.",
-    "savedDisabledStatus": "After you save, this prompt stays stored but is not added to AI requests.",
-    "snapshotDraftHelp": "You have unsaved changes. Creating a snapshot keeps this draft and captures only the previously saved prompt.",
-    "snapshotName": "Snapshot name",
-    "snapshotNamePlaceholder": "e.g. Writing assistant",
-    "snapshotNameHelp": "Use 1–80 characters; control characters are not allowed.",
-    "snapshotNameInvalid": "Enter a name with 1–80 characters and no control characters.",
-    "snapshotCreate": "Snapshot saved prompt",
-    "snapshotCreating": "Creating snapshot…",
-    "snapshotCreated": "Snapshot created from the saved prompt. Your draft is unchanged.",
-    "snapshotCreateFailed": "Could not create the snapshot. Your draft has been kept.",
-    "snapshotCount": "{count} / {max} snapshots",
-    "snapshotLimit": "The snapshot limit has been reached. Existing snapshots can still be previewed and restored.",
-    "snapshotsRefresh": "Refresh snapshots",
-    "snapshotsLoading": "Loading snapshots…",
-    "snapshotsLoadFailed": "Could not load snapshots.",
-    "snapshotsEmpty": "No snapshots yet. Name the saved prompt to keep a version you can restore later.",
-    "snapshotSelect": "Historical snapshot",
-    "snapshotSelectPlaceholder": "Select a snapshot to preview",
-    "snapshotOption": "{name} · {date}",
-    "snapshotPreview": "Snapshot preview (read-only)",
-    "snapshotPreviewLoading": "Loading snapshot preview…",
-    "snapshotPreviewFailed": "Could not preview this snapshot.",
-    "snapshotNotFound": "This snapshot is no longer available. Refresh the snapshot list.",
-    "snapshotSummary": "{state} · {bytes} bytes (UTF-8)",
-    "snapshotEnabled": "Enabled",
-    "snapshotDisabled": "Disabled",
-    "snapshotEmptyText": "(Empty prompt)",
-    "snapshotRestore": "Restore this snapshot",
-    "snapshotRestoring": "Restoring snapshot…",
-    "snapshotRestoreHelp": "Restoring replaces the saved prompt and its enabled setting, and takes effect for subsequent AI requests.",
-    "snapshotRestoreConfirm": "Restore “{name}”? This replaces the saved prompt and its enabled setting immediately.",
-    "snapshotRestoreDirtyConfirm": "Restore “{name}”? Your unsaved changes will be discarded, and the saved prompt and its enabled setting will be replaced immediately.",
-    "snapshotRestored": "Snapshot restored and saved. The editor now shows the restored prompt.",
-    "snapshotRestoreFailed": "Could not restore the snapshot. Your draft has been kept."
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "warning": "Warning",
+    "info": "Info",
+    "unknown": "Unknown",
+    "n/a": "N/A",
+    "all": "All",
+    "none": "None",
+    "more": "More",
+    "less": "Less",
+    "reset": "Reset",
+    "apply": "Apply",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "finish": "Finish"
+  },
+  "memory": {
+    "kind": {
+      "decision": "Decision",
+      "fact": "Fact",
+      "preference": "Preference",
+      "task": "Task",
+      "skill": "Skill",
+      "summary": "Summary"
+    },
+    "scope": {
+      "session": "Session",
+      "project": "Project",
+      "global": "Global"
+    },
+    "status": {
+      "active": "Active",
+      "superseded": "Superseded",
+      "archived": "Archived",
+      "deleted": "Deleted",
+      "pending": "Pending"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "general": {
+      "title": "General",
+      "language": "Language",
+      "theme": "Theme",
+      "autoSave": "Auto Save"
+    },
+    "memory": {
+      "title": "Memory",
+      "ttl": "TTL",
+      "capacity": "Capacity",
+      "conflictPolicy": "Conflict Policy"
+    },
+    "recall": {
+      "title": "Recall",
+      "maxItems": "Max Items",
+      "maxTokens": "Max Tokens",
+      "timeout": "Timeout",
+      "cooldown": "Cooldown"
+    },
+    "compaction": {
+      "title": "Compaction",
+      "compactor": "Compactor",
+      "watermark": "Watermark",
+      "mode": "Mode"
+    },
+    "advanced": {
+      "title": "Advanced",
+      "embedding": "Vector Recall",
+      "rewrite": "Query Rewrite",
+      "rerank": "Rerank"
+    }
+  },
+  "help": {
+    "title": "Help",
+    "overview": "Context Hub is a DSH plugin that combines compression, memory, and insight.",
+    "features": [
+      "Memory: Auto-extract long-term memories, recall by keywords",
+      "Compaction: 8-section prompt compaction with memory awareness",
+      "Insight: Status panel, event timeline, recall diagnostics"
+    ],
+    "commands": "Available Commands",
+    "docs": "Documentation",
+    "issues": "Issue Feedback",
+    "version": "Version"
   }
 }

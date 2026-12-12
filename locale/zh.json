@@ -1,203 +1,322 @@
 {
   "meta": {
-    "title": "资料与提示词",
-    "description": "在一个面板中管理资料库和已保存的提示词。"
+    "title": "上下文中枢",
+    "description": "把压缩、记忆、洞察合在一个插件里：SQLite 记忆与自动召回、对话结束自动抽取、可选的 8 段压缩器，以及状态与治理面板。"
   },
-  "context-hub": {
-    "title": "资料与提示词",
-    "resources": "资料库",
-    "prompts": "提示词"
+  "commands": {
+    "help": {
+      "description": "显示上下文中枢命令列表",
+      "usage": "/context-hub <command> [args]",
+      "examples": "示例"
+    },
+    "status": {
+      "description": "显示上下文压力、折叠区间、记忆库构成",
+      "title": "📊 上下文中枢状态",
+      "sections": {
+        "contextPressure": "上下文压力",
+        "memoryStats": "记忆统计",
+        "compactionStats": "压缩统计",
+        "recallStats": "召回统计"
+      }
+    },
+    "doctor": {
+      "description": "检查 FTS5、向量、改写、重排、压缩器与水位",
+      "title": "🩺 能力自检",
+      "sections": {
+        "fts5": "FTS5 全文检索",
+        "vector": "向量召回",
+        "rewrite": "查询改写",
+        "rerank": "重排",
+        "compactor": "压缩器",
+        "watermark": "水位接管"
+      }
+    },
+    "probe": {
+      "description": "检索探针：检查记忆召回质量",
+      "title": "🧪 检索探针",
+      "hitRate": "命中率",
+      "sampleSize": "样本量",
+      "confidenceInterval": "置信区间"
+    },
+    "explain": {
+      "description": "召回调试：显示关键词打分明细",
+      "title": "🔍 召回调试",
+      "query": "查询",
+      "budget": "召回预算",
+      "candidates": "候选记忆",
+      "notSelected": "未入选原因"
+    },
+    "history": {
+      "description": "检索历史消息（包括折叠区间）",
+      "title": "📜 历史消息",
+      "query": "查询关键词",
+      "limit": "最多返回条数",
+      "noResults": "未找到匹配消息"
+    },
+    "log": {
+      "description": "查看观测事件时间线",
+      "title": "📅 事件时间线",
+      "events": "事件",
+      "recall": "召回",
+      "extract": "抽取",
+      "compact": "压缩"
+    },
+    "remember": {
+      "description": "写入长期记忆",
+      "title": "💾 记忆已保存",
+      "kind": "类型",
+      "scope": "范围",
+      "tags": "标签"
+    },
+    "search": {
+      "description": "检索长期记忆库",
+      "title": "🔎 记忆检索",
+      "query": "查询",
+      "results": "搜索结果",
+      "noResults": "未找到相关记忆"
+    },
+    "compact": {
+      "description": "手动触发压缩",
+      "title": "📦 压缩完成",
+      "compressed": "压缩区间",
+      "tokens": "节省 token",
+      "chars": "字符数"
+    },
+    "unfold": {
+      "description": "展开压缩摘要",
+      "title": "📤 已展开",
+      "steps": "展开步数",
+      "chars": "字符数"
+    },
+    "exportJsonl": {
+      "description": "导出记忆为 JSONL 格式",
+      "title": "📤 导出完成",
+      "output": "输出文件",
+      "count": "导出数量",
+      "scope": "范围"
+    },
+    "importJsonl": {
+      "description": "导入 JSONL 记忆文件",
+      "title": "📥 导入完成",
+      "input": "输入文件",
+      "imported": "导入数量",
+      "duplicates": "跳过重复",
+      "errors": "错误数量"
+    },
+    "graph": {
+      "description": "显示记忆关系图",
+      "title": "🕸️ 记忆关系图",
+      "memory": "记忆",
+      "relations": "关系",
+      "maxDepth": "最大深度",
+      "maxNodes": "最大节点数"
+    },
+    "timeline": {
+      "description": "显示记忆时间线",
+      "title": "📅 记忆时间线",
+      "scope": "范围",
+      "date": "日期",
+      "memory": "记忆"
+    },
+    "conflicts": {
+      "description": "显示冲突链",
+      "title": "⚠️ 冲突链",
+      "memory": "记忆",
+      "supersededBy": "被取代",
+      "supersedes": "取代",
+      "chainLength": "链长度"
+    },
+    "config": {
+      "description": "查看或修改配置",
+      "title": "⚙️ 配置",
+      "key": "配置项",
+      "value": "值",
+      "updated": "已更新",
+      "invalid": "无效配置"
+    },
+    "stats": {
+      "description": "显示记忆库统计",
+      "title": "📊 统计信息",
+      "total": "总数",
+      "byKind": "按类型",
+      "byScope": "按范围",
+      "byStatus": "按状态"
+    },
+    "clean": {
+      "description": "清理过期记忆",
+      "title": "🧹 清理完成",
+      "archived": "归档数量",
+      "deleted": "删除数量"
+    },
+    "locale": {
+      "description": "设置或查看语言",
+      "title": "🌐 语言设置",
+      "current": "当前语言",
+      "available": "可用语言",
+      "switched": "已切换",
+      "unsupported": "不支持的语言"
+    }
   },
-  "resource-library": {
-    "title": "资料库",
-    "add": "添加",
-    "edit": "编辑资源",
-    "addNew": "添加资源",
-    "chooseFileOrFolder": "选择文件或文件夹",
-    "name": "资料名称",
-    "namePlaceholder": "例如：API 文档",
-    "path": "路径",
-    "pathPlaceholder": "输入文件或文件夹路径",
-    "type": "类型",
-    "file": "文件",
-    "folder": "文件夹",
-    "mode": "读取模式",
-    "auto": "每次 AI 调用",
-    "trigger": "关键词触发",
-    "autoDescription": "自动读取（每次 AI 调用）",
-    "triggerDescription": "关键词触发（匹配问题时读取）",
-    "keywords": "触发关键词（逗号或换行分隔）",
-    "keywordsPlaceholder": "API, 接口, 文档",
-    "keywordsLabel": "关键词",
-    "include": "包含文件格式（每行一个）",
-    "includePlaceholder": "*.md\n*.txt",
-    "exclude": "排除名称（每行一个）",
-    "excludePlaceholder": "node_modules\n.git",
-    "recursive": "递归读取子文件夹",
-    "maxChars": "每个资源最多读取字符数",
-    "note": "备注（可选）",
-    "notePlaceholder": "这个资料用来做什么",
-    "save": "保存",
-    "saving": "保存中…",
+  "panel": {
+    "title": "上下文中枢面板",
+    "tabs": {
+      "status": "状态",
+      "memory": "记忆",
+      "recall": "召回",
+      "compaction": "压缩",
+      "settings": "设置"
+    },
+    "sections": {
+      "contextPressure": {
+        "title": "上下文压力",
+        "tokens": "Token 使用",
+        "turns": "对话轮数",
+        "compression": "压缩率"
+      },
+      "memoryOverview": {
+        "title": "记忆概览",
+        "total": "总数",
+        "session": "会话",
+        "project": "项目",
+        "global": "全局"
+      },
+      "recallMetrics": {
+        "title": "召回指标",
+        "hitRate": "命中率",
+        "avgLatency": "平均延迟",
+        "timeoutRate": "超时率"
+      },
+      "compactionMetrics": {
+        "title": "压缩指标",
+        "totalCompressions": "压缩次数",
+        "avgCompression": "平均压缩率",
+        "lastCompact": "上次压缩"
+      }
+    },
+    "actions": {
+      "refresh": "刷新",
+      "export": "导出",
+      "settings": "设置",
+      "help": "帮助"
+    }
+  },
+  "errors": {
+    "database": "数据库错误：{error}",
+    "query": "查询错误：{error}",
+    "timeout": "操作超时",
+    "notFound": "未找到：{item}",
+    "invalidConfig": "无效配置：{key}",
+    "permission": "权限不足",
+    "memory": "内存不足",
+    "network": "网络错误",
+    "unknown": "未知错误"
+  },
+  "validation": {
+    "required": "必填字段",
+    "invalidFormat": "格式错误",
+    "outOfRange": "超出范围",
+    "tooShort": "太短",
+    "tooLong": "太长",
+    "duplicate": "已存在"
+  },
+  "common": {
+    "yes": "是",
+    "no": "否",
+    "ok": "确定",
     "cancel": "取消",
-    "delete": "删除",
-    "deleteConfirm": "确定要删除这个资源吗？",
-    "empty": "暂无资源，请先添加一个文件或文件夹。",
-    "firstStepsTitle": "从添加第一份资料开始",
-    "firstStepsBody": "选择 AI 需要参考的文件或文件夹，设置何时读取后保存即可。初次使用可以先保留默认选项。",
-    "stepAddResource": "1. 添加文件或文件夹",
-    "stepChooseRead": "2. 设置读取时机",
-    "stepSaveResource": "3. 保存",
-    "advancedOptions": "高级选项",
-    "advancedTools": "高级工具",
-    "advancedHelp": "可选：设置文件筛选、读取字数上限，或测试示例问题。",
-    "readModeHelp": "每次 AI 调用都会读取，最简单。也可以设置关键词，只在问题包含关键词时读取。",
-    "choosePathHelp": "可以选择一个文件，或选择文件夹并读取其中匹配的文件。",
-    "noResourcesYet": "添加文件或文件夹，为 AI 提供可信的参考资料。",
-    "libraryPaused": "整个资料库已暂停。启用后资料才会加入 AI 请求。",
-    "savedSettingsStatus": "资料库设置已保存。",
-    "defaultModeHelp": "推荐大多数人使用：每次 AI 请求前读取这份资料。",
-    "pathRequired": "请填写资源路径。",
-    "nameRequired": "请输入资料名称。",
-    "maxCharsInvalid": "请输入 200 到 200000 之间的整数。",
-    "loading": "加载中…",
-    "retry": "重试",
-    "saved": "已保存。",
-    "loadFailed": "无法加载资料库。",
-    "saveFailed": "保存失败，草稿已保留。",
-    "operationError": "{action} {message}",
-    "invalidResponse": "服务器响应格式错误（HTTP {status}）。",
-    "requestFailed": "请求失败（HTTP {status}）。",
-    "checking": "检查中…",
-    "check": "检查文件",
-    "checkFailed": "无法检查文件。",
-    "fileSummary": "文件：{count} · 模式：{mode}",
-    "enabledResource": "启用 {name}",
-    "basic": "基本信息",
-    "choosePath": "选择路径",
-    "preview": "预览",
-    "browse": "浏览",
-    "browsing": "浏览中…",
-    "browsePlaceholder": "输入路径后按 Enter",
-    "browseFailed": "无法浏览此路径。",
-    "parent": "返回上级",
-    "roots": "磁盘与主目录",
-    "useFolder": "使用此文件夹",
-    "useFile": "使用此文件",
-    "selectedPath": "已选{kind}：{path}",
-    "noEntries": "此文件夹为空。",
-    "generatePreview": "生成预览",
-    "generating": "生成中…",
-    "previewFailed": "无法生成预览。",
-    "previewSummary": "{chars} 个字符",
-    "truncated": "内容已按字符上限截断。",
-    "noPreview": "没有可读取的文本。",
-    "settings": "资料库设置",
-    "enabled": "启用资料库",
-    "maxTotalChars": "每次 AI 调用最多读取的总字符数",
-    "totalInvalid": "请输入 500 到 400000 之间的整数。",
-    "saveSettings": "保存设置",
-    "testTitle": "测试问题",
-    "testHelp": "使用已保存的资料和设置测试，请先保存修改。",
-    "question": "问题",
-    "questionPlaceholder": "输入问题，检查将读取哪些资料",
-    "test": "测试注入",
-    "testing": "测试中…",
-    "testFailed": "无法测试此问题。",
-    "testResult": "注入预览（{chars} 个字符）",
-    "noInjection": "没有资料将被注入。",
-    "reasonAlways": "每次 AI 调用",
-    "reasonKeyword": "关键词匹配",
-    "reasonSkip": "未匹配关键词",
-    "reasonDisabled": "已禁用",
-    "reasonEmpty": "没有匹配文件",
-    "reasonBudget": "字符预算已用完",
-    "reasonNoText": "没有可读文本",
-    "reasonOk": "可用",
-    "reasonUnknown": "不可用"
-  },
-  "prompt-manager": {
-    "title": "提示词管理",
-    "description": "管理当前配置档的一份提示词。保存后的修改将应用到此配置档所有后续的 AI 请求。",
-    "enabled": "启用这份提示词",
-    "enableHelp": "关闭后仍会保留已保存的文本。修改需要保存后生效。",
-    "editor": "提示词内容",
-    "placeholder": "在此输入提示词，或导入 UTF-8 编码的 TXT、Markdown 文件。",
-    "import": "导入 TXT 或 MD",
-    "importHelp": "仅支持 UTF-8 编码的 .txt 或 .md 文件，最大 1 MiB。导入会替换草稿，保存后才生效。1 MiB 是保存上限，能否完整使用取决于模型的上下文窗口。",
-    "importing": "导入中…",
-    "manual": "手动输入",
-    "source": "来源：{name}",
-    "bytes": "{bytes} / {limit} 字节（UTF-8）",
-    "limit": "提示词超过 1 MiB，请缩短后再保存。",
-    "invalidType": "请选择 .txt 或 .md 文件。",
-    "invalidName": "文件名不能包含路径分隔符。",
-    "fileTooLarge": "文件超过 1 MiB，请选择更小的文件。",
-    "invalidUtf8": "文件不是有效的 UTF-8 编码，请另存为 UTF-8 后重新导入。",
-    "importFailed": "无法读取文件，草稿已保留。",
-    "imported": "文件已导入草稿，保存后生效。",
     "save": "保存",
-    "saving": "保存中…",
-    "saved": "已保存。",
-    "unchanged": "没有未保存的修改",
-    "unsaved": "有未保存的修改",
-    "reload": "重新载入已保存的提示词",
-    "reloading": "重新载入中…",
-    "retry": "重试",
-    "loading": "加载中…",
-    "loadFailed": "无法加载已保存的提示词。",
-    "saveFailed": "保存失败，草稿已保留。",
-    "conflict": "其他窗口已修改这份提示词，当前草稿已保留。请先复制需要保留的文本，再重新载入已保存的提示词并重新应用修改。",
-    "reloadConfirm": "用已保存的提示词替换当前草稿？尚未保存的修改会丢失。",
-    "importConfirm": "用这个文件替换当前未保存的草稿？",
-    "reloaded": "已重新载入保存的提示词。",
-    "invalidResponse": "服务器响应格式错误。",
-    "requestFailed": "请求失败（HTTP {status}）。",
-    "networkFailed": "无法连接到服务器。",
-    "details": "{action} {message}",
-    "empty": "提示词为空，输入并保存文本后才会添加提示词内容。",
-    "snapshotsTitle": "提示词快照",
-    "snapshotHelp": "为当前已保存的提示词创建一个命名副本。希望包含当前修改时，请先保存上方内容。",
-    "firstStepsTitle": "三步开始使用提示词",
-    "firstStepsBody": "输入或导入提示词，先保存修改，再启用并保存一次以应用。修改前也可以先创建快照留档。",
-    "stepWritePrompt": "1. 输入或导入",
-    "stepSavePrompt": "2. 保存",
-    "stepEnablePrompt": "3. 启用后再次保存",
-    "snapshotSectionHelp": "快照是已保存内容的检查点。恢复前可先预览；恢复会替换当前已保存的提示词。",
-    "savedEnabledStatus": "已保存并启用后，提示词会加入后续 AI 请求。",
-    "savedDisabledStatus": "已保存但未启用，启用后才会加入 AI 请求。",
-    "snapshotDraftHelp": "当前有未保存的修改。创建快照会保留当前草稿，仅记录之前已保存的提示词。",
-    "snapshotName": "快照名称",
-    "snapshotNamePlaceholder": "例如：写作助手",
-    "snapshotNameHelp": "名称须为 1–80 个字符，不能包含控制字符。",
-    "snapshotNameInvalid": "请输入 1–80 个字符的名称，不能包含控制字符。",
-    "snapshotCreate": "为已保存的提示词创建快照",
-    "snapshotCreating": "创建快照中…",
-    "snapshotCreated": "已为保存的提示词创建快照，当前草稿未改变。",
-    "snapshotCreateFailed": "无法创建快照，当前草稿已保留。",
-    "snapshotCount": "{count} / {max} 个快照",
-    "snapshotLimit": "快照数量已达到上限，仍可预览和恢复已有快照。",
-    "snapshotsRefresh": "刷新快照列表",
-    "snapshotsLoading": "加载快照中…",
-    "snapshotsLoadFailed": "无法加载快照列表。",
-    "snapshotsEmpty": "暂无快照。为已保存的提示词命名，保留一个可随时恢复的版本。",
-    "snapshotSelect": "历史快照",
-    "snapshotSelectPlaceholder": "选择要预览的快照",
-    "snapshotOption": "{name} · {date}",
-    "snapshotPreview": "快照预览（只读）",
-    "snapshotPreviewLoading": "加载快照预览中…",
-    "snapshotPreviewFailed": "无法预览此快照。",
-    "snapshotNotFound": "此快照已不可用，请刷新快照列表。",
-    "snapshotSummary": "{state} · {bytes} 字节（UTF-8）",
-    "snapshotEnabled": "已启用",
-    "snapshotDisabled": "已停用",
-    "snapshotEmptyText": "（空提示词）",
-    "snapshotRestore": "恢复此快照",
-    "snapshotRestoring": "恢复快照中…",
-    "snapshotRestoreHelp": "恢复会替换已保存的提示词和启用状态，并应用到后续的 AI 请求。",
-    "snapshotRestoreConfirm": "恢复“{name}”？这会立即替换已保存的提示词及其启用状态。",
-    "snapshotRestoreDirtyConfirm": "恢复“{name}”？当前未保存的修改将被丢弃，已保存的提示词及其启用状态也会立即被替换。",
-    "snapshotRestored": "快照已恢复并保存，编辑框已显示恢复后的提示词。",
-    "snapshotRestoreFailed": "无法恢复快照，当前草稿已保留。"
+    "delete": "删除",
+    "edit": "编辑",
+    "view": "查看",
+    "search": "搜索",
+    "filter": "过滤",
+    "sort": "排序",
+    "loading": "加载中...",
+    "error": "错误",
+    "success": "成功",
+    "warning": "警告",
+    "info": "信息",
+    "unknown": "未知",
+    "n/a": "不适用",
+    "all": "全部",
+    "none": "无",
+    "more": "更多",
+    "less": "更少",
+    "reset": "重置",
+    "apply": "应用",
+    "close": "关闭",
+    "back": "返回",
+    "next": "下一步",
+    "previous": "上一步",
+    "finish": "完成"
+  },
+  "memory": {
+    "kind": {
+      "decision": "决策",
+      "fact": "事实",
+      "preference": "偏好",
+      "task": "待办",
+      "skill": "技能",
+      "summary": "摘要"
+    },
+    "scope": {
+      "session": "会话",
+      "project": "项目",
+      "global": "全局"
+    },
+    "status": {
+      "active": "活跃",
+      "superseded": "已取代",
+      "archived": "已归档",
+      "deleted": "已删除",
+      "pending": "待审核"
+    }
+  },
+  "settings": {
+    "title": "设置",
+    "general": {
+      "title": "常规",
+      "language": "语言",
+      "theme": "主题",
+      "autoSave": "自动保存"
+    },
+    "memory": {
+      "title": "记忆",
+      "ttl": "过期时间",
+      "capacity": "容量上限",
+      "conflictPolicy": "冲突策略"
+    },
+    "recall": {
+      "title": "召回",
+      "maxItems": "最多条数",
+      "maxTokens": "最多 Token",
+      "timeout": "超时时间",
+      "cooldown": "冷却轮数"
+    },
+    "compaction": {
+      "title": "压缩",
+      "compactor": "压缩器",
+      "watermark": "水位",
+      "mode": "接管模式"
+    },
+    "advanced": {
+      "title": "高级",
+      "embedding": "向量召回",
+      "rewrite": "查询改写",
+      "rerank": "重排"
+    }
+  },
+  "help": {
+    "title": "帮助",
+    "overview": "上下文中枢是一个集压缩、记忆、洞察于一体的 DSH 插件。",
+    "features": [
+      "记忆：自动抽取长期记忆，按关键词召回",
+      "压缩：8 段提示词压缩，支持记忆感知",
+      "洞察：状态面板、事件时间线、召回诊断"
+    ],
+    "commands": "可用命令",
+    "docs": "文档",
+    "issues": "问题反馈",
+    "version": "版本"
   }
 }
