@@ -1,0 +1,39 @@
+[简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [हिन्दी](../hi/README.md) · [বাংলা](../bn/README.md) · [Bahasa Indonesia](../id/README.md) · [اردو](../ur/README.md) · [Nigerian Pidgin](../pcm/README.md) · [مصرى](../ar/README.md) · [मराठी](../mr/README.md) · [Tiếng Việt](../vi/README.md) · [తెలుగు](../te/README.md) · [Kiswahili](../sw/README.md) · [Hausa](../ha/README.md) · [Türkçe](../tr/README.md) · [لہندا پنجابی](../pa/README.md) · [தமிழ்](../ta/README.md) · [粵語](../yue/README.md) · [吳語](../wuu/README.md) · **فارسی (ایران)** · [ไทย](../th/README.md) · [ગુજરાતી](../gu/README.md) · [ಕನ್ನಡ](../kn/README.md)
+
+# dsh-context-hub — مرکز زمینه
+
+یک افزونه واحد که فشرده‌سازی زمینه، حافظه و بینش‌ها را در یک بسته برای DeepSeek Harness (DSH) گرد می‌آورد: نصب یک‌باره، JavaScript ESM خالص روی میزبان بدون ساخت، داده‌ها در SQLite محلی.
+
+## ویژگی‌های اصلی
+
+- حافظه: در turn/end مدل فعلی خاطرات ساختاریافته استخراج می‌کند که پس از گذراندن 5 معیار کیفیت در SQLite ذخیره می‌شوند
+- بازیابی: امتیازدهی ترکیبی کلیدواژه + FTS5 trigram با گسترش مترادف، وزن حوزه، کاهش زمانی و شباهت برداری اختیاری؛ به‌عنوان «فقط برای مرجع» در گام بعدی تزریق می‌شود
+- فشرده‌سازی: از فشرده‌سازی بومی DSH بهره می‌برد؛ با compactor: hub تابع summarize() را می‌پیچد و خلاصه‌ها را به‌عنوان حافظه قابل جستجو ذخیره می‌کند
+- بازیابی مجدد: جستجو در تمام گزارش شامل بخش‌های فشرده‌شده، بازیابی بر اساس بازه seq، خلاصه یا unfold معکوس‌پذیر تا N گام
+- بینش و حسابرسی: مصرف توکن، نشانگر پرشدگی، ترکیب حافظه، حذف نرم، زنجیره حسابرسی، خروجی JSON، گراف روابط و فهرست پیام‌ها
+- بودجه سخت: محدودیت 1200 توکن و 4000 ms برای هر بازیابی؛ پنل 7 زبانه با جابه‌جایی آنی
+
+## شروع سریع
+
+نصب (npm، بسته slim): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+یا از طریق Marketplace → Add Index → Context Hub؛ همچنین پوشه محلی یا .tgz همراه وابستگی‌ها پذیرفته می‌شود.
+بارگذاری مجدد پس از ویرایش کد بدون نصب دوباره: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+دستورات: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`.
+
+## نیازمندی‌های سیستم
+
+DeepSeek Harness با پشتیبانی بسته؛ Node.js/npm برای نصب؛ بردارهای محلی به `cd embed && npm install --ignore-scripts` نیاز دارند.
+
+## نکات
+
+- `parameters` / `output.schema` در ctx.tools.register باید JSON Schema استاندارد باشد (آرایه `required: [...]`).
+- مستندات کامل و مشخصات به چینی و انگلیسی در docs/ و docs/i18n/ موجود است.
+
+## مجوز و مشارکت‌کنندگان
+
+LICENSE مخزن را ببینید؛ در npm با نام dsh-context-hub منتشر شده است.
+
+---
+
+برای جزئیات کامل، تصاویر و نکات فنی به [مستندات کامل چینی](../../../README.md)
+

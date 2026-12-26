@@ -1,0 +1,39 @@
+[简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [हिन्दी](../hi/README.md) · [বাংলা](../bn/README.md) · [Bahasa Indonesia](../id/README.md) · [اردو](../ur/README.md) · [Nigerian Pidgin](../pcm/README.md) · [مصرى](../ar/README.md) · [मराठी](../mr/README.md) · [Tiếng Việt](../vi/README.md) · [తెలుగు](../te/README.md) · [Kiswahili](../sw/README.md) · [Hausa](../ha/README.md) · [Türkçe](../tr/README.md) · [لہندا پنجابی](../pa/README.md) · [தமிழ்](../ta/README.md) · [粵語](../yue/README.md) · **吳語** · [فارسی (ایران)](../fa/README.md) · [ไทย](../th/README.md) · [ગુજરાતી](../gu/README.md) · [ಕನ್ನಡ](../kn/README.md)
+
+# dsh-context-hub — 上下文枢纽
+
+拿上下文压缩、记忆搭洞察三合一个单插件，拨 DeepSeek Harness（DSH）用：装一记就好，主控端纯 ESM JavaScript 勿要编译，数据存勒本地 SQLite。
+
+## 主要特點
+
+- 记忆：turn/end 辰光当前模型抽出结构化记忆，过 5 项质量门槛才存进 SQLite
+- 召回：关键词 + FTS5 trigram 混合评分，配同义词扩展、范围权重、辰光衰减搭可选向量相似度；以「仅供参考」注入下一步
+- 压缩：用 DSH 原生压缩；compactor: hub 包牢 summarize()，拿摘要存成可搜索记忆
+- 还原：搜完整日志（含已压缩段落）、按 seq 范围／摘要还原，或可逆 unfold 顶多 N 步
+- 洞察搭审计：token 消耗、水位线、记忆构成、软删除、审计链、JSON 导出、关系图搭消息索引
+- 严格预算：每记召回限 1200 token 搭 4000 ms；7 语言面板即刻切换
+
+## 快點開始
+
+安装（npm，slim 包）：`plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+或经 Marketplace → Add Index → Context Hub；也收本地目录或带依赖个 .tgz。
+改完源程序勿要重装就重新加载：`plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+命令：`/context-hub compact`、`/context-hub status`、`/context-hub review`、`/context-hub forget/supersede/audit/log/export`。
+
+## 系統要求
+
+支持 bundle 个 DeepSeek Harness；安装要 Node.js/npm；本地向量要 `cd embed && npm install --ignore-scripts`。
+
+## 當心點
+
+- ctx.tools.register 里个 `parameters` / `output.schema` 要标准 JSON Schema（`required: [...]` 数组）。
+- 完整文档搭规格勒 docs/ 搭 docs/i18n/ 里有中文搭英文版。
+
+## 授權搭致謝
+
+看本库 LICENSE；已经发到 npm，名字叫 dsh-context-hub。
+
+---
+
+再詳細點、截圖搭技術說明，請看 [完整個中文文檔](../../../README.md)
+

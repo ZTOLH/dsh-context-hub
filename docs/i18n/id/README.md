@@ -1,0 +1,39 @@
+[简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [हिन्दी](../hi/README.md) · [বাংলা](../bn/README.md) · **Bahasa Indonesia** · [اردو](../ur/README.md) · [Nigerian Pidgin](../pcm/README.md) · [مصرى](../ar/README.md) · [मराठी](../mr/README.md) · [Tiếng Việt](../vi/README.md) · [తెలుగు](../te/README.md) · [Kiswahili](../sw/README.md) · [Hausa](../ha/README.md) · [Türkçe](../tr/README.md) · [لہندا پنجابی](../pa/README.md) · [தமிழ்](../ta/README.md) · [粵語](../yue/README.md) · [吳語](../wuu/README.md) · [فارسی (ایران)](../fa/README.md) · [ไทย](../th/README.md) · [ગુજરાતી](../gu/README.md) · [ಕನ್ನಡ](../kn/README.md)
+
+# dsh-context-hub — Hub Konteks
+
+Satu plugin yang menyatukan kompresi konteks, memori, dan insight dalam satu bundle untuk DeepSeek Harness (DSH): pasang sekali, JavaScript ESM murni di host tanpa build, data tersimpan di SQLite lokal.
+
+## Fitur Utama
+
+- Memori: pada turn/end model aktif mengekstrak memori terstruktur yang lolos 5 kriteria kualitas sebelum disimpan ke SQLite
+- Pengambilan: penilaian hibrida kata kunci + FTS5 trigram dengan perluasan sinonim, bobot cakupan, peluruhan waktu, dan opsional kesamaan vektor; disuntikkan ke step berikutnya sebagai «hanya referensi»
+- Kompresi: memakai kompaksi native DSH; dengan compactor: hub membungkus summarize() dan menyimpan ringkasan sebagai memori yang dapat dicari
+- Pemulihan: pencarian log lengkap termasuk bagian terkompresi, pemulihan berdasarkan rentang seq, ringkasan, atau unfold yang dapat dibalik hingga N langkah
+- Insight & audit: pemakaian token, watermark, komposisi memori, penghapusan lunak, rantai audit, ekspor JSON, graf relasi, dan indeks pesan
+- Anggaran ketat: batas 1200 token dan 4000 ms per pengambilan; panel 7 bahasa dengan pergantian instan
+
+## Mulai Cepat
+
+Pasang (npm, paket slim): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Atau lewat Marketplace → Add Index → Context Hub; juga menerima direktori lokal atau .tgz beserta dependensi.
+Muat ulang setelah mengubah kode tanpa memasang ulang: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Perintah: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`.
+
+## Persyaratan Sistem
+
+DeepSeek Harness dengan dukungan bundle; Node.js/npm untuk pemasangan; vektor lokal memerlukan `cd embed && npm install --ignore-scripts`.
+
+## Catatan
+
+- `parameters` / `output.schema` di ctx.tools.register harus JSON Schema standar (array `required: [...]`).
+- Dokumentasi lengkap dan spesifikasi tersedia dalam bahasa Tionghoa dan Inggris di docs/ dan docs/i18n/.
+
+## Lisensi & Kredit
+
+Lihat LICENSE di repositori; diterbitkan di npm sebagai dsh-context-hub.
+
+---
+
+Untuk detail lengkap, tangkapan layar dan catatan teknis, lihat [Dokumentasi lengkap bahasa Mandarin](../../../README.md)
+

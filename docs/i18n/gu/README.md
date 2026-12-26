@@ -1,0 +1,39 @@
+[简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [हिन्दी](../hi/README.md) · [বাংলা](../bn/README.md) · [Bahasa Indonesia](../id/README.md) · [اردو](../ur/README.md) · [Nigerian Pidgin](../pcm/README.md) · [مصرى](../ar/README.md) · [मराठी](../mr/README.md) · [Tiếng Việt](../vi/README.md) · [తెలుగు](../te/README.md) · [Kiswahili](../sw/README.md) · [Hausa](../ha/README.md) · [Türkçe](../tr/README.md) · [لہندا پنجابی](../pa/README.md) · [தமிழ்](../ta/README.md) · [粵語](../yue/README.md) · [吳語](../wuu/README.md) · [فارسی (ایران)](../fa/README.md) · [ไทย](../th/README.md) · **ગુજરાતી** · [ಕನ್ನಡ](../kn/README.md)
+
+# dsh-context-hub — કોન્ટેક્સ્ટ હબ
+
+DeepSeek Harness (DSH) માટે કોન્ટેક્સ્ટ સંકોચન, મેમરી અને ઇનસાઇટ્સ એક જ બંડલમાં લાવતો એકલ પ્લગઇન: એક વાર ઇન્સ્ટોલ, હોસ્ટ પર બિલ્ડ વગર શુદ્ધ ESM JavaScript, ડેટા સ્થાનિક SQLite માં.
+
+## મુખ્ય સુવિધાઓ
+
+- મેમરી: turn/end પર વર્તમાન મોડેલ માળખાકીય યાદો કાઢે છે, 5 ગુણવત્તા માપદંડ પાર કરી SQLite માં સાચવાય
+- રિકોલ: કીવર્ડ + FTS5 trigram હાઇબ્રિડ સ્કોરિંગ, સમાનાર્થી વિસ્તરણ, ક્ષેત્ર વજન, સમય-ક્ષય અને વૈકલ્પિક વેક્ટર સમાનતા; આગલા step માં «ફક્ત સંદર્ભ માટે» ઇન્જેક્ટ
+- સંકોચન: DSH ની મૂળ કોમ્પેક્શન વાપરે; compactor: hub summarize() ને વીંટે છે અને સારાંશ શોધી શકાય તેવી મેમરી તરીકે રાખે
+- પુનઃપ્રાપ્તિ: સંકોચેલા ભાગો સહિત સંપૂર્ણ લોગમાં શોધ, seq શ્રેણી/સારાંશથી પુનઃસ્થાપન અથવા N step સુધી ઉલટાવી શકાય તેવું unfold
+- ઇનસાઇટ અને ઓડિટ: ટોકન ખર્ચ, વોટરમાર્ક, મેમરી રચના, સોફ્ટ ડિલીટ, ઓડિટ ચેઇન, JSON એક્સપોર્ટ, સંબંધ ગ્રાફ અને સંદેશ અનુક્રમણિકા
+- કડક બજેટ: દરેક રિકોલ 1200 ટોકન અને 4000 ms મર્યાદા; ત્વરિત બદલાતું 7-ભાષા પેનલ
+
+## ઝડપી શરૂઆત
+
+ઇન્સ્ટોલ (npm, slim પેકેજ): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+અથવા Marketplace → Add Index → Context Hub; સ્થાનિક ડિરેક્ટરી કે નિર્ભરતાઓ સાથે .tgz પણ ચાલે.
+સ્ત્રોત બદલ્યા પછી ફરી ઇન્સ્ટોલ કર્યા વગર રીલોડ: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+આદેશ: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`.
+
+## સિસ્ટમ આવશ્યકતાઓ
+
+બંડલ સપોર્ટ કરતું DeepSeek Harness; ઇન્સ્ટોલ માટે Node.js/npm; સ્થાનિક વેક્ટર માટે `cd embed && npm install --ignore-scripts`.
+
+## નોંધો
+
+- ctx.tools.register માં `parameters` / `output.schema` પ્રમાણિત JSON Schema હોવા જોઈએ (`required: [...]` સંગ્રહ).
+- સંપૂર્ણ દસ્તાવેજ અને વિશિષ્ટતાઓ docs/ અને docs/i18n/ માં ચીની અને અંગ્રેજીમાં ઉપલબ્ધ છે.
+
+## લાઇસન્સ અને ક્રેડિટ
+
+રેપોમાં LICENSE જુઓ; npm પર dsh-context-hub તરીકે પ્રકાશિત.
+
+---
+
+સંપૂર્ણ વિગતો, સ્ક્રીનશોટ અને તકનીકી ટિપ્પણીઓ માટે જુઓ [સંપૂર્ણ ચીની દસ્તાવેજીકરણ](../../../README.md)
+

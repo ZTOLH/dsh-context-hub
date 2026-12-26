@@ -1,0 +1,39 @@
+[简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [हिन्दी](../hi/README.md) · [বাংলা](../bn/README.md) · [Bahasa Indonesia](../id/README.md) · [اردو](../ur/README.md) · [Nigerian Pidgin](../pcm/README.md) · [مصرى](../ar/README.md) · [मराठी](../mr/README.md) · [Tiếng Việt](../vi/README.md) · [తెలుగు](../te/README.md) · [Kiswahili](../sw/README.md) · [Hausa](../ha/README.md) · [Türkçe](../tr/README.md) · [لہندا پنجابی](../pa/README.md) · **தமிழ்** · [粵語](../yue/README.md) · [吳語](../wuu/README.md) · [فارسی (ایران)](../fa/README.md) · [ไทย](../th/README.md) · [ગુજરાતી](../gu/README.md) · [ಕನ್ನಡ](../kn/README.md)
+
+# dsh-context-hub — சூழல் மையம்
+
+DeepSeek Harness (DSH)-க்கான சூழல் சுருக்கம், நினைவகம், நுண்ணறிவு ஆகியவற்றை ஒரே தொகுப்பாகக் கொண்டுவரும் ஒற்றைச் செருகு நிரல்: ஒருமுறை நிறுவல், ஹோஸ்டில் கட்டுமானமின்றி தூய ESM JavaScript, தரவு உள்ளூர் SQLite-இல்.
+
+## முக்கிய அம்சங்கள்
+
+- நினைவகம்: turn/end-இல் தற்போதைய மாதிரி அமைப்புடைய நினைவுகளைப் பிரித்தெடுக்கிறது, 5 தர அளவுகோல்களைக் கடந்து SQLite-இல் சேமிக்கப்படுகிறது
+- மீட்டெடுப்பு: ஒத்தார்த்த விரிவாக்கம், நோக்க எடை, காலச் சரிவு மற்றும் விருப்ப வெக்டர் ஒற்றுமையுடன் முக்கியச் சொல் + FTS5 trigram கலப்பு மதிப்பீடு; அடுத்த படியில் «குறிப்புக்கு மட்டும்» ஊசி செய்யப்படும்
+- சுருக்கம்: DSH-இன் உள்ளமை சுருக்கத்தைப் பயன்படுத்துகிறது; compactor: hub summarize() ஐ மூடி, சுருக்கங்களைத் தேடக்கூடிய நினைவகமாகச் சேமிக்கிறது
+- மீட்பு: சுருக்கப்பட்ட பகுதிகள் உட்பட முழுப் பதிவில் தேடல், seq வரம்பு/சுருக்கம் வழி மீட்பு அல்லது N படிகள் வரை மீளக்கூடிய unfold
+- நுண்ணறிவு மற்றும் தணிக்கை: டோக்கன் செலவு, நீர்மட்டம், நினைவக அமைப்பு, மென்மையான நீக்கம், தணிக்கைச் சங்கிலி, JSON ஏற்றுமதி, தொடர்பு வரைபடம், செய்தி அட்டவணை
+- கடும் நிதி: ஒவ்வொரு மீட்டெடுப்புக்கும் 1200 டோக்கன், 4000 ms வரம்பு; உடனே மாறும் 7-மொழி குழு
+
+## விரைவுத் தொடக்கம்
+
+நிறுவல் (npm, slim தொகுப்பு): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+அல்லது Marketplace → Add Index → Context Hub; உள்ளூர் கோப்புறை அல்லது சார்புகளுடன் .tgz-உம் ஏற்றுக்கொள்ளப்படும்.
+குறியீட்டைத் திருத்திய பின் மீண்டும் நிறுவாமல் மறுஏற்றம்: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+கட்டளைகள்: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`.
+
+## கணினி தேவைகள்
+
+தொகுப்பு ஆதரவுடன் DeepSeek Harness; நிறுவலுக்கு Node.js/npm; உள்ளூர் வெக்டர்களுக்கு `cd embed && npm install --ignore-scripts`.
+
+## குறிப்புகள்
+
+- ctx.tools.register-இல் `parameters` / `output.schema` நிலையான JSON Schema ஆக இருக்க வேண்டும் (`required: [...]` பட்டியல்).
+- முழு ஆவணங்களும் விவரக்குறிப்புகளும் docs/ மற்றும் docs/i18n/ இல் சீன மற்றும் ஆங்கிலத்தில் உள்ளன.
+
+## உரிமம் & நன்றி
+
+களஞ்சியத்தில் LICENSE காண்க; npm-இல் dsh-context-hub என வெளியிடப்பட்டுள்ளது.
+
+---
+
+முழு விவரங்கள், திரைச் சித்திரங்கள் மற்றும் தொழில்நுட்ப குறிப்புகளுக்கு பார்க்கவும் [முழு சீன ஆவணம்](../../../README.md)
+
