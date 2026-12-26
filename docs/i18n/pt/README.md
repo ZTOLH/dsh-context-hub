@@ -1,0 +1,39 @@
+[简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · **Português** · [Italiano](../it/README.md)
+
+# dsh-context-hub — Hub de Contexto
+
+Um único plugin que reúne compactação, memória e insights em um bundle para o DeepSeek Harness (DSH): instalação única, JavaScript ESM puro no host sem build, dados em SQLite local.
+
+## Recursos principais
+
+- Memória: em turn/end, o modelo da sessão extrai memórias estruturadas que passam por 5 critérios de qualidade antes de ir ao SQLite
+- Recuperação: pontuação híbrida por palavras-chave + FTS5 trigram com expansão de sinônimos, peso de escopo e decaimento temporal, opcionalmente combinada com similaridade vetorial; injetada no próximo step como «apenas para referência»
+- Compactação: reutiliza a compactação nativa do DSH; com compactor: hub encapsula summarize() e salva resumos como memórias pesquisáveis
+- Restauração: busca no log completo incluindo trechos recolhidos, restauração por intervalo seq, por resumo ou unfold reversível por N steps
+- Insights e auditoria: tokens de contexto, marca d'água, composição da memória, exclusão suave, trilha de auditoria, exportação JSON, grafo de relações e índice de mensagens
+- Orçamento rígido: limite de 1200 tokens e 4000 ms por recuperação; painel em 7 idiomas com troca instantânea
+
+## Início rápido
+
+Instalação (npm, pacote slim): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Ou pelo Marketplace → Add Index → Context Hub; também aceita diretório local ou .tgz com dependências.
+Recarregar após editar o código sem reinstalar: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Comandos: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`.
+
+## Requisitos
+
+DeepSeek Harness com suporte a bundle; Node.js/npm; vetores locais exigem `cd embed && npm install --ignore-scripts`.
+
+## Observações
+
+- `parameters` / `output.schema` em ctx.tools.register devem ser JSON Schema padrão (array `required: [...]`).
+- A documentação completa e as especificações estão em chinês e inglês em docs/ e docs/i18n/.
+
+## Licença e créditos
+
+Veja LICENSE no repositório; publicado no npm como dsh-context-hub.
+
+---
+
+Para detalhes completos, capturas de tela e notas técnicas, consulte [Documentação completa em chinês](../../../README.md)
+

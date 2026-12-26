@@ -1,4 +1,4 @@
-[Chinese](../../../README.md) · [English](../en/README.md) · [日本語](../ja/README.md) · **한국어** · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md)
+[简体中文](../../../README.md) · [English](../en/README.md) · **한국어** · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md)
 
 # dsh-context-hub · 컨텍스트 허브
 
