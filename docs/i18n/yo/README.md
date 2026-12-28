@@ -2,38 +2,38 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Ohun elo afikun kan ti o mu iṣipopada, iranti ati awọn oye pọ ni apoti DSH kan: fi sori ẹrọ lẹẹkan, JavaScript ESM mimọ lori olupin laisi igbesẹ kọ, ati data ti a fipamọ ni SQLite agbegbe.
+Àfikún kan tí ó mú ìdìpọ̀, ìrántí àti òye papọ̀ nínú ìdìpọ̀ DSH kan ṣoṣo: fi sori ẹrọ lẹ́ẹ̀kan, ESM JavaScript tí kò lábùlà lórí ilé-ìdásílẹ̀ láì sí ìgbésẹ̀ ìpilẹ̀ṣẹ̀, àti data tí a tọ́jú sínú SQLite àdúgbò.
 
 ## Àwọn Àmì
 
-- Ìrántí: ní ìyípadà/ìparí, àwòṣe tó wà nísinsìnyí máa ń mú àwọn ìrántí tí a ṣètò jáde tí wọ́n bá ti kọja ìlànà 5 kí wọ́n tó kọ ọ́ sí SQLite
-- Ranti: ọrọ-ọrọ ti o ni ẹtan + FTS5 trigrams scoreing pẹlu awọn ohun elo ti o ni ibamu, iwọn lilo ti aaye ati akoko decay, ti a ṣepọ pẹlu fifọ ti npo; fi sinu igbesẹ ti o tẹle bi itọkasi nikan
-- Ànító ìmúṣẹ: context_hub_probe ń ṣe àyẹ̀wò iye àwọn ìbéèrè tó máa ń wáyé látorí òpópónà pẹ̀lú àwọn ìbéèrè tí wọ́n bá ti dá sílẹ̀; context_hub _ explain ń fúnni ní ìsọfúnni nípa àmì ìdánilójú fún ohun kan
-- Ìṣàkóso: ìjíròrò/ìpínlẹ̀/àwọn ipele kárí ayé, fífi àwọn ìwé tó ń sọni di aláǹkàwé sínú ìwé, ṣíṣàì mú àwọn ohun tí wọ́n lè ṣe àti dídi ìjà kúrò
-- Compaction: lo paapa paapa DSH ti ara ẹni; pẹlu compactor: hub o bo apejuwe() ati tọju awọn akopọ bi awọn iranti wiwa
-- Ìmúpadàbòbò àlàfo tí a fi àsè: ó ń wá àkọsílẹ̀ ìjíròrò lápapọ̀ títí kan àwọn àlàfo tó ti wà ní àsè, ó sì ń mú kókó òǹtẹ̀wé tó wà ní ìpilẹ̀ṣẹ́ padà sípò nípa ìlà, àkójọ tàbí ìyípadà tó ṣeé ṣe fún ṣíṣí payá
-- Ìjìnlẹ̀ àti àyẹ̀wò: ojú-ìpín ìjìnlẹ́ àti gbogbo àwọn àmì ìṣẹ̀lẹ̀, ìsọfúnni nípa ìsọ̀kan, ìpamọ́ ìmúṣẹ, àmì omi, ìlà tó ti di èyí tí a fi kún, ìfipápọ̀ tuntun, ìsò̀kan ìrántí, ìsọ̀rí ìsọfún, egbò iye owó, ìfọ̀rora-ẹni-lóore, ẹ̀ka àyẹ̀wé àti jíǹkí JSON
-- Owó tí kò tó nǹkan: a máa ń fi àyè kan fún ìmúṣẹ ìmúṣẹ ìṣẹ̀lẹ̀ sí 1200 tokens àti 4000 ms; nígbà tí àkókò bá ti kọjá, kò ní sí ohun tí a máa fi sínú rẹ̀, ìgbà tí ó ti kọjá nìkan ni a óò máa fi àkọsílẹ̀ rẹ̀.
+- Ìrántí: ní ìyí/òpin, awoṣe lọwọlọwọ yọ awọn iranti ti a ṣe agbekalẹ ti o kọja awọn iṣedede didara 5 ṣaaju ki o to kọ si SQLite
+- Rántí: ọ̀rọ̀-ìmọ̀ tó jẹ́ àdàkàdekè + FTS5 trigram scoring with synonym expansion, scope weighting and time decay, optionally combined with vector similarity; injected into the next step as reference only
+- Didara igbasilẹ: context_hub_probe ṣe idanwo oṣuwọn hit-k ti o ga julọ pẹlu awọn ibeere ti o ṣẹda ara ẹni; context_hub _ explain n funni ni awọn ipin ipin fun nkan
+- Ìdarí: ìtòlẹ́sẹẹsẹ/iṣẹ́-ṣiṣe/ìpele àgbáyé, ìpamọ́ TTL, ìdásílẹ̀ agbára àti fífi ìjà dípò rẹ̀
+- Compaction: reuses native DSH compaction; with compactor: hub it wraps summarize ((() and stores summaries as searchable memories
+- Folded-range restoration: ń wá gbogbo ìtòlẹ́sẹẹsẹ pẹ̀lú folded ranges, ó sì ń dá àkọsílẹ̀ àtètèkọ́ṣe padà nípa seq range, summary tàbí reversible unfold
+- Awọn iwoye ati iṣayẹwo: oju ipo ati awọn aami lapapọ, pipin akopọ, idaduro abajade, ami omi, awọn sakani ti a tẹ, fifọ laipẹ, akopọ iranti, itọka ifiranṣẹ, iyipo iye owo, paarẹ rọ, pq iṣayẹwo ati gbigbe JSON
+- Hard budget: ìfúnpá ìdánilójú kan ṣoṣo jẹ 1200 tokens àti 4000 ms; nígbà tí timeout bá dé, kò sí nǹkankan tí wọ́n fi sínú rẹ̀, ìgbà tí recall-timeout nìkan ni wọ́n máa ń ṣe àkọsílẹ̀
 
 ## Ẹsẹ̀kẹsẹ̀ Yí Iṣẹ́ Dání
 
-Fi sori ẹrọ (npm, ẹ̀rọ ti o fẹẹrẹfẹ): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Tàbí nípasẹ̀ Ọjà -> Fi Àlàfo Ṣafikun -> Àkànṣe Ìtumọ̀; àwọn àkájọ ìsọfúnni tó wà ládùúgbò àti àwọn àbáwọ́sí.tgz tí ó ní àwọn ohun tí wọ́n fi ń ṣe nǹkan tún ti ń rí ìtìlẹyìn.
-Ṣàtúnṣe lẹ́yìn wíwàdà: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Àwọn àṣẹ: `/context-hub compact`, `/context-hub status`, ZTF2Z, ZFT3Z.
+Fi sori ẹrọ (npm, ìdìpọ dín): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Tàbí nípasẹ̀ Marketplace -> Add Index -> Context Hub; àwọn ìwé atọ́ka àdúgbò àti.tgz archive pẹlú àwọn ìfọ̀kànsí ni a tún ń ṣe atilẹyin.
+Reload lẹhin ti ṣiṣatunkọ orisun laisi fifi sori ẹrọ lẹẹkansi: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Awọn aṣẹ: `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z.
 
 ## Àwọn Ohun Tí A Nílò
 
-DeepSeek Harness pẹlu atilẹyin bundle; Node.js/npm fun fifi sori ẹrọ; awọn vectors agbegbe nilo `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness pẹlu atilẹyin iṣakojọpọ; Node.js/npm fun fifi sori ẹrọ; awọn olutọpa agbegbe nilo `cd embed && npm install --ignore-scripts`.
 
 ## Àwọn àlàyé
 
-- `parameters` / `output.schema` ninu ctx.tools.register gbọdọ jẹ Eto JSON ti a ṣe deede (awọn ọna asopọ `required: [...]`).
-- Àwọn ìwé tó kún fún ẹ̀rí àti àwọn àlàyé ìpilẹ̀ṣẹ́ wà ní èdè Ṣíńtánì àti èdè Gẹ̀ẹ́sì tí a túmọ̀ sí, lábẹ́ àkọlé náà docs/ àti docs/i18n/.
+- `parameters` / `output.schema` ni ctx.tools.register gbọdọ jẹ Àkọsílẹ̀ JSON tí ó ṣe deede (àtòjọ `required: [...]`).
+- Àkọsílẹ̀ kíkún àti àlàyé pàtó wà ní èdè Chinese Simplified àti English lábẹ́ docs/ and docs/ i18n/.
 
 ## Ètò àti Àǹfààní
 
-Wo LICENSE nínú ilé ìpamọ́; a tẹ̀ é jáde ní npm bí dsh-context-hub.
+Wo LICENSE ninu ibi ipamọ; ti a tẹjade lori npm bi dsh-context-hub.
 
 ---
 

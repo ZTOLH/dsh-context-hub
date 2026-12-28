@@ -2,38 +2,38 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Pluginek ku kompaktî, bîranîn û têgihîştina di yek paketa DSH de bi hev re tîne: carekê saz bike, JavaScriptê ESM-ê paqij li hostê bêyî gavên avakirina, û daneyên di SQLite ya herêmî de ne.
+Yek plugin ku compaction, bîra û insights bi hev re di yek bundle DSH: sazkirina carekê, saf ESM JavaScript li ser mêvandarê bi tu gavê build, û daneyên li SQLite herêmî veşartin.
 
 ## Taybetî
 
-- Memorî: di turn/end, model niha ji bîranînên strukturê ku derbas 5 pîvanên kalîteyê berî ku ji bo nivîsandinê SQLite derxîne
-- Bîrxistin: keyword hybrid + FTS5 trigram score bi berfirehkirina synonym, giraniya bandorê û demî deca, optionally bi vector similarity tevlihev; di avêtina paşîn de wek referans tenê
-- Quality veguhastina: context_hub_probe test top-k hit rêjeya bi lêpirsînên xwe-ji çêkirinê; context_hub _explain dide per item score breakdowns
-- Rêveberiya: rûniştin/projekt/bi asta global, arşîvkirina TTL, derxistina kapasîteyan û rakirina pevçûnê
-- Compaction: reuses native DSH compaction; bi compactor: hub ew wrapps summate() û depo summaries wek bîranînên lêgerîna
-- Restore-range-folded: lêgerîna di logeya rûniştinê de bi temamî, di nav de range-sold, û restores text original ji aliyê range seq, summary an reversible vekirî
-- Dîmen û audit: surface context û tokens total, breakdown tevlîhev, reserve encam, watermark, range folded, compaction dawî, composition memory, indeks mesajê, curve cost, soft delete, audit zincîra û JSON export
-- Budceya dijwar: yek serlêdana remokê bi 1200 tokens û 4000 ms tê sînor kirin; di timeout de tiştek neyê înjektirkirin û tenê remok-timeout tê tomar kirin
+- Bîranîn: li turn / dawiya, modela niha extracts bîranînên ava ku derbas 5 pîvanên quality berî ku ji bo SQLite nivîsandin
+- Bîranîn: keyword hybrid + FTS5 trigram scoring bi berfirehkirina hevbeş, weighting qada û têkçûna dem, optionally tevlihev bi wekheviya vector; injected nav pêngavê de li jêr tenê wek referansê
+- Quality Retrieval: testên context_hub_probe top-k rêjeya hit bi queries self-generated; context_hub _ explain dide per-item score breakdowns
+- Rêveberî: rûniştin / proje / astên gerdûnî, arşîvkirina TTL, derxistina kapasîteyê û şerê li şûna
+- Compaction: reuses native compaction DSH; bi compactor: hub ew wrap summarize (() û dikanên summaries wek bîranînên lêgerînê
+- Folded-range restoration: lêgerînên di log rûniştinê de bi tevahî di nav wan de cur be cur, û restores text original by seq range, summary or reversible unfold
+- Nêrîn û audit: rûyê têgehê û tokên tevahî, dabeşkirina pêkhateyê, rezervên encamê, watermark, rêzeyên hilweşandî, kompakbûna dawî, pêkhatina bîra xwe, endeksê peyamê, qereqola mesrefê, jêbirinê nerm, zincîra audit û JSON export
+- Budceya hişk: yek derziyê bîranînê li 1200 tokens û 4000 ms tê girtin; di demjimêrê de tiştek nayê derz kirin û tenê dema bîranîn tê tomarkirin
 
 ## Destpêkirina Zû
 
 Install (npm, pakêta slim): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-An jî bi rêya Marketplace -> Add Index -> Context Hub; directories herêmî û.tgz arşîvên bi girêdayî jî piştgirî ne.
-Berbijarina piştî guherandinê çavkaniya bêyî ku ji nû ve saz bike: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Ferman: `/context-hub compact`, `/context-hub status`, ZTF2Z, `/context-hub forget/supersede/audit/log/export`.
+An jî bi rêya Marketplace -> Add Index -> Context Hub; navnîşanên herêmî û arşîvên.tgz ên ku girêdayî ne jî tên piştgirîkirin.
+Piştî guherandina çavkaniyê bêyî nûvekirinê careke din bar bike: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Fermandarî: `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z.
 
 ## Pêdiviyên
 
-DeepSeek Harness bi piştgiriya bundle; Node.js / npm ji bo sazkirinê; vectors herêmî pêwîst `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness bi piştgiriya bundle; Node.js / npm ji bo sazkirinê; Vectorên herêmî `cd embed && npm install --ignore-scripts` dixwazin.
 
 ## Notên
 
-- `parameters` / `output.schema` di ctx.tools.register de divê standard JSON Schema (serûnek `required: [...]`) be.
-- Belge û taybetmendiyên temam bi Çînî û Îngilîzî ya Simplified di doc/ û doc/i18n/ de amade ne.
+- `parameters` / `output.schema` di ctx.tools.register de divê standard JSON Schema be (array `required: [...]`).
+- Belge û taybetmendiyên temam bi Çînî ya hêsankirî û Ingilîzî li jêr docs/ û docs/ i18n/ peyda dibin.
 
 ## License & Credits
 
-Li License di depoyê de; npm wek dsh-context-hub weşandin.
+Li ser npm wek dsh-context-hub hate weşandin.
 
 ---
 
