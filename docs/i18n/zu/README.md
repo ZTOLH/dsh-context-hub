@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub ⁇ Isikhungo Sokuqukethwe
+# dsh-context-hub — Context Hub
 
-I-plugin eyodwa ehlanganisa ukuhlanganiswa, inkumbulo kanye nokuqonda ndawonye kwiphakethe elilodwa le-DSH: faka kanye, i-JavaScript ye-ESM emsulwa kumgcini ngaphandle kwesinyathelo sokwakha, nedatha egcinwe ku-SQLite yendawo.
+One plugin that brings compaction, memory and insights together in a single DSH bundle: install once, pure ESM JavaScript on the host with no build step, and data stored in local SQLite.
 
 ## Izici
 
-- Memory: at turn / ekupheleni, imodeli wamanje kukhishwa izinkumbulo ihlelwe ukuthi kudlule 5 izinga criteria ngaphambi kokuba ibhalwe ku SQLite
-- Ukukhumbula: igama eliyisihluthulelo elihlanganisiwe + FTS5 trigram scoring nge-synonym expansion, i-scope weighting kanye ne-time decay, ngokuzithandela kuhlangene nokufana kwe-vector; kufakwe esinyathelweni esilandelayo njengereferensi kuphela
-- Ikhwalithi yokubuyisa: ukuhlolwa kwe-context_hub_probe izinga eliphezulu lokufinyelela nge-top-k nemibuzo ekhiqizwa ngokwakho; i-contex_hub_explain inikeza ukuhlukaniswa kwesilinganiso sento ngayinye
-- Ukuphatha: iseshini/iphrojekthi/izinga lomhlaba wonke, ukugcinwa kwe-TTL, ukukhishwa kwamandla kanye nokususwa kokungqubuzana
-- Compaction: reuses lwendabuko DSH compaction; nge compactor: hub it wraps ukufingqa (() futhi igcina izifinyezo njengoba izinkumbulo searchable
-- Ukubuyiselwa kwebanga eligoqiwe: kusesha i-log yeseshini ephelele kufaka phakathi amabanga agoqiwe, futhi kubuyisela umbhalo wokuqala nge-seq range, isifinyezo noma ukuvuleka okuguqukayo
-- Ukuqonda nokuhlola: indawo yokuqukethwe namathokheni aphelele, ukuhlukaniswa kokwakheka, inqolobane yokuphuma, i-watermark, amabanga ahlanganisiwe, ukucindezelwa kwakamuva, ukwakheka kwenkumbulo, inkomba yomyalezo, ijika lezindleko, ukususa okuthambile, uchungechunge lokuhlola nokukhishwa kweJSON
-- Ibhajethi eqinile: ukufakwa kokukhumbula okukodwa kunqunyelwe kuma-tokens ayi-1200 nama-ms angama-4000; ngesikhathi sokuphelelwa yisikhathi akukho lutho olufakwayo futhi kuphela ukukhumbula isikhathi sokuphelelwa isikhathi kuyabhaliswa
+- Memory: at turn/end, the current model extracts structured memories that pass 5 quality criteria before being written to SQLite
+- Recall: hybrid keyword + FTS5 trigram scoring with synonym expansion, scope weighting and time decay, optionally combined with vector similarity; injected into the next step as reference only
+- Ukuphela wokuhlala: context_hub_probe amalisa kweni kumthethwa kakhulu kweni kuthi kakhulu; context_hub_explain amabonisa ukwazi wokuhlala kweni kakhulu
+- Umgama: umthethwa kweni session/project/global, ukuze kwenza kakhulu, ukuthi kakhulu, ukuthi kakhulu, ukuthi kakhulu
+- Ukuphela: amalisa ukuphela wokuhlala kweni DSH; kwenza kakhulu, hub amabonisa summarize() kwesibili esibili kakhulu kwenzelela
+- Ukuze kusuka kweni mthethwa: amalisa kweni log kweni session kwenzelela, kwenzelela kweni mthethwa, kwenzelele kweni kakhulu, ukuthi kakhulu
+- Ukuphela wokuhlala kwesibili: ukuphela wokuhlala, ukuphela wokuhlala, ukuphela wokuhlala, ukuphela wokuhlala, ukuphela wokuhlala, ukuphela wokuhlala, ukuphela wokuhlala, ukuphela wokuhlala, ukuphela wokuhlala, ukuphela wokuhlala, ukuphela wokuhlala, ukuphela wokuhlala
+- Ukuphela wokuhlala: kakhulu kweni kuthi kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakhulu kakh
 
 ## Qala Ngokushesha
 
-Faka (npm, iqoqo elincane): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Noma nge-Marketplace -> Engeza Inkomba -> I-Context Hub; izinkomba zasendaweni kanye nezinqolobane ze-.tgz ezinokuxhomekeka nazo ziyasekelwa.
-Layisha kabusha ngemuva kokuhlela umthombo ngaphandle kokufaka kabusha: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Imiyalo: `/context-hub compact`, `/context-hub status`, ZMP2Z, ZPP3Z.
+Install (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Ukuze amalaza kwa Marketplace -> Add Index -> Context Hub; amalaza kweni lokho ya lokho leliphakisa na.tgz amalaza kweni kweni kungakho kweni lokho ya lokho leliphakisa na.tgz
+Ukuphela kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakhulu kwenze kakh
+Ikhaya: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`.
 
 ## Izidingo
 
-I-DeepSeek Harness enokusekelwa kwe-bundle; i-Node.js/npm yokufakwa; ama-vector endawo adinga i-`cd embed && npm install --ignore-scripts`.
+DeepSeek Harness kwesibili ya bundle; Node.js/npm kwenza kweni; vectors lokho kwenza `cd embed && npm install --ignore-scripts`
 
 ## Amanothi
 
-- I-`parameters` / `output.schema` ku ctx.tools.register kufanele ibe yi-JSON Schema ejwayelekile (i-array `required: [...]`).
-- Imibhalo nemininingwane ephelele iyatholakala ngesiShayina Esenziwe Lula nangesiNgisi ngaphansi kwe-docs/ ne-docs / i18n/.
+- `parameters` / `output.schema` andlala kweni ctx.tools.register sasika kakhulu JSON Schema (array `required: [...]`)
+- Ukwenza wokuphela kwa isiphi kwa Zulu kwa Zulu kwa docs/ kwa docs/i18n/
 
 ## Amalayisense Nezikweletu
 
-Bheka i-LICENSE esikhungweni; eshicilelwe ku-npm njenge-dsh-context-hub.
+Ukwenza wokuphela kwa isiphi kwa Zulu kwa Zulu kwa repo; abalaki kwa npm as dsh-context-hub
 
 ---
 
