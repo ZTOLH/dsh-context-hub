@@ -2,38 +2,38 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Hiji plugin nu brings compression, mémori jeung wawasan babarengan dina hiji bundle DSH tunggal: masang sakali, murni ESM JavaScript dina host tanpa hambalan ngawangun, sarta data disimpen di SQLite lokal.
+Hiji plugin nu brings compaction, memori jeung wawasan babarengan dina hiji bungkus DSH tunggal: install sakali, murni ESM JavaScript dina host kalawan euweuh lengkah ngawangun, sarta data disimpen di SQLite lokal.
 
 ## Fitur-fitur
 
-- Mémori: di turn/end, modél ayeuna extracts memori terstruktur nu lulus 5 kriteria kualitas saméméh ditulis ka SQLite
-- Émut: kecap konci hibrid + FTS5 trigram scoring kalawan ékspansi sinonim, weighting ruang lingkup jeung waktu decay, optionally digabungkeun jeung kasamaan vektor; disuntik kana hambalan saterusna salaku rujukan wungkul
-- Kualitas recovery: context_hub_probe nguji laju hit top-k kalawan queries timer dihasilkeun; context_hub _explain méré breakdowns skor per item
-- Pamaréntahan: sési/proyék/tingkat global, arsip TTL, penggusuran kapasitas jeung panggantian konflik
-- Compaction: ngagunakeun ulang DSH compaction asli; kalawan compactor: hub eta wraps summate() jeung nyimpen ringkesan salaku memori searchable
-- Pamulihan jangkauan dilipat: milarian log sési lengkep kalebet rentang dilipat, sareng mulangkeun téks aslina ku rentang seq, ringkesan atanapi ngabareuhkeun anu tiasa dibalikkeun
-- Wawasan jeung audit: permukaan kontéks sarta total tokens, breakdown komposisi, cadangan kaluaran, watermark, range ditunda, compaction anyar, komposisi mémori, indéks pesen, kurva biaya, soft delete, ranté audit jeung ékspor JSON
-- Budget teuas: hiji injection recall tunggal diwatesan dina 1200 token jeung 4000 ms; dina timeout nanaon disuntik sarta ngan recall-timeout anu logged
+- Memori: di giliran / ahir, model ayeuna extracts memori terstruktur nu lulus 5 kriteria kualitas saméméh keur ditulis ka SQLite
+- Ngingetkeun: kecap konci hibrid + FTS5 trigram scoring sareng ékspansi sinonim, beurat ruang lingkup sareng karusakan waktos, opsional digabungkeun sareng kamiripan vektor; disuntik kana léngkah salajengna salaku rujukan wungkul
+- Kualitas retrieval: context_hub_probe tés top-k laju hit jeung queries timer dihasilkeun; context_hub _ explain méré per item peupeus skor
+- Governance: sési / proyék / tingkat global, TTL arsip, eviction kapasitas jeung konflik ngaganti
+- Compaction: reuses native DSH compaction; with compactor: hub it wraps summarize ((() and stores summaries as searchable memories
+- Pamulihan rangkep: milarian log sési lengkep kaasup rangkep anu dilipat, sareng mulangkeun téks aslina ku seq range, ringkesan atanapi unfold reversibel
+- wawasan jeung Inok: permukaan konteks jeung total tokens, komposisi ngarecah, output cadangan, watermark, ranges folded, compaction anyar, komposisi memori, talatah indéks, kurva ongkos, lemes ngahapus, ranté Inok jeung JSON ékspor
+- anggaran teuas: hiji injection recall tunggal ieu capped di 1200 tokens na 4000 ms; dina timeout nanaon anu disuntik jeung ngan recall-timeout ieu logged
 
 ## Mimiti Gancang
 
-Pasang (npm, bundel sempit): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Atawa via Marketplace -> Tambahkeun Indéks -> Kontéks Hub; direktori lokal jeung arsip.tgz kalawan kagungan ogé dirojong.
-Reload sanggeus ngedit sumber tanpa reinstalling: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Paréntah: `/context-hub compact`, `/context-hub status`, ZTF2Z, ZFT3Z.
+Pasang (npm, iket langsing): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Atawa via Marketplace -> Tambahkeun Index -> Kontéks Hub; diréktori lokal jeung arsip.tgz kalawan dependencies ogé dirojong.
+Ngamuat deui sanggeus ngédit sumber tanpa reinstalling: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Paréntah: `/context-hub compact`, `/context-hub status`, ZMP2Z, ZPP3Z.
 
 ## Syarat
 
-DeepSeek Harness kalawan pangrojong bundle; Node.js/npm pikeun instalasi; vektor lokal merlukeun `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness kalayan pangrojong bundel; Node.js/npm pikeun instalasi; vektor lokal merlukeun `cd embed && npm install --ignore-scripts`.
 
 ## Catetan
 
-- `parameters` / `output.schema` dina ctx.tools.register kudu standar JSON Schema (baris `required: [...]`).
-- Dokuméntasi lengkep jeung spésifikasi aya dina basa Cina jeung Inggris anu disederhanakeun di docs/ jeung docs/i18n/.
+- `parameters` / `output.schema` di ctx.tools.register kudu jadi standar JSON Schema (array `required: [...]`).
+- Dokuméntasi jeung spésifikasi lengkep aya dina basa Cina Sederhana jeung Inggris di docs/ and docs/ i18n/.
 
 ## Lisénsi & Kredit
 
-Tingali Lisensi dina repositori; diterbitkeun dina npm salaku dsh-context-hub.
+Tingali LICENSE di gudang; diterbitkeun dina npm salaku dsh-context-hub.
 
 ---
 

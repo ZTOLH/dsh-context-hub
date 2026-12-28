@@ -2,38 +2,38 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Salah sawijining plugin sing nggawa kompak, memori lan wawasan bebarengan ing siji bundel DSH: instal sepisan, JavaScript ESM murni ing host tanpa langkah pambangunan, lan data sing disimpen ing SQLite lokal.
+Siji plugin sing ndadekke compaction, memori lan wawasan bebarengan ing siji bundel DSH: nginstal sapisan, murni ESM JavaScript ing host tanpa langkah mbangun, lan data disimpen ing SQLite lokal.
 
 ## Fitur
 
-- Memori: ing giliran / pungkasan, model saiki extracts memori terstruktur sing lulus 5 kriteria kualitas sadurunge ditulis kanggo SQLite
-- Elinga: tembung kunci hibrida + skor trigram FTS5 kanthi ekspansi sinonim, bobot ruang lingkup lan penurunan wektu, kanthi pilihan dikombinasikake karo kemiripan vektor; disuntikake menyang langkah sabanjure mung minangka referensi
-- Kualitas retrieval: context_hub_probe tes tingkat hit top-k kanthi pitakon sing digawe dhewe; context_hub _ explain menehi pecahan skor saben item
-- Pamaréntahan: sesi/proyek/tingkat global, arsip TTL, pengusiran kapasitas lan ngganti konflik
-- Compaction: nggunakake ulang kompaksi DSH asli; karo compactor: hub mbungkus ringkesan() lan nyimpen ringkesan minangka memori sing bisa digoleki
-- Restorasi kisaran dilipat: nggoleki log sesi lengkap kalebu kisaran dilipet, lan mulihake teks asli kanthi kisaran seq, ringkesan utawa mbukak sing bisa diowahi
-- Wawasan lan audit: permukaan konteks lan total token, pecahan komposisi, cadangan output, watermark, kisaran sing dilipat, kompaksi anyar, komposisi memori, indeks pesen, kurva biaya, ngilangi lunak, rantai audit lan ekspor JSON
-- Anggaran sing angel: injeksi recall siji diwatesi ing 1200 token lan 4000 ms; nalika wektu jeda ora ana sing disuntikake lan mung wektu jeda sing direkam
+- Memori: ing nguripake / mburi, model saiki extracts memori kabentuk sing pass 5 kritéria kualitas sadurunge ditulis kanggo SQLite
+- Ngelingake: tembung kunci hibrida + skor trigram FTS5 kanthi ekspansi sinonim, bobot ruang lingkup lan pembusukan wektu, bisa uga digabung karo kesamaan vektor; disuntikake menyang langkah sabanjure minangka referensi mung
+- Kualitas retrieval: context_hub_probe tes top-k hit rate karo pitakon sing digawe dhewe; context_hub _ explain menehi rincian skor saben item
+- Governance: sesi / proyek / tingkat global, arsip TTL, pengusiran kapasitas lan konflik sing diganti
+- Compaction: reuses native DSH compaction; karo kompaktor: hub iku mbungkus ngringkes (() lan nyimpen ringkesan minangka memori sing bisa digoleki
+- Restorasi rangkep: nggoleki log sesi lengkap kalebu rangkep, lan mulihake teks asli kanthi range seq, ringkesan utawa unfold reversibel
+- Wawasan lan audit: permukaan konteks lan total token, pamisahan komposisi, cadangan output, watermark, kisaran dilipat, kompak anyar, komposisi memori, indeks pesen, kurva biaya, mbusak alus, rantai audit lan ekspor JSON
+- Hard budget: siji injeksi recall diwatesi 1200 token lan 4000 ms; ing wektu mati ora ana sing disuntikake lan mung ngelingi-wektu metu
 
 ## Wiwit cepet
 
-Instal (npm, bundel ramping): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Utawa liwat Marketplace -> Tambah Index -> Hub Konteks; direktori lokal lan arsip.tgz kanthi gumantung uga didhukung.
-Reload sawise editing sumber tanpa nginstal maneh: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Komando: `/context-hub compact`, `/context-hub status`, ZTF2Z, ZFT3Z.
+Instal (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Utawa liwat Marketplace -> Tambah Indeks -> Hub Konteks; direktori lokal lan arsip.tgz kanthi katergantungan uga didhukung.
+Reload sawise nyunting sumber tanpa nginstal maneh: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Komando: `/context-hub compact`, `/context-hub status`, ZMP2Z, ZPP3Z.
 
 ## Syarat
 
-DeepSeek Harness kanthi dhukungan bundel; Node.js/npm kanggo instalasi; vektor lokal mbutuhake `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness kanthi dhukungan bundel; Node.js / npm kanggo instalasi; vektor lokal mbutuhake `cd embed && npm install --ignore-scripts`.
 
 ## Cathetan
 
-- `parameters` / `output.schema` ing ctx.tools.register kudu standar JSON Schema (sistem `required: [...]`).
-- Dokumen lan spesifikasi lengkap kasedhiya ing basa Cina sing disederhanakake lan Inggris ing docs/ lan docs/i18n/.
+- `parameters` / `output.schema` ing ctx.tools.register kudu standar JSON Schema (array `required: [...]`).
+- Dokumen lan spesifikasi lengkap kasedhiya ing basa Cina Sederhana lan Inggris ing docs / lan docs / i18n /.
 
 ## Lisensi & Kredit
 
-Deleng Lisensi ing repositori; diterbitake ing npm minangka dsh-context-hub.
+Deleng LICENSE ing repositori; diterbitake ing npm minangka dsh-context-hub.
 
 ---
 
