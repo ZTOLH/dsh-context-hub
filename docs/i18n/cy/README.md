@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub ⁇ Context Hub
+# dsh-context-hub — Gweld y gweithredu
 
-Un plugin sy'n dod â chyfynghio, cof a gwybodaeth ynghyd mewn un bunel DSH: gosod unwaith, JavaScript ESM pur ar y cynnal heb unrhyw gam adeiladu, a data a storio yn SQLite lleol.
+Un plugin sydd wedi gweithredu, y gweithredu, y gweithredu a'r gweithredu yn un ffordd DSH: gwnewch yn unig, ESM JavaScript ar gyfer y rhifau, gan fod y gweithredu yn cael ei ddefnyddio ar gyfer y rhifau, ac mae'r data yn cael ei ddefnyddio ar gyfer y SQLite.
 
 ## Mae'r nodweddion
 
-- Cof: ar y tro/y diwedd, mae'r model presennol yn tynnu coffrau strwythuredig sy'n pasio 5 criteriau ansawdd cyn eu ysgrifennu i SQLite
-- Athraffu: geiriau allweddol hybridd + sgôr trigram FTS5 gyda ehangu synonim, pwysau cwmpas a disgyn amser, yn cael ei gymharu'n ddewisol â chymheithiad cefnog; yn cael ei roi i'r cam nesaf fel cyfeirio yn unig
-- Gweithrediad ad-drin: testu context_hub_probe ar gyfer cyfradd y clud o'r top-k gyda cheisiadau a gynhyrchir eu hunain; mae context_hub _ explain yn rhoi torri sgôr pob eitem
-- Rheoli: sesiwn/prosiect/lyfrau byd-eang, archwilio TTL, dileu gallu a thrydo gwrthdaro
-- Compaction: mae'n ail-fynddio compaction DSH naturiol; gyda compactor: hub mae'n lludo cyfieithiad() ac yn storio cyfieithiadau fel cof chwilio
-- Adfer canfyddiedig: mae'n chwilio am y gofnod sesiwn llawn gan gynnwys canfyddiadau wedi'u casglu, ac yn adfer testun wreiddiol gan ran cyfres, cyfamser neu ddatblygiad gwrthdaro
-- Ystyr a chadw: wyneb cyd-destun a'r tokeni cyfanswm, torri comosiwn, adnodiau o ganlyniad, marc dŵr, ystod wedi'i ddilysu, cwmpacio diweddar, cyfansoddiad cof, index neges, gwiriw cost, dileu mor ysgafn, gadwyn archwilio ac allforio JSON
-- Buddsoddi'n anodd: mae cyfyngiad un ar gyfer yr argyfwng yn 1200 token a 4000 ms; ar amser-dalu dim yn cael ei argyfwrdd ac dim ond y amser-dall-dalu sydd wedi'i gofnodi
+- Y gweithredu: yn y gweithredu a chyflwr, mae'r model yn gweithredu ar gyfer y gweithredu sydd wedi gweithredu 5 gweithredu cyn ymddangos.
+- Yn y gweithredu: gweithredu ar gyfer y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y gweithredu, yn y g
+- Gweithredu ar gyfer y fath: mae context_hub_probe yn gweithredu ar gyfer y rhif o'r ddyddiad ar gyfer y fath, ac mae context_hub_explain yn cynnig y fath ar gyfer y rai
+- Gwneud y gweithredu: y rhifau o session, project a global, y archifion TTL, y gweithredu ar gyfer y gweithredu a'r gweithredu ar gyfer y gweithredu yn ymddangos
+- Gwneud y fath: mae'n ddefnyddio'r gweithredu DSH; mewn y gweithredu, mae hub yn cynnig summarize() ac yn gweithredu ar gyfer y gweithredu ar gyfer y gweithredu
+- Gwneud y fath ar gyfer y gweithredu: mae'n gweithredu ar gyfer y log o'r session, gan fod y rhifau o'r gweithredu yn ymddangos, ac yn gweithredu ar gyfer y gweithredu ar gyfer y gweithredu
+- Gweithredu a gweithredu: y fath o'r gweithredu, y rhifau o'r gweithredu, y gweithredu ar gyfer y gweithredu, y gweithredu ar gyfer y gweithredu, y gweithredu ar gyfer y gweithredu, y gweithredu ar gyfer y gweithredu, y gweithredu ar gyfer y gweithredu, y gweithredu ar gyfer y gweithredu, y gweithredu ar gyfer y gweithredu, y gweithredu ar gyfer y gweithredu, y gweithredu ar gyfer y gweithredu, y gweithredu ar gyfer y gweithredu
+- Gweithredu ar gyfer y fath: mae'n cael ei gynnig yn 1200 rhif o'r gweithredu ac yn 4000 ms; mewn y gweithredu, mae'n cael ei gynnig yn 1200 rhif o'r gweithredu ac yn 4000 ms; mewn y gweithredu, mae'n cael ei gynnig yn 1200 rhif o'r gweithredu ac yn 4000 ms
 
 ## Dechreuad cyflym
 
-I osod (npm, bunel cŵl): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Neu drwy Marketplace -> Add Index -> Context Hub; mae cyfeiriadau lleol a chyfreithfeydd.tgz gyda dibynnuoedd hefyd yn cael eu cefnogi.
-Rhwyd-rwytho ar ôl golygu ffynhonnell heb ail-gynhyrchu: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Ystyr: `/context-hub compact`, `/context-hub status`, ZTF2Z, ZT3Z.
+Gweithredu (npm, gweithredu ar gyfer y gweithredu): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+A gweithredu ar gyfer y gweithredu -> Gwneud y gweithredu -> Context Hub; mae'r gweithredu ar gyfer y gweithredu a'r.tgz ar gyfer y gweithredu yn cael eu gynnig.
+Gweithredu ar gyfer y gweithredu ar gyfer y gweithredu: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Gweithredu: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`
 
 ## Gofynion
 
-DeepSeek Harness gyda chymorth bwnc; Node.js/npm ar gyfer gosod; mae angen `cd embed && npm install --ignore-scripts` i vectorau lleol.
+DeepSeek Harness gyda gweithredu ar gyfer y gweithredu; Node.js/npm ar gyfer y gweithredu; mae'r gweithredu ar gyfer y gweithredu yn cael ei gynnig yn `cd embed && npm install --ignore-scripts`
 
 ## Nodynnau
 
-- Rhaid i `parameters` / `output.schema` yn ctx.tools.register fod yn Scam JSON safonol (arrey `required: [...]`).
-- Mae'r dogfennau a'r manylion llawn ar gael yn Saesneg a Sinoaidd Sympleiddig o dan doc/ a doc/i18n/.
+- `parameters` / `output.schema` yn ctx.tools.register mae'n cael ei gynnig yn y fath o'r gweithredu (array `required: [...]`)
+- Mae'r ffordd a'r gweithredu yn ymddangos yn y Sylfaen Cymraeg ac yn Saesneg yn y ddirewiau/ a docs/i18n/.
 
 ## Cyfarwydded & Credyd
 
-Edrych ar LICENSE yn y gofalfa; wedi'i gyhoeddi ar npm fel dsh-context-hub.
+Gwnewch ar gyfer y LICENS in y gweithredu; wedi bod yn npm fel dsh-context-hub.
 
 ---
 
