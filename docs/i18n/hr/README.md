@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub ⁇ Context Hub
+# dsh-context-hub — Kontekstni centar
 
-Jedan plugin koji povezuje kompaktnost, pamćenje i uvide u jednom DSH paketu: jednom instalirati, čist ESM JavaScript na hostu bez koraca izgradnje i podaci pohranjeni u lokalnom SQLite.
+Jedan dodatak koji zajedno kombinira kompakciju, memoriju i analize u jednom paketu DSH: instaliraj samo jednom, čist ESM JavaScript na hostu bez koraka izrade, podaci se sprema u lokalnom SQLite.
 
 ## Označenja
 
-- Pamćenje: na kraju/krajem trenutnog modela izvlače strukturirane pamćenja koje prolaze 5 kvalitetskih kriterija prije nego što budu napisane SQLite
-- Podsjetimo: hibridna ključna riječ + FTS5 trigramska ocjena s sinonimom proširenja, težine obima i vremenskog propadanja, opcijno kombinirana s vektorskom sličnostjo; ubrizgava se u sljedeći korak samo kao referent
-- Kvalitet prikupljanja: context_hub_probe testira vrhunski k hit stopa s samostalno generiranim upitima; context_hub _ explain daje razdvajanje bodova po elementu
-- U skladu s člankom 1. stavkom 3. točka 4.
-- Kompacija: ponovno koristi izvornu DSH kompakciju; sa kompaktorom: čvorom obukao je podsumice() i pohranjuje povzetek kao tražljive uspomene
-- Obnova složenog raspona: pretražuje cijeli dnevnik sesije uključujući složene rasponove i vraća izvorni tekst po razponu, podsumici ili reverzibilnom odvijaju
-- Uvod i revizija: kontekstna površina i ukupni tokeni, razgradnja sastava, rezerva izlaza, vodena oznaka, sklopljeni rasponovi, nedavno spajanje, sastav memorije, indeks poruke, krivu troškova, soft delete, audit lanca i izvoz JSON-a
-- Uloženi proračun: jedna injekcija povlačenja je ograničena na 1200 tokena i 4000 ms; u vremenskoj prekidnici ništa se ne uvlači, a registrirana je samo upotreba vremena povlačenja
+- Memorija: na svakom koraku ili kraju, trenutni model extrahuje strukturirane memorije koje prolaze 5 kriterijuma kvalitete prije nego što se snimaju u SQLite
+- Pripomjena: hibridna kombinacija ključnih riječi i FTS5 trigram skoriranja s proširenjem sinonima, težinskim omjerom i vremenskom umanjenjem, opcionalno kombinirana s vektorskom sličnošću; unesena u sljedeći korak kao samo referenca
+- Kvalitet preuzimanja: context_hub_probe testira hit rate top-k s samog generiranog upita; context_hub_explain daje detaljne razlike po stavku
+- Obrada: nivoi sesije/projekta/globalnih, arhivacija TTL, odbacivanje kapaciteta i suprotnost prevlače
+- Skraćivanje: koristi nativno skraćivanje DSH; s kompaktorom: hub obavija summarize() i sprema zbirke kao pretražive spremište
+- Vraćanje podataka iz zaključanih opsega: pretražuje cijeli log sesije uključujući zaključane opsege, a vraća originalni tekst prema rednom opsegu, zbirci ili obrnutom razvijenju
+- Analize i audit: površina konteksta i ukupni tokeni, razgradnja sastava, rezervacija izlaza, vodnik, zaključani opisi, posljednje skraćivanje, sastav spremišta, indeks poruke, krivulja troškova, odbacivanje, niz auditiranja i izvoz u JSON
+- Tvrdi budžet: jedan unos prikaza je ograničen na 1200 tokena i 4000 ms; ako dođe do vremenskog ograničenja, ništa se ne unosi i samo se logira vremensko ograničenje za prikaz
 
 ## Brz početak
 
-Ugrađen (npm, tanki paket): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Ili putem Marketplace -> Add Index -> Context Hub; lokalni direktoriji i.tgz arhivi s zavisnostima također su podržani.
-Priključivanje nakon uređivanja izvor bez ponovno instalacije: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-U skladu s člankom 4. stavkom 1. točka 3.
+Instalacija (npm, smanjena paketa): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Ili kroz Marketplace -> Dodaj indeks -> Context Hub; lokalne direktorije i.tgz arhivne datoteke s ovisnostima su također podržane
+Ponovno učitavanje nakon uređivanja izvornog sadržaja bez ponovne instalacije: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Naredbe: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`
 
 ## Zahtjevi
 
-DeepSeek Harness s podrškom za paket; Node.js/npm za instalaciju; lokalni vektori zahtijevaju `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness s podrškom za pakete; Node.js/npm za instalaciju; lokalni vektori zahtjevaju `cd embed && npm install --ignore-scripts`
 
 ## Unimka
 
-- `parameters` / `output.schema` u ctx.tools.registeru mora biti standardna JSON Schema (sporuka `required: [...]`).
-- Potpuna dokumentacija i specifikacije dostupne su na pojednostavljenom kineskom i engleskom jeziku pod dokumentima/ i dokumentima/i18n/.
+- `parameters` / `output.schema` u ctx.tools.register mora biti standardni JSON Schema (niz `required: [...]`)
+- Potpuna dokumentacija i specifikacije su dostupna u pojednostavljenoj kineskoj i engleskoj verziji u docs/ i docs/i18n/.
 
 ## Licencje i krediti
 
-U skladu s člankom 1. stavkom 3. točka 2.
+Pogledajte LICENSE u repozitoriju; objavljeno na npm kao dsh-context-hub.
 
 ---
 
