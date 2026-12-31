@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub ⁇ Context Hub
+# dsh-context-hub — Context Hub
 
-Mä plugin ukax compactación, memoria ukat amuyt'awinak mayacht'i mä sapa DSH paquete ukaru: mä kutiw instalatäni, ESM JavaScript purak host ukan jan luräwimpi, ukatx datos almacenados en SQLite local.
+Un plugin qupatx mä DSH bundle-n ch'amachañ, mä memoria ukat mä conocimiento apsutap uñacht'aya: instalación una sola vez, puro ESM JavaScript en el host sin construcción paso alguno y datos almacenados en local SQLite.
 
 ## Características
 
-- Amtaña: turn/end uksanxa, jichha modelox amtanak apst'i, ukax 5 criterios de calidad ukanak apt'i SQLite ukar qillqantayañkama
-- Amuyasiñataki: Keyword híbrido + FTS5 trigrama puntuación expansión sinónima, peso del alcance y desintegración temporal, opcionalmente combinada con similitud vectorial; akax mä referencia ukjamakiw qhipa t'aqa tuqirux apkatata
-- Qhiptayaña: contex_hub_probe yant'awinaka top-k hit tasa auto generación de consultas ukampi; context_hub_explain uñachayirixa sapa item puntuaciones ukanak churi
-- Gobierno: sesion/proyecto/niveles globales, TTL archivado, desalojo de capacidad ukat jan walt'awinakat arxataña
-- Compactación: reutiliza la compactación nativa de DSH; con compactador: hub sumariza (suma) y almacena resúmenes como memorias buscadas
-- Jisk'achat wakichäwi: taqpacha wakichäw qillqatanak uñakipi, ukjamaraki jisk'achata wakichäwinaka, ukatx nayrïr qillqaw kutkatayasi, juk'achat uñakipäwi jan ukax maysar kutt'ayat uñakipäwirjama
-- Uñt'awinaka ukat uñakipawinaka: superficies de contexto ukat tokenes totales, desglose de composición, reserva de salida, marca de agua, rangos plegados, compactación reciente, composición de memoria, índice de mensajes, curva de costos, borrado suave, cadena de auditoría ukat JSON export
-- Jark'a qullqi: mä sapa mayt'äwix 1200 fichas ukat 4000 ms ukch'apxiwa; pachanakatx janiw kunas mayt'atäkiti, ukatx pachanakakiw mayt'asixa.
+- Memoria: at turn/end, ukaw mä modeloxa, mä memorian jan walt'äwinak lurat 5 criterios de calidad pasani uka memorías estructuradas-ax SQLite-r irpañataki
+- Recall: palabra clave híbrida + FTS5 trigrama puntuación, sinónimo expansion, scope weighting y tiempo decaimiento, opcionalmente combinado con vector similaridad; insertado en el siguiente paso como referencia solamente
+- Recuperación de calidad: context_hub_probe prueba top-k hit rate con consultas autogeneradas; context_Hub_explain da por ítem puntuaciones desglosadas
+- Gobierno: sesión/proyecto/nivel global, TTL archivonx, capacidad desalojo ukat conflicto supersede
+- Compactación: ukatachawayi nativo DSH compactación; compactor: hub-arux summarize() arunak sarxi, ukat summary-anak mä memorian jak'achasiñaw lurta
+- Restablecimiento de rango plegado: busca el registro completo del período de sesión incluyendo los intervalos plegados, y restaura el texto original por seq range, resumen o reversible despliegue
+- Insights and audit: contexto superficie ukat tokens totales, composición desglose, salida reserva, marca de agua, pliegos rangos, compactación reciente, memoria composición, mensaje índice, costo curva, soft delete, audit chain y JSON export
+- Hard budget: recall injection simplex 1200 tokens y 4000 ms; timeout-ax janiw inyectado utjkiti, recall-timeout-akiw log'ata
 
 ## Inicio Rápido
 
-Wakichata (npm, jisk'a chani): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Jan ukax Marketplace -> Add Index -> Context Hub; directorios locales ukatx archivos.tgz ukanakamp dependencias ukanakax yanapt'atarakiwa.
-Jisk'a chimpur wakichata: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Amtawinaka: `/context-hub compact`, `/context-hub status`, ZMP2Z, ZPP3Z.
+Instalar (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Ukhapatx Mercado -> Añadir índice -> Context Hub; ukatakiw yanapt'awayi directorios locales ukat.tgz archivonaka dependencias ukanakamp'a.
+Recargar después de editar el código sin volver a instalar: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Uka comandos: `/context-hub compact`, `/context-hub status`,`/context-hub review`,
 
 ## Requerimientos
 
-DeepSeek Harness ukamp yanapt'äwimpi; Node.js/npm instalación ukataki; vectores locales ukanakax `cd embed && npm install --ignore-scripts` uka mayiña.
+DeepSeek Harness bundle-t'aqa; Node.js/npm ukata; vectores localesax `cd embed && npm install --ignore-scripts` akat lurapxi.
 
 ## Nota
 
-- Ctx.tools.register ukan `parameters` / `output.schema` ukax JSON Schema estándar ukjamäñapawa (array `required: [...]`).
-- Taqpach documentonakampi, especificaciones ukanakampix chino simplificado ukat inglés arunakanw utji: docs/ ukat docs/ i18n/.
+- `parameters` / `output.schema` en ctx.tools.register debe ser estándar JSON Schema (array `required: [...]`).
+- Documentación ukat especificaciones completas utji chinés simplificadon, inglésan docs/ y docs /i18n/.
 
 ## Licencia & Créditos
 
-Uñt'ama LICENCIA ukanxa; npm uksan uñt'ayata dsh-context-hub.
+Qhurun LICENSE ukata; uka archivox npm-an dsh-context-hub sasaw uñt'ata.
 
 ---
 

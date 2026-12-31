@@ -2,38 +2,38 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Peteĩ plugin ombojoajúva compactación, memoria ha mba'ekuaarã peteĩ DSH atýpe: oñemoĩ peteĩ jey, purísimo ESM JavaScript pe hosting-pe ndaipórihápe tembiapo ñemopu'ã, ha umi dato oñeñongatúva SQLite local-pe.
+Peteĩ plugin omoirũva'ekue compacción, memoria ha información peteĩ paquete DSH-pe: instalaje peteĩ jey, JavaScript ESM purúpe host-pe ndaipórihápe etapa de construcción, ha dato oñeñongatuva'ekue SQLite local-pe.
 
 ## Mba'eporã
 
-- Mandu'a: oñemoambuévo / omohu'ãvo, pe modelo ko'ágãgua omboyke mandu'a oñemohendapyréva ohasáva 5 criterio de calidad ojehai mboyve SQLite-pe
-- Ñemomandu'a: ñe'ẽñemi híbrido + FTS5 trigrama puntuación sinónimo expansión, peso ámbito ha tiempo decaimiento, opcionalmente ojoajúva vector similitud; oñemoinge paso siguiente-pe referencia ramo añónte
-- Jehupytyrâ jejuhu: context_hub_probe test top-k hit rate umi porandu ijeheguíva; context_hub _explain ome'ê mba'e'oka rendápe
-- Gobernación: sesión/proyecto/niveles globales, archivo TTL, desalojo capacidad ha conflicto omyengoviáva
-- Compactación: oipurujey compactación DSH nativo; compactor ndive: hub ombojere resumen ha oñongatu resumen mandu'a ojehekaháicha
-- Ñembopyahu ojejopyva'ekue: oheka sesión tuichakue, oikehápe umi ojejapóva, ha omohendajey jehaipy ñepyrũmby ojehapykueho rire, resumen térã ñemboja'o ojehecháva
-- Ojekuaa ha ojehecha: superficie de contexto ha token total, desglose de composición, reserva de salida, marca de agua, rangos plegados, compactación reciente, composición de memoria, índice mensaje, curva costo, soft delete, cadena de auditoría ha exportación JSON
-- Presupuesto ijetu'úva: peteï injección de recuerdo ojejoko 1200 token ha 4000 ms; tiempo muerto jave ndojehechái mba'eve ha tiempo muerto jehaipyre añónte
+- Memoria: pukukue/pa'ũme, modelo ko'ãga omohendáva memoria oñemohendava ohasáva 5 criterio de calidad-pe ha ojehai mboyve SQLite-pe
+- Emomandu'a: ñe'ẽmbyru hybrida + FTS5 trigrama puntuación expansión sinonimada, peso de alcance ha tiempo decadencia, opcionalmente combinado con similitud vector; inyectado al siguiente paso como referencia solamente
+- Jehupytyporã: context_hub_probe omotenonde tesapyso top-k jehupytyha umi jeporandu ojejapóva ijeheguiete; context_hub _explain ome'ẽ puntuación ñemohenda elemento-pe
+- Gobernanza: sesión/proyecto/nive global, archivado TTL, desalojo capacidad ha conflicto ñemongu'e
+- Compacción: oipuru jey compacción DSH nativo; con compactor: hub ojopy resumen() ha omohendáva resumido memoria-ramo
+- Ñembopyahu ñembosarái: oheka sesión pukukue, umi ñembosarairõ ñembosarasýva ndive, ha omopu'ã jey texto original range secuencia, resumen térã reversible reve
+- Ñemohenda ha ñemuha: superficie contexto ha tokens totais, ñemohenda ñemboja'o, reserva de salida, marca de agua, gama pyti'a, compacción reciente, composición de memoria, índice de mensaje, curva de costo, soft delete, cadena de auditoría ha exportación JSON
+- presupuesto duro: peteĩ inyección de recuerdo ojehupytýva 1200 token ha 4000 ms; tiempo muerto-pe ndaipóri mba'eve ojehepyme'ẽva ha ojehaíva rememombe'u tiempo límite añoite
 
 ## Oñepyrũ pya'e
 
-Oñemoĩ (npm, bundle hakúva): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Térã Marketplace -> Add Index -> Context Hub rupive; umi directorio local ha archivo.tgz oguerekóva dependencia avei ojeipytyvõ.
-Emyenyhẽ je'epyre embohekopyahu rire: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Umi mando: `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z.
+Instalación (npm, paquete ipya'e): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+térã Marketplace -> Add Index -> Context Hub rupi; umi directorio local ha archivo.tgz oguerekóva dependencia avei oñepytyvõ.
+Ojehupytyjey jehaijey ñemuha: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Ñe'ẽnguéra: `/context-hub compact`, `/context-hub status`, ZTF2Z, ZT3Z.
 
 ## Requisitos
 
-DeepSeek Harness oipytyvõva bundle; Node.js/npm oñemohenda hag̃ua; umi vector local oikotevẽ `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness ñepytyvõva'erã; Node.js/npm ñemohenda; vector local oikotevẽ `cd embed && npm install --ignore-scripts`.
 
 ## Ñemohenda:
 
-- `parameters` / `output.schema` ctx.tools.register-pe ha'eva'erã JSON Schema estándar (matriz `required: [...]`).
-- Documentación ha especificaciones henyhẽva oĩ chino simplificado ha inglés-pe docs/ ha docs/ i18n/.
+- `parameters` / `output.schema` ctx.tools.register-pe ha'eva'erã peteĩ esquema JSON estándar (array `required: [...]`).
+- Documentación ha especificaciones ipukúva oĩha chino ha inglés simplificado-pe doc/ ha doc/i18n/.
 
 ## Licencia & Créditos rehegua
 
-Ehecha LICENSE repository-pe; ojeikuaauka npm dsh-context-hub ramo.
+Ehecha LICENCE pe repositorio-pe; ojeikuaauka npm-pe dsh-context-hub ramo.
 
 ---
 
