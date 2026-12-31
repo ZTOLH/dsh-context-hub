@@ -2,38 +2,38 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Benn plugin bi di indi benn coppite, xët ak xam-xami ci benn benn jëfandikukat DSH: jële ko benn yoon, ESM JavaScript bu bees ci host bi amul benn wàllu jëfekaay, ak data yu ñu sàkk ci SQLite lokal.
+Am na benn plug-in bu boole compaction, mémoire ak xam-xam ci benn bundle DSH: installé ko benn yoon, pur ESM JavaScript ci host bi te amul genn tànk ci tabax, ak ay data yu ñu denc ci SQLite.
 
 ## Xët yi ci wàll gi
 
-- Xët wu ne: ci àgg/ñàmbaar, moduu bi nekk di jël xët yu ñu tëj yi gën a gëna 5 njariñu njariñu ngir bind leen ci SQLite
-- Xamal: baat bu bind ci njariñ gi + FTS5 trigram scoreing ak diggug làkk, diggug àdduna ak wàllu jamonoy, lu moytu ànd ak ñakk yu nexe; ñu tëj ci diggante yoon wi rekk ngir tekki
-- Jëfandikukat gi: context_hub_probe tes top-k hit rate ak laaj yu ñu génne ci boppam; context_hub _ explain di jox ay xët yi ci benn téere
-- Jëfandikukat: ñeeñal/projeet/géej yu mag, arxiwi TTL, dëkku ci kapasite ak wàccug xeex
-- Compaction: di jëfandikoowaat kompaction DSH; ak compactor: hub dafa daal summarise() te sàmm ay sammbaay yu nekk ci xët yi ñu mën a seet
-- Jëfandikukat bu ñu dajale: dafa seetlu diiwaanu jamono gi yépp, ci biir loolu am na ay jaare yu ñu dajale, te di delloo téksu wàll gi ci séq, summaris walla réerbéeyu
-- Xët yi ci wàll gi: suuf si nekk ci ndaje bi ak total tokens yi, diggug jëmm bi, reserwu génn-yëf, njiit, àdduna yu ñu daanu, coobare bu réer, jëmm ci xàmmu, indix xibaar, kurbu mbugal, soppi dëddu, séentu jégge ak export JSON
-- Jëfandikukat bu metti: benn xët ci jëlluwaat bi dafa am 1200 tokens ak 4000 ms; ci jamonoy jamonoy, dara du nekk ci jëlliwaat bi te jamonoy jujjul rekk la ñu sàmm
+- Ndimbalu: ci tukki bi/ci jeex bi, modil bu mu nekk di génne ay ndimbalu jëfekaay yu ànd ak 5 njàngat yu rafet bala ñu bind ko SQLite
+- Rappel: mot-clé hybride + trigram FTS5 avec expansion synonyme, pondération de la portée et décroissance temporelle, combiné en option avec similitude vectorielle; injecté dans l'étape suivante à titre de référence seulement
+- Jëfandikukat:context_hub_probe tests top-k hit rate with self-generated queries; context_hub_explain dafay joxe xët yi lëkkalook
+- Jëfandikukat: session/project/global tiers, TTL archiving, capacity eviction and conflict supersede
+- Compaction: reuses native DSH compaction; with compactor: hub it wraps summarize ((() and stores summaries as searchable memories
+- Jëfandikukat:Jëfandikukaay bu ñu mën a soppi: dafay seet ab téere bu mat sëkk bi, boole ci ay wàll yu ñu mën a sukkandikoo, te dina delloosi mbind mu jëkk gi ci wàll wi, kooku di jottali walla xët wu ñu mën a jubbanti
+- Xam-xam ak seetlu (audit): xët yi nekk ci suuf si ak xët yi mu tollu ci, séddale mbindeef mi, dencukaay bi ñu génne, màndargaayu ndox mi, range yi ñu tëddal, bindukaay bu bees bi, mbindeefug fàttaliku gi, indeks xibaar yi, coono yu bari yi, soppi wuññi yi, seetlu (Audit chain) ak jëli JSON
+- Jëfandikukat bu dëgër: benn jëtunukaay bu ñu fàttali dañu ko tëdd ci 1200 xëti joxe ak 4000 ms; bi jamono ji wéyul, dara du lajj te jamono ji ñu fàttale rekk lañuy dugal
 
 ## Jëfandikukat bu mucc
 
-Fëpp (npm, xët wu néew): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Walla ci Marketplace -> Add Index -> Context Hub; di wàll yuy dëkk ak.tgz arxiw yi ànd ak ay xët yi ñu koy topp.
-Jëfandikukat bi ñu koy jëfandikoo ci wàll: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Jëfandikukat: `/context-hub compact`, `/context-hub status`, ZTF2Z, ZT3Z.
+Jëfandikukat:
+Walla ci Marketplace -> Add Index -> Context Hub; téere yi ak.tgz archives yu ànd ak ay dependencies dañu koy jàpple itam.
+Dellu ci wii xët Jëfandikukat:
+Jëf: `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z.
 
 ## Yëfandikukat yi
 
-DeepSeek Harness ak toppitu bundle; Node.js/npm ngir tëj; vectéra yi nekk ci lokal yi soxla `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness ak ndimbalu mbëj; Node.js/npm ngir jëfekaay bi; vektor yi ci seen biir soxla nañu `cd embed && npm install --ignore-scripts`.
 
 ## Xët yi ci wàll gi
 
-- `parameters` / `output.schema` ci ctx.tools.register war na nekk JSON Schema standard (sarxalukaay `required: [...]`).
-- Xët yi ci wàll gi di wàll:
+- `parameters` / `output.schema` ci ctx.tools.register war na nekk JSON Standard Schema (array `required: [...]`).
+- Jëfandikoo gu mat sëkk bi ak li ñu ko tëral ci làkku Senegaal yu yomb yi ak angale mooy docs/ and docs/ i18n/.
 
 ## Lisans ak cox-cox
 
-Xët LICENSE ci repository bi; bi ñu bind ci npm, di dsh-context-hub.
+Xoolal LICENSE ci dencukaay bi; ñu bind ko ci npm ni dsh-context-hub.
 
 ---
 

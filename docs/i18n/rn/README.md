@@ -2,38 +2,38 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Igisomwa kimwe c'inyongera kizana ukuruhura, ukwibuka n'ubumenyi hamwe mu mugwi umwe wa DSH: kwinjiza rimwe, JavaScript ya ESM gusa ku mushingamateka ata ntambwe yo kubaka, no kubika amakuru mu SQLite y'aho.
+Umuti umwe utuma haboneka uburyo bwo guhanahana amakuru, kwibuka no gutahura ibintu ukoresheje DSH imwe gusa: kwinjiza rimwe, JavaScript ya ESM yonyene ku mugenzo ata ntambwe yo kwubaka, n'amakuru abitswe muri SQLite y'aho hantu.
 
 ## Ibimenyetso
 
-- Kwibuka: mu gihe c'ihindukira/iherezo, iyo moderi iriko iraca ironka ukwibuka kw'uburyo 5 guhanahana ivyiyumviro imbere y'uko yandikwa kuri SQLite
-- Niwibuke: ijambo ry'ibanze rya hybrid + FTS5 trigram scoring hamwe n'iterambere ry'amazina, uburemere bw'ibihe be n'ugutemba kw'igihe, bifatanije n'uko ibintu vyifashe mu buryo bw'imashini; injected into the next step as reference only
-- Uburyo bwo gusubiramwo: context_hub_probe igerageza igitigiri co hejuru c'ibipimo vy'amahitamwo n'ibibazo vyavyarwa ubwavyo; context_hub _ explain itanga ibice vyo gutandukana kw'amanota ku ngingo
-- Ubuyobozi: Inama/umushinga/ibice vyo kw'isi yose, kubika amakuru y'ibanga (TTL archiving), gutembagaza ubushobozi no gusubirira amakimbirane
-- Compaction: irongera gukoresha compression DSH kavukire; hamwe compactor: hub irapfuka raporo y'inkuru z'ibiriho() maze igakora impapuro z'inkuru nk'ibibutsa vyogirirwa ubushakashatsi
-- Gusubiza hamwe mu buryo bw'uruhara: kurondera mu bitabu vyose vy'ibiganiro harimwo n'ibice vyabipfutse, no kugarukana icanditswe co mu ntango ku rugero rw'ikiringo, muri make canke mu buryo buhindurwa
-- Ibisobanuro n'igikorwa co gusuzuma: ubuso bw'uruhande rw'imvugo be n'ibimenyetso vyose, ugutandukana kw'irondorwa ry'ibintu, igitigiri c'ibifungurwa, amazi y'amazi, ibipimo vy'ivyo guhingura, uguhanahana amakuru vuba, irondorwa ry"ubwibiko, indangururamajwi y'amajambo, igipimo c'amahera, ukwirengagiza mu buryo butomoye, urukurikirane rw'ugusuzuma no gucuruza JSON
-- Ingengo y'imari ikomeye: igiteramo kimwe c'ugusubiza inyuma kirakenewe ku marenga 1200 n'amasaha 4000; igihe cose hari umwanya, nta kintu na kimwe gitangwa kandi ugusubira inyuma ni kwo gusa kwinjizwa mu nyandiko
+- Kwibuka: mu guhinduranya/iherezo, imiterere y'ubu irakuramwo ivyibutsa vyatunganijwe birenga ibipimo 5 vy'ubwiza imbere yo kwandikwa muri SQLite
+- Kwibutsa: ijambo ry'ibanga ryihuta + FTS5 trigram scoring with synonym expansion, scope weighting and time decay, optionally combined with vector similarity; injected into the next step as reference only
+- Ubwiza bwo gusubiramwo: context_hub_probe igerageza top-k hit rate hamwe n'ibibazo vyakozwe ubwavyo; context_ hub_explain itanga amanota kuri buri kintu
+- Ubutegetsi: ikiringo/umugambi/ibice vy'isi yose, ububiko bwa TTL, ugukuraho ubushobozi no gusubirira amakimbirane
+- Compaction: isubiramwo native DSH compaction; hamwe na compactor: hub irapfukirana mu ncamake kandi ibika incamake nk'ivyibutsa bishobora gushakishwa
+- Gusubiza ibintu mu buryo: irondera inyandiko yose y'ikoraniro harimwo n'ibintu vyasubiwemwo, maze igasubiza ivyanditse mu ntango hakurikijwe aho vyagiye biherera, incamake canke uko vyasubiwe
+- Ivyigwa be n'ugusuzuma: ibivugwa mu gisomwa hamwe n'ibiharuro vy'ibiriho vyose, gutandukanya igiharuro c'ivyavuye mu bushakashatsi bwakozwe, ikigega co gusohora amakuru, ikimenyetso c'amazi, ibiharuro biherutse gufatirwa hamwe, igiharuro co mu bwenge, urutonde rw'ubutumwa, igicapo c'ikiguzi, guhanagura ibintu bitoroheye, urukurikirane rw'ugusuzumisha no kwinjiza JSON
+- Igitigiri c'amafaranga akoreshwa: igihe cose umuntu ashobora kwibutswa ikintu n'ibice 1200 vy'umwanya (tokens) hamwe na 4000 ms; mu gihe c'agahengwe nta kintu na kimwe gihingurwa kandi ni agahengwe gusa kahari
 
 ## Gutangura ningoga
 
-Gushiraho (npm, igipfunsi gitoyi): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Canke biciye kuri Marketplace -> Add Index -> Context Hub; amatariki yo mu karere be n'ibitabu vy'iminwe.tgz bifise ivyo bigenga na vyo nyene birashigikirwa.
-Kurungika amakuru inyuma yo kuyandika: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Amategeko: `/context-hub compact`, `/context-hub status`, ZTF2Z, ZT3Z.
+Gushira (npm, igitereko gito): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Canke ukoresheje Marketplace -> Add Index -> Context Hub; directories za hano iwacu hamwe na.tgz archives zifise dependencies nazo nyene zirashigikiwe.
+Subira kwinjiza inyuma y'uguhindura isoko utarinze gusubira kuyishiramwo: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Amategeko: `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z.
 
 ## Ibisabwa
 
-DeepSeek Harness ifise support ya bundle; Node.js/npm yo kwinjiza; Vektors z'aho zikeneye `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness hamwe n'inkunga y'ibikoresho; Node.js/npm yo kwinjiza; ibidandazwa vyo mu karere bisaba `cd embed && npm install --ignore-scripts`.
 
 ## Amanota
 
-- `parameters` / `output.schema` mu ctx.tools.register igomba kuba ari JSON Schema (array `required: [...]`).
-- Ibitabu n'ibimenyamenya vy'ido n'ido biriko biraboneka mu gishinwa gikoresha imvugo yoroshe be no mu congereza, biri munsi y'amajambo/ na docs/i18n/.
+- `parameters` / `output.schema` muri ctx.tools.register itegerezwa kuba Schema JSON isanzwe (urutonde `required: [...]`).
+- Inyandiko zuzuye hamwe n'amabwirizwa yatanzwe biri mu gishinwa coroshe no mu congereza ku mpapuro docs/ na docs/ i18n/.
 
 ## Urutonde rw'ibitabu vy'umutsindo
 
-Raba LICENSE mu bubiko; yasohowe kuri npm nk'ikigo c'imvugo dsh-context-hub.
+Raba LICENSE mu bubiko; yasohowe kuri npm nka dsh-context-hub.
 
 ---
 
