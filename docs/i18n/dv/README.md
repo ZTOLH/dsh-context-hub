@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub — ކޮންޓެކްސް ހަބް
+#  ⁇ Context Hub
 
-ހަމައެކަނި DSH ބަންޑެއްގައި އެކުލެވޭ އެއް ޕްލޮގްއިން: އެއްފަހަރު ހަރުކޮށް، ބިލްޑް ސްޓެޕްއެއް ނެތި ހޮސްޓްގައި ސާފު ESM ޖަވާސްކްރިޕްޓް އަދި ތައިލެންޑްގެ SQLite ގައި ރައްކާކޮށްފައިވާ މައުލޫމާތު.
+ ⁇ ️ ⁇ ️ ⁇ One plugin that brings compaction, memory and insights together in a single DSH bundle: install once, pure ESM JavaScript on the host with no build step, and data stored in local SQLite. ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 
 
 ## ސިފަތައް
 
-- ހަނދާން: turn/end ގައި، މިހާރުގެ މަންޒަރު5ގުނަ ފެންވަރު ކަނޑައެޅިފައިވާ ޝަރުތުތައް ފާސްކުރާ ހަދާފައިވާ ހަނދާންތައް ނެރެނީ SQLite އަށް ލިޔުމުގެ ކުރިން
-- ހަނދާންކޮށްދިނުމު: ހައިބްރިޑް އެކްސްޕްލޯރޝަން، ސްޕޮޓް ވޯޓަން އަދި ވަގުތީ އުނިވުން ހިމެނޭގޮތަށް FTS5 trigram ސްކޯކުރުން، ވެކްޓާ އެއްގޮތްވުމާއިއެކު އެކުލެވިގެންވާ އިޚްތިޔާރުތައް؛ ރިފަރެންސްގެ ގޮތުގައި އެކަނި ކުރިއަށް އޮތް ފިޔަވަޅަށް ޖަހާފައި
-- ހޯދުމުގެ ގާބިލްކަން: context_hub_probe އަމިއްލައަށް އުފައްދާފައިވާ ސުވާލުތަކާއެކު އެންމެމަތީގެ-k ހަޓް ރޭޓު ޓެސްޓުކުރެއެވެ; context_Hub_Explain އެއްޗެހީގެ މައްޗަށް ލިބޭ ގުނާލެވޭ ބައިތައް ދެއެވެ
-- ވެރިކަމުގެ ނިޒާމް: ސެޝަން/ޕްރޮޖެކްޓް/ދުނިޔެގެ ފެންވަރު، TTL އާކިއުލޭޓަރިން، ކުޅަދާނަކަން ނެގުމާއި ދެކޮޅުވެރިކަން ބަދަލުކުރުން
-- ގުރުބާންވުން: އަމިއްލަ DSH ގުރޫޕްކުރުން އަލުން ބޭނުންކުރެއެވެ. ގުރަހަވެރިޔާއާއެކު: ހަބް summarize () ވަޅުލައި އަދި ގުރާލެވޭ ހަނދާންތަކެއްގެ ގޮތުގައި ގުުރުބާނީތައް ރައްކާކުރެތެވެ
-- ފުޅާކުރެވިފައިވާ ގެ އަލުން އުފައްދައިލުމަށް: ފުޅާކުރެވުނު ތައް ހިމެނޭގޮތަށް މުޅި ސެޝަންގެ ލޮގުގައި ހޯދައި، seq ، މައުލޫމާތު ނުވަތަ އަނބުރާ ރައްދުކުރެވޭ ނުފުޅާލެވޭގޮތުން އަސްލު ލިޔުން އަލުން އުފެއްދެއެވެ
-- ތަފްސީލުތައް އަދި ޔަގީންކަން: ކޮންޓެކްސް ސްޕޭސް އާއި ޖުމްލަ ޓޯކަލް، އެކުލެވުން ބައިބައިވުން، ނަތީޖާ ރިޒާވް، ފެންމާނަ، ފުޅާކުރެވިފައިވާ ސަރަހައްދުތައް، އެންމެފަހުން ކޮމްޕެކްޓްކުރުން، ހަނދާނުގެ އެކުލެވުންތައް، މެސެޖުގެ އިންޑެކްސް، އަގުގެ ކަރުވަޅު، ފަސޭހައިން ފިލުވައިލުން، އޮޑިޓް ޗޭންޖް އަދި JSON އެކްސްޕޯޓް
-- ހަރުކަށި ބަޖެޓް: އެއްފަހަރުގެ ގޮވައިލުމުގެ އިންޖަކްޝަނެއް 1200 ޓޯކަލްތަކާއި 4000 މިނިޓަށް މަނާކުރެވެއެވެ. ވަގުތު ފާއިތުވެއްޖެނަމަ އެއްވެސް އެއްޗެއް ނުއިއްވަވާނެއެވެ. އަދި ގޮވައިލުމުގެ ވަގުތު ފާސްވުން އެކަނި ލިޔުއްވާނެތެވެ
+-  ⁇ Memory: at turn/end, the current model extracts structured memories that pass 5 quality criteria before being written to SQLite
+-  ⁇ ⁇ ⁇: ⁇ ♀ ⁇ ♂ ⁇ ‬ ⁇ ⁇ 
+-  ⁇ ⁇ ⁇: ⁇ ♀ ⁇ ♂ ⁇ ‬
+-  ⁇ Governance: session/project/global tiers, TTL archiving, capacity eviction and conflict supersede
+-  ⁇ Compaction: reuses native DSH compaction; with compactor: hub it wraps summarize ( ⁇ ) and stores summaries as searchable memories
+-  ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ 🏼 ⁇ 🏼 ⁇ 🏻 ⁇ 🏻 ⁇ ♀️ ⁇ 🏼 ⁇ ♂️ ⁇ 🏼 ⁇ 🏼 ⁇ ♀️
+-  ⁇ ️ Insights and audit: context surface and total tokens, composition breakdown, output reserve, watermark, folded ranges, recent compaction, memory composition, message index, cost curve, soft delete, audit chain and JSON export
+-  ⁇ Hard budget: a single recall injection is capped at 1200 tokens and 4000 ms; on timeout nothing is injected and only recall-timeout is logged
 
 ## އަވަސް ފެށުން
 
-`plugin_manager install_bundle(target="dsh-context-hub@1.8.1")` ހަރުކުރުން (npm، ސްލިމް ބުންޑެލް):
-ނުވަތަ މާކެޓްޕްލޭސް -> އިންޑެކްސް އިތުރުކުރުން -> ކޮންޓެކްސްޓް ހަބް މެދުވެރިކޮށް؛ ރަށްރަށުގެ ޑޭޓާބޭސްތަކާއި، އެޑްރެސް ފޮތްތައް އަދި ގުޅިފައިވާ.tgz އާކިވްތަކަށްވެސް އެހީތެރިވެދެއެވެ.
-ތަކެތި ތަމްސީލުކުރުމަށްފަހު އަލުން ހަރުނުކޮށް އަނބުރާ ގެންނަވާށެވެ: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-އަމުރުތައް: `/context-hub compact`، `/context-hub status`،`/context-hub review`،
+ ⁇ ⁇ ⁇ ( ⁇ ) ⁇ √ ( ⁇ )
+ ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ 🇪 ⁇ 🇪 ⁇ 🏼 ⁇ 🇪 ⁇ ⁇ 🇪 ⁇ 
+ ⁇ ⁇ ⁇: ⁇ ♂
+ ⁇ ⁇ ⁇ `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z
 
 ## ބޭނުންތެރިކަން
 
-ބެންޑަލް އެހީތެރިކަމާއެކު ދިގުހޯދުން ހަރނެސް؛ ހަރުކުރުމަށްޓަކައި Node.js/npm; `cd embed && npm install --ignore-scripts` ގެ ސަރަހައްދީ ވެކްޓަރުތައް ބޭނުންވެއެވެ.
+ ⁇ DeepSeek Harness with bundle support; Node.js/npm for installation; local vectors require `cd embed && npm install --ignore-scripts`.
 
 ## ލިއުންތައް
 
-- `parameters` / `output.schema` ގައި ctx.tools.register މިންގަނޑު JSON ޝީމާ (އަރެސް `required: [...]`) ވާންޖެހޭނެ
-- ފުރިހަމަ ލިޔެކިޔުންތަކާއި މަޢުލޫމާތުތައް ލުއިކޮށް ޗައިނީޒް އަދި އިނގިރޭސި ބަހުގައި docs/ އާއި docs /i18n/ ގެ ދަށުން ލިބެން ހުންނާނެއެވެ.
+-  ⁇ `parameters` / `output.schema` in ctx.tools.register must be standard JSON Schema (array `required: [...]`).
+-  ⁇ ⁇ ⁇ 
 
 ## ހުއްދައާއި، ޘަވާބު
 
-ރިޕޯރޓްގައިވާ ލައިސަންސް ބައްލަވާށެވެ; dsh-context-hub ގެ ގޮތުގައި npm ގައި ޝާއިޢުކުރިއެވެ.
+ ⁇ See LICENSE in the repository; published on npm as dsh-context-hub.
 
 ---
 
