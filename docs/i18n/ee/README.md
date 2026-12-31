@@ -2,34 +2,34 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Plugin ɖeka si hea nya, susu kple gɔmesesewo va ƒoe le DSH ƒe akpa ɖeka me: woada ESM JavaScript ɖe edzi zi ɖeka ko le host dzi eye wometsɔa nuŋlɔɖi aɖeke kpea eŋu o, eye wokpɔa nyatakakawo le SQLite me.
+Plugin ɖeka si hea compaction, memory kple nugɔmesesewo vɛ ɖekae le DSH bundle ɖeka me: woadzra ESM JavaScript dzadzɛ la ɖo zi ɖeka ko le amedzrodzeƒea dzi eye wometsɔa nuwo ƒoa ƒu o, eye wokpɔa nyatakakawo le SQLite me.
 
 ## Nɔnɔmeawo
 
-- Ŋkuɖoɖo: le tɔtrɔ/nuwuwu la, nuɖoanyi si li fifia ɖea ŋkuɖoɖo siwo ŋu wowɔ ɖoɖo ɖo si toa dzidzenu 5 dzi hafi ŋlɔa wo ɖe SQLite me
-- Ɖo ŋku edzi: nya vevi si wotsɔ do ƒome kple FTS5 trigram ƒe xexlẽdzesi kple ŋkɔ ɖeka ƒe kekeli, nu siwo woade dzesi le woƒe akpa dzi kple ɣeyiɣi ƒe kaklã, eye woate ŋu atsɔe akpe kple vector ƒe nɔnɔme; woagatsɔe ade afɔɖeɖe si kplɔe ɖo me abe nyatakaka ko ene
-- Numekuku ƒe nɔnɔme: context_hub_probe test top-k hit rate kple self-generated queries; context_hub _explain na numekɔkɔwo le nu siwo me woƒo nu tsoe la dzi
-- Dziɖuɖu: kpekpewo/dɔwo/xexea me katã ƒe akpa, TTL-a me nuŋɔŋlɔwo, ŋutetewo ɖeɖe ɖa kple nyaʋiʋliwo dzi ɖuɖu
-- Compaction: zãa DSH ƒe compaction; kple compactor: hub eƒoa nu ƒu (en) eye wòdzraa nuƒowo ɖo abe ŋkuɖoɖo siwo ŋu woate ŋu adii le ene
-- Xɔmegbɔdɔ ƒe gbugbɔɖoanyi: dia dɔwɔɣiwo katã ƒe nuŋlɔɖi siwo me xɔmegbɔgbɔ le hã, eye wògaɖoa ŋɔŋlɔ gbãtɔa ɖe ɖoɖo nu, kpukpui alo woʋuʋu
-- Ŋkuléle ɖe nuwo ŋu kple wo ŋuti dzikpɔkpɔ: nu siwo me nyawo le kple esiwo katã me nyawo le, ale si wowɔe ƒe akpa vovovoawo, nu siwo wotsɔ wɔ numekuku, nu siwo dzi wokpɔa mɔ ɖo, nu siwo me wodzidze la, nu siwo woŋlɔ ɖi, nu siwo ŋu wotrɔ asi le nyitsɔ laa, nu siwo le susu me, nyatakakawo ƒe xexlẽdzesi, ga ƒe ɖoɖowɔɖi, nya siwo woagblẽ le ame ŋu o, nu siwo woadzra ɖo kple JSON
-- Ga si woazã atsɔ akpɔ ga la dzi: woxe mɔ̃ ɖeka aɖe ƒe ɖoɖo ɖe ame ŋu be wòate ŋu axɔ token 1200 kple ms 4000; ne ɣeyiɣi vɔ̃ ɖo la, womegatsɔ naneke o eye nu si woŋlɔna koe nye gamea ƒe ɣeyiɣi vɔ̃
+- Ŋkuɖodzinya: le tɔtrɔ/nuwuɣi la, nuɖoanyi si li fifia ɖea ŋkuɖodzinyawo siwo me kɔ nyuie 5 tsoa eme hafi ŋlɔa wo ɖe SQLite
+- Ɖo ŋku edzi: hybrid keyword + FTS5 trigram scoring kple synonym expansion, scope weighting kple time decay, eye woate ŋu atsɔ vector similarity akpee; woade eme le afɔɖeɖe si kplɔe ɖo me abe nuŋɔŋlɔ ko ene
+- Exɔxɔ ƒe nɔnɔme: context_hub_probe test top-k hit rate kple self-generated queries; context_hub _explain na numekɔkɔwo le nu sia nu me
+- Dziɖuɖu: kpekpewo/dɔwo/xexea me katã, TTL ƒe nuŋlɔɖikɔntabubu, ŋusẽ ɖeɖe ɖa kple nyaʋiʋliwo dzi ɖuɖu
+- Compaction: zãa DSH ƒe compaction; kple compactor: hub eƒoa nu ƒu (en) eye wòdzraa nuƒowo ɖo abe ŋkuɖodzinu siwo ŋu woate ŋu adii le ene
+- Folded-range restoration: dia session log blibo la me kple folded ranges, eye egadzɔa original text to seq range, summary alo reversible unfold
+- Ŋkuléle ɖe nuwo ŋu kple wo me dzikpɔkpɔ: nu siwo le eme kple esiwo katã le eme, ale si wowɔe ƒe akpa vovovoawo, nu siwo wokpɔna la, tsiɖɔɖonuwo (watermark), nu siwo wotsɔ wɔ ɖoɖo be woaƒo ƒu (folded ranges), ale si wogbugbɔ ŋlɔe nyitsɔ laa (recent compaction), ale si woŋlɔa nyatakakawo (memory composition), nyatakakadzraɖoƒe (message index), ale si woazãe atsɔ adzra ɖo (cost curve), ale si woaɖe nyawo ɖa bɔbɔe (soft delete), ale si woawɔ numekuku (audit chain) kple ale si woaɖe JSON
+- Gadzraɖowɔƒe sesẽ: woxe mɔ ɖe ŋkubiã ƒe ɖoɖo ɖeka ŋu le 1200 tokens kple 4000 ms dzi; ne ɣeyiɣi ɖoɖi la, womena naneke o eye ŋkubiã-ɣeyiɣi ɖoɖi koe woléa ŋku ɖe eŋu
 
 ## Dze egɔme kaba
 
 Ðoɖo (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Alo to Marketplace -> Add Index -> Context Hub dzi; woxɔa nutoa me dɔdzesiwo kple.tgz nuŋlɔɖigbalẽ siwo ŋu wotɔ asii hã.
+Alo to Marketplace -> Add Index -> Context Hub dzi; woxɔa nutoa me dɔdzesiwo kple.tgz nuŋlɔɖigbalẽ siwo ŋu wotrɔ asi le hã.
 Xlẽ nu tso eŋu ne ètrɔ asi le eƒe dzɔtsoƒe ŋu eye mègaɖo edzi ake o: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
 Dɔdzikpɔlawo: `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z.
 
 ## Ele be woawɔ nu
 
-DeepSeek Harness kple nuƒle ƒe kpekpeɖeŋu; Node.js/npm na ɖoɖowɔɖi; nutoa me vectors bia `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness kple bundle support; Node.js/npm na installation; local vectors hia `cd embed && npm install --ignore-scripts`.
 
 ## Ŋɔŋlɔwo
 
 - Ele be `parameters` / `output.schema` le ctx.tools.register nanye JSON Schema (array `required: [...]`).
-- Agbalẽ siwo katã le agbalẽa me kple nya vevi siwo ku ɖe eŋu la le Eŋlisigbe kple Chinagbe me le docs/ kple docs/ i18n/ ƒe axawo.
+- Agbalẽ siwo katã le agbalẽa me kple nuŋɔŋlɔawo le Eʋegbe kple Chinagbe me le docs/ kple docs/ i18n/.
 
 ## Mɔɖeɖe & Gaɖenɔnɔ
 

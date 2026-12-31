@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub — Kontestu
+#  ⁇ Context Hub
 
-Uma ne'ebé iha uma ida, ho fatin no kondisaun hanesan, maibé la iha sistema eletrisidade ka bee-moos; ema barak mak hela de’it iha uma laran.
+ ⁇ ️ ⁇ ️ ⁇ One plugin that brings compaction, memory and insights together in a single DSH bundle: install once, pure ESM JavaScript on the host with no build step, and data stored in local SQLite. ⁇ ️ ⁇ 
 
 ## Karakterístika
 
-- Memória: iha turn/end, modelu atual extrai memória estruturadu ne'ebé pasa kritéria 5 antes atu hakerek ba SQLite
-- Recall: palavra-chave híbrida + pontuasaun trigrama FTS5 ho expansão sinónimu, pesoamentu eskala no decaiente tempu, kombinadu opsionál ho semelhanças vetor; injetada iha etapa tuirmai hanesan referénsia deit
-- Kalidade rekuperasaun: context_hub_probe teste taxa hit top-k ho pergunta auto-generadu; context_Hub_explain fó pontuasaun por item
-- Governasaun: sesaun/projeitu/nível globál, arkiviamentu TTL, evakuasaun kapásidade no supersede konflitu
-- Kompressaun: uza fali kompressaun nativu DSH; ho kompresór: hub nia envolve summarize() no armazena resuméssiu hanesan memóriu ne'ebé bele hetan
-- Restaurasaun intervalu-dobradu: troka iha rejimentu sesaun tomak inklui intervalu dobladu, no restabelese testu orijinál ho intervalu seq, rezumu ka desdobramento reversible
-- Insights and audit: context surface and total tokens, composition breakdown, output reserve, watermark, folded ranges, recent compaction, memory composition, message index, cost curve, soft delete, audit chain and JSON export
-- Presupostu di'ak: injesaun recall ida limitadu ba 1200 tokens no 4000 ms; iha tempu ramata lae, buat ruma sei la injetasaun no de'it oras-ramata recall mak bele hetan
+-  ⁇ Memory: at turn/end, the current model extracts structured memories that pass 5 quality criteria before being written to SQLite
+-  ⁇ Recall: hybrid keyword + FTS5 trigram scoring with synonym expansion, scope weighting and time decay, optionally combined with vector similarity; injected into the next step as reference only
+-  ⁇ Retrieval quality: context_hub_probe tests top-k hit rate with self-generated queries; context_Hub_explain gives per-item score breakdowns
+-  ⁇ Governance: session/project/global tiers, TTL archiving, capacity eviction and conflict supersede
+-  ⁇ Compaction: reuses native DSH compaction; with compactor: hub it wraps summarize ( ⁇ ) and stores summaries as searchable memories
+-  ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ 🏼 ⁇ ️ ⁇ ♀️ ⁇ ♂️ ⁇ 🏼
+-  ⁇ ️ Insights and audit: context surface and total tokens, composition breakdown, output reserve, watermark, folded ranges, recent compaction, memory composition, message index, cost curve, soft delete, audit chain and JSON export
+-  ⁇ Hard budget: a single recall injection is capped at 1200 tokens and 4000 ms; on timeout nothing is injected and only recall-timeout is logged
 
 ## Inísiu Rápidu
 
-Instala (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Ka via Marketplace -> Adisiona Índice -> Context Hub; diretór lokál no arkivi.tgz ho dependénsia mós suportadu.
-Recarga hafoin edita fonte la'ós reinstala: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Komandos: `/context-hub compact`, `/context-hub status`, ztp2z, zt3z.
+ ⁇ ⁇ ⁇ N/m2
+ ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ 
+ ⁇ ⁇ ⁇: ⁇ 
+ ⁇ `/context-hub compact`, `/context-hub status`, ZMP2Z, ZPP3Z.
 
 ## Requirements
 
-DeepSeek Harness ho suporta bundle; Node.js/npm ba instalasaun; vetores lokál presiza `cd embed && npm install --ignore-scripts`.
+ ⁇ DeepSeek Harness with bundle support; Node.js/npm for installation; local vectors require `cd embed && npm install --ignore-scripts`.
 
 ## Nota
 
-- `parameters` / `output.schema` iha ctx.tools.register tenke hanesan JSON Schema (array `required: [...]`).
-- Dokumentasaun no espesifikasaun kompletu iha chinés simplifikadu no inglés iha docs/ no docs /i18n/.
+-  ⁇ `parameters` / `output.schema` in ctx.tools.register must be standard JSON Schema (array `required: [...]`).
+-  ⁇ The full documentation and specifications are available in Simplified Chinese and English under docs/ and docs/ i18n/.
 
 ## Lisensiamentu & Kreditu
 
-Haree LICENSE iha repositoriu; publikadu iha npm hanesan dsh-context-hub.
+ ⁇ See LICENSE in the repository; published on npm as dsh-context-hub.
 
 ---
 

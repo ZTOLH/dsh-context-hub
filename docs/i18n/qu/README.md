@@ -2,38 +2,38 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Huk plugin, compactación, memoria y datoswan uj DSH pakallapi: huk kutilla instalasqa, ESM JavaScript purina hostpi mana ima ruwaypis kanchu, local SQLite nisqapi ima ima ima waqaychasqa.
+Huk plugin, compactacionta, memoriata, yachaykunatapas apamun DSH pakallapi: huk kutilla instalasqa, ESM JavaScript puraq host-pi mana ruwakunchu, hinallataq datos local SQLite-pi waqaychasqa.
 
 ## Imaynatan
 
-- Memory: turn/end, kay modeloqa extrae memories estructuradas 5 criterios de calidadta pasaqkunata SQLite-man qelqaspa
-- Yuyay: hybrid keyword + FTS5 trigram puntuación sinonim expansión, alcance ponderado y tiempo decaimiento, opcional combinado con vector similaridad; inyectado en el siguiente paso como referencia solamente
-- Qhapaq kay: context_hub_probe test top-k hit rate; context_hub _explain nisqaqa ima kaqkunapas puntapi t'ikrasqa
-- Gobierno: sesion/proyecto/niveles globales, TTL archivado, capacidad de desalojo y conflicto suplente
-- Compactación: DSH compactación nativo; compactadorwan: hub, sumariyta junt'an (y) y almacena resúmenes como memorias buscables
-- P'akisqa t'aqana: tukuy qillqata maskan, p'akisqa tarikunatapas, chantá ñawpa qillqasqata kutinmanta kutichin, qhellipi, p'akichisqa tarikunatapis.
-- Imaymana yachaykuna, audit: allpa, tukuy tokenkuna, composition breakdown, output reserve, watermark, folded ranges, recent compaction, memory composition, message index, cost curve, soft delete, audit chain and JSON export
-- Hard budget: huk kutillapi 1200 tokenwan 4000 ms nisqawan ch'aqwachin; timeout nisqata mana imapas churakunchu, recall-timeout nisqatallataq qillqasqa.
+- Memory: turn/end, kay modeloqa extrae memorias estructuradas 5 criterio de calidad nisqata pasachispa SQLite nisqaman qillqasqa
+- Yuyariy: Hybrid keyword + FTS5 trigram scoring synonym expansion, scope weighting and time decay, optionally combined with vector similarity; injected into the next step as reference only
+- Recuperación de calidad: context_hub_probe prueba top-k tasa de acierto con consultas generadas por sí mismo; context_hub _explain nisqaqa rikuchin imakunapaq puntapi t'ikrasqanta
+- Gobierno: sesion/proyecto/niveles globales, archivo TTL, desalojo de capacidad y conflicto suplente
+- Compaction: reuses native DSH compaction; with compactor: hub it wraps summarize ((() and stores summaries as searchable memories (p'uchukayqa, kaypi t'ikrasqa)
+- P'akisqa t'aqa wasikunata allichay: tukuy p'akisqa tiqsimuyuntinpi maskhachin, chaymanta ñawpa qillqasqata allichan.
+- Imaynatas qhawanku, imaynatan qhawanku: allpamanta willakuykuna, tukuy willakuykunapas, qillqasqa kaqkuna, imachus qelqakunapi rikhurin chaykunapas, ruwayninmanta willakuykuna.
+- Hard budget: huk kutillapi 1200 tokenwan 4000 ms-man chayachin; timeout nisqaqa mana imatapas churakunchu, recall-timeout nisqapim qillqasqa.
 
 ## Imaynatataq qallariy
 
 Ruraq kay (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Chayri Marketplace -> Add Index -> Context Hub; local directories y.tgz archives con dependencias nisqata yanapanapaq.
-Ruraqpa chaninchasqanta mana waskhachispa kutichiy: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Chaypaqqa, `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z nisqa kamachikuykunata churay.
+Chayri Marketplace -> Add Index -> Context Hub; local directories y.tgz archives con dependencias nisqaqa yanaparin.
+Ruraqpa llamk'apusqanta musuqmanta churay: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Kamachiy: `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z.
 
 ## Imaynanchus
 
-DeepSeek Harness, paquete yanapaywan; Node.js/npm instalaypaq; local vectores `cd embed && npm install --ignore-scripts` mañakun.
+DeepSeek Harness nisqa pakallapaq yanapana; Node.js/npm churanapaq; local vectorkuna `cd embed && npm install --ignore-scripts` munasqa.
 
 ## Qelqasqa
 
-- `parameters` / `output.schema` ctx.tools.register nisqaqa kanan JSON Schema (array `required: [...]`) nisqan.
-- Kay documentota, especificacionesta ima, chinés simplificado nisqawan ingles simipi docs/ y docs/ i18n/ nisqapi tarinki.
+- `parameters` / `output.schema` en ctx.tools.register kanan tiyan estándar JSON Schema (array `required: [...]`).
+- Chaypaqqa, kay documentota, especificaciones nisqakunatapas, chinés simplificado nisqa simipi, inglés simipi ima, docs/ y docs/ i18n/ nisqapi tarinki.
 
 ## Licenciakuna & Creditos
 
-Licencia nisqapi qhaway; npmpi dsh-context-hub nisqawan qillqachisqa.
+Licencia nisqapi qhaway; publicado en npm como dsh-context-hub.
 
 ---
 
