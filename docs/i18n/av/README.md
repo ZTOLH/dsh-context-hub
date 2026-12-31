@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-#  ⁇ Context Hub
+# dsh-context-hub — Контекстияб хаб
 
- ⁇ ️ ⁇ ️ ⁇ One plugin that brings compaction, memory and insights together in a single DSH bundle: install once, pure ESM JavaScript on the host with no build step, and data stored in local SQLite. ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 
+1980-абилел соназдаго, «Система» абураб программаялда рекъон, гIуцIана ва хIалтIизабулеб букIана «Центральный архив», гьебги буго Дагъистаналъул тарихалъулгун этнографиялъул музей.
 
 ## ФункцIиял
 
--  ⁇ Memory: at turn/end, the current model extracts structured memories that pass 5 quality criteria before being written to SQLite
--  ⁇ ⁇ ⁇: ⁇ ♀ ⁇ ♂ ⁇ ‬ ⁇ ⁇ 
--  ⁇ ⁇ ⁇: ⁇ ♀ ⁇ ♂ ⁇ ‬
--  ⁇ Governance: session/project/global tiers, TTL archiving, capacity eviction and conflict supersede
--  ⁇ Compaction: reuses native DSH compaction; with compactor: hub it wraps summarize ( ⁇ ) and stores summaries as searchable memories
--  ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ 🏼 ⁇ 🏼 ⁇ 🏻 ⁇ 🏻 ⁇ ♀️ ⁇ 🏼 ⁇ ♂️ ⁇ 🏼 ⁇ 🏼 ⁇ ♀️
--  ⁇ ️ Insights and audit: context surface and total tokens, composition breakdown, output reserve, watermark, folded ranges, recent compaction, memory composition, message index, cost curve, soft delete, audit chain and JSON export
--  ⁇ Hard budget: a single recall injection is capped at 1200 tokens and 4000 ms; on timeout nothing is injected and only recall-timeout is logged
+- Мемори: SQLite-ялде хъван хадуб, хIалтIи/хIанкIалда, кIвар бугеб модельалъул структурал мемориял 5 даражаялъул критериял тIаде рачине руго
+- Recall: hybrid keyword + FTS5 trigram scoring with synonym expansion, scope weighting and time decay, optionally combined with vector similarity; injected into the next step as reference only
+- ТIаде босиялъул сифат: context_hub_probe-ца тестирал топ-k рохелалъул даража хIалтIизарулел руго чIахIиял суалазда; context_Hub_Explain-алъ кьела элементал-цогоял балазул бутIабазде
+- ГIуцIи: сессия/проект/глобалиял даражаби, TTL архивирование, потенциальная выселение и конфликтные замены
+- Compression: реупотребляет начальное DSH сжатие; с compactor: hub оно обворачивает summarize() и хранит резюме как искаемые памяти
+- folded-range restoration: searches the full session log including folded ranges, and restores original text by seq range, summary or reversible unfold
+- Информация ва аудит: контексталъул бетIер ва умумузул токенал, композициялъул бутIа, рищиязда жанибе бачун, гIусманияб цIар, тIаде жубан диапазонал, ахираб компактация, хотираялъул композиция, хабаразул индекс, багьаяб кIвар, гъваридаб хIалтIизавизе, аудиториял чIел ва JSON экспорт
+- Бухгалтарияб бюджет: цо-цо реципрок инъекционалъул гIоркьохъеб къадар 1200 токен ва 4000 мс; тайм-аутта щибго иньекцион гьечIо, амма реципромутги хъвана
 
 ## ЦIикIкIун байбихьи
 
- ⁇ ⁇ ⁇ ( ⁇ ) ⁇ √ ( ⁇ )
- ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ 🇪 ⁇ 🇪 ⁇ 🏼 ⁇ 🇪 ⁇ ⁇ 🇪 ⁇ 
- ⁇ ⁇ ⁇: ⁇ ♂
- ⁇ ⁇ ⁇ `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z
+Устанавить (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Ёги Marketplace -> ХIадурай индекса -> Контекст хаб; локалиял каталогал ва.tgz архивал хIалтIизарулел руго.
+Парал
+Командаби: `/context-hub compact`, `/context-hub status`, ZZT2Z, ЗТ3З.
 
 ## Требования
 
- ⁇ DeepSeek Harness with bundle support; Node.js/npm for installation; local vectors require `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness bundle-гун; Node.js/npm лъуни; локалиял векторазул мурад буго `cd embed && npm install --ignore-scripts`.
 
 ## Нужные заметки
 
--  ⁇ `parameters` / `output.schema` in ctx.tools.register must be standard JSON Schema (array `required: [...]`).
--  ⁇ ⁇ ⁇ 
+- `parameters` / `output.schema` ctx.tools.register букIине ккола стандартияб JSON Schema (аррей `required: [...]`).
+- Цо-цо документация ва спецификациял руго кириллицаялда, руссияб мацIалда ва англиялъулъ docs/ ва docs /i18n/.
 
 ## Лицензиял ва сертификациял
 
- ⁇ See LICENSE in the repository; published on npm as dsh-context-hub.
+ГIемераб информация бук1ана репозиториялда, амма гьеб ц1ализе рес гьеч1о.
 
 ---
 

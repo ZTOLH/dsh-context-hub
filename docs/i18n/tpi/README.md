@@ -2,38 +2,38 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Wanpela plugin i save bungim compaction, memori na save wantaim long wanpela DSH bundle: putim wanpela taim tasol, ESM JavaScript stret long host na no gat wok bilong wokim, na data i stap long SQLite lokal.
+Wanpela plugin em i save bungim compaction, memori na save wantaim long wanpela DSH bundle: putim wanpela taim tasol, ESM JavaScript stret long host na no gat wok bilong wokim, na data i stap long SQLite lokal.
 
 ## Ol samting
 
-- Memori: long taim bilong turn/end, nau model i save kisim ol memori i pas long 5 kain mak pastaim long raitim long SQLite
-- Remind: hybrid keyword + FTS5 trigram scoring wantaim synonym expansion, scope weighting na time decay, optional i bungim wantaim vector similarity; injected into the next step as reference only
-- Gutpela wok bilong painim ol tok: context_hub_probe test top-k hit rate wantaim ol askim em yet i kamapim; context_hub _explain i givim score long wanwan item
-- Gavman: ol sesi/project/global lain, TTL arkim, rausim kapasiti na senisim pait
-- Compaction: yusim gen DSH compaction; wantaim compactor: hub em i save raunim sumarize (() na putim ol sumari olsem memori we yu ken painim long en
+- Memori: long turn/end, nau model i save kisim ol memori we i winim 5 gutpela mak bilong em pastaim na raitim long SQLite
+- Remind: hybrid keyword + FTS5 trigram scoring with synonym expansion, scope weighting and time decay, optionally combined with vector similarity; injected into the next step as reference only
+- Gutpela pasin bilong painim ol tok: context_hub_probe test top-k hit rate wantaim ol askim em yet i kamapim; context_hub _ explain i givim score long wanwan item
+- Gavman: sesen/project/global lain, TTL arkim, kapasiti eviction na kros pait i senis
+- Compaction: reuses native DSH compaction; with compactor: hub it wraps summarize ((() and stores summaries as searchable memories
 - Folded-range restoration: i save painim long olgeta log bilong sesi wantaim ol folded ranges, na restore original teks long seq range, summary or reversible unfold
-- Ol save na audit: ol tokens bilong sait na total, komposisen, output reserv, watermark, folded ranges, recent compaction, memory composition, message index, cost curve, soft delete, audit chain na JSON export
-- Hard budget: wanpela recall injection i gat cap long 1200 tokens na 4000 ms; taim timeout i no gat wanpela samting i stap na em tasol recall-timeout i log
+- Insait na audit: ol tokens bilong sait na total, komposisen, output reserv, watermark, folded ranges, recent compaction, memory composition, message index, cost curve, soft delete, audit chain na JSON export
+- Hard budget: wanpla recall injection igat cap long 1200 tokens na 4000 ms; taim timeout i kamap, nogat wanpela samting i save go insait na recall-timeout tasol i log
 
 ## Kisim Wok hariap
 
 Instal (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-O yu ken yusim Marketplace -> Add Index -> Context Hub; ol lokol direkta na.tgz arkip wantaim ol samting i stap aninit long en tu.
-Loadim gen bihain long editing source without reinstalling: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Komanda: `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z.
+O yu ken yusim Marketplace -> Add Index -> Context Hub; ol lokol direktori na.tgz arkip wantaim ol samting i stap aninit long en tu.
+Reload after editing source without reinstalling: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Komanda: ZTP0, ZTP1, ZTP2, ZTP3.
 
 ## Ol samting ol i mas mekim
 
-DeepSeek Harness wantaim bundle sapotim; Node.js/npm bilong instalim; ol lokal vector i nidim `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness wantaim bundle sapotim; Node.js/npm bilong instalim; ol lokal vektor i nidim `cd embed && npm install --ignore-scripts`.
 
 ## Ol not
 
 - `parameters` / `output.schema` long ctx.tools.register mas stap olsem standard JSON Schema (array `required: [...]`).
-- Ol i raitim olgeta pepa na ol spesisen bilong dispela marasin long tokples Saina na Inglis, na yu ken lukim long dok/ na dok/ i18n/.
+- Yu ken lukim olgeta pepa na ol spesisen long tokples Saina na Inglis aninit long docs/ na docs/ i18n/.
 
 ## Tok Pisin na Ol Kredit
 
-Lukim LICENSE long ples bilong ol; i kamap long npm olsem dsh-context-hub.
+Lukim LICENSE long ples bilong putim ol tok; i kamap long npm olsem dsh-context-hub.
 
 ---
 

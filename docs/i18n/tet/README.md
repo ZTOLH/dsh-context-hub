@@ -2,25 +2,25 @@
 
 #  ⁇ Context Hub
 
- ⁇ ️ ⁇ ️ ⁇ One plugin that brings compaction, memory and insights together in a single DSH bundle: install once, pure ESM JavaScript on the host with no build step, and data stored in local SQLite. ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 
+ ⁇ ️ ⁇ ️ ⁇ One plugin that brings compaction, memory and insights together in a single DSH bundle: install once, pure ESM JavaScript on the host with no build step, and data stored in local SQLite. ⁇ ️ ⁇ 
 
 ## Karakterístika
 
 -  ⁇ Memory: at turn/end, the current model extracts structured memories that pass 5 quality criteria before being written to SQLite
--  ⁇ ⁇ ⁇: ⁇ ♀ ⁇ ♂ ⁇ ‬ ⁇ ⁇ 
--  ⁇ ⁇ ⁇: ⁇ ♀ ⁇ ♂ ⁇ ‬
+-  ⁇ Recall: hybrid keyword + FTS5 trigram scoring with synonym expansion, scope weighting and time decay, optionally combined with vector similarity; injected into the next step as reference only
+-  ⁇ Retrieval quality: context_hub_probe tests top-k hit rate with self-generated queries; context_Hub_explain gives per-item score breakdowns
 -  ⁇ Governance: session/project/global tiers, TTL archiving, capacity eviction and conflict supersede
 -  ⁇ Compaction: reuses native DSH compaction; with compactor: hub it wraps summarize ( ⁇ ) and stores summaries as searchable memories
--  ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ 🏼 ⁇ 🏼 ⁇ 🏻 ⁇ 🏻 ⁇ ♀️ ⁇ 🏼 ⁇ ♂️ ⁇ 🏼 ⁇ 🏼 ⁇ ♀️
+-  ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ 🏼 ⁇ ️ ⁇ ♀️ ⁇ ♂️ ⁇ 🏼
 -  ⁇ ️ Insights and audit: context surface and total tokens, composition breakdown, output reserve, watermark, folded ranges, recent compaction, memory composition, message index, cost curve, soft delete, audit chain and JSON export
 -  ⁇ Hard budget: a single recall injection is capped at 1200 tokens and 4000 ms; on timeout nothing is injected and only recall-timeout is logged
 
 ## Inísiu Rápidu
 
- ⁇ ⁇ ⁇ ( ⁇ ) ⁇ √ ( ⁇ )
- ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ 🇪 ⁇ 🇪 ⁇ 🏼 ⁇ 🇪 ⁇ ⁇ 🇪 ⁇ 
- ⁇ ⁇ ⁇: ⁇ ♂
- ⁇ ⁇ ⁇ `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z
+ ⁇ ⁇ ⁇ N/m2
+ ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ 
+ ⁇ ⁇ ⁇: ⁇ 
+ ⁇ `/context-hub compact`, `/context-hub status`, ZMP2Z, ZPP3Z.
 
 ## Requirements
 
@@ -29,7 +29,7 @@
 ## Nota
 
 -  ⁇ `parameters` / `output.schema` in ctx.tools.register must be standard JSON Schema (array `required: [...]`).
--  ⁇ ⁇ ⁇ 
+-  ⁇ The full documentation and specifications are available in Simplified Chinese and English under docs/ and docs/ i18n/.
 
 ## Lisensiamentu & Kreditu
 

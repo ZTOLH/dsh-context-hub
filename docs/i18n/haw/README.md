@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-#  ⁇ Context Hub
+# dsh-context-hub — Context Hub
 
- ⁇ ️ ⁇ ️ ⁇ One plugin that brings compaction, memory and insights together in a single DSH bundle: install once, pure ESM JavaScript on the host with no build step, and data stored in local SQLite. ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 
+Ka pālā e mālama i ka pālā o le pālā, ka pālā ma ka pālā i le pālā o DSH; pālā i le pālā, ka pālā o ka ESM JavaScript i le pālā, ma ka pālā o le pālā i le SQLite.
 
 ## Nā Hiʻohiʻona
 
--  ⁇ Memory: at turn/end, the current model extracts structured memories that pass 5 quality criteria before being written to SQLite
--  ⁇ ⁇ ⁇: ⁇ ♀ ⁇ ♂ ⁇ ‬ ⁇ ⁇ 
--  ⁇ ⁇ ⁇: ⁇ ♀ ⁇ ♂ ⁇ ‬
--  ⁇ Governance: session/project/global tiers, TTL archiving, capacity eviction and conflict supersede
--  ⁇ Compaction: reuses native DSH compaction; with compactor: hub it wraps summarize ( ⁇ ) and stores summaries as searchable memories
--  ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ 🏼 ⁇ 🏼 ⁇ 🏻 ⁇ 🏻 ⁇ ♀️ ⁇ 🏼 ⁇ ♂️ ⁇ 🏼 ⁇ 🏼 ⁇ ♀️
--  ⁇ ️ Insights and audit: context surface and total tokens, composition breakdown, output reserve, watermark, folded ranges, recent compaction, memory composition, message index, cost curve, soft delete, audit chain and JSON export
--  ⁇ Hard budget: a single recall injection is capped at 1200 tokens and 4000 ms; on timeout nothing is injected and only recall-timeout is logged
+- Ka pālā: i le pālā o le pālā, ka model e mālama i ka pālā e mālama i ka 5 kaua pālā i le pālā i le SQLite
+- Ka pālā: ka pālā o ka pālā + FTS5 trigram, ma ka pālā o ka pālā, ka pālā o ka pālā, ma ka pālā o ka pālā i le pālā; e mālama i ka pālā e mālama i ka pālā.
+- ʻOla ma ka pālā: he mea kē lā hōʻia i ka pālā i ka wāhine o le tātai, ma ka hōʻia i ka pālā i ka wāhine o le tātai
+- He mea lālā: he pālā i ka kaua, ka pālā i ka kaua, ka pālā i ka kaua, ma ka pālā i ka kaua
+- He pālā i ka hōʻia: he mea kē lā hōʻia i ka pālā i ka wāhine o le tātai; i ka pālā i ka kaua, he pālā i ka tātai ma ka pālā i ka wāhine o le tātai
+- He pālā i ka hōʻia: he mea kē lā hōʻia i ka pālā i ka wāhine o le tātai; i ka pālā i ka kaua, he pālā i ka tātai ma ka pālā i ka wāhine o le tātai
+- He mea lālā i ka hōʻia: he mea kē lā hōʻia i ka pālā i ka wāhine o le tātai; i ka pālā i ka kaua, he pālā i ka tātai ma ka pālā i ka wāhine o le tātai
+- He mea lālā i ka hōʻia: he mea kē lā hōʻia i ka pālā i ka wāhine o le tātai; i ka pālā i ka kaua, he pālā i ka tātai ma ka pālā i ka wāhine o le tātai
 
 ## Ka hoʻomaka wikiwiki
 
- ⁇ ⁇ ⁇ ( ⁇ ) ⁇ √ ( ⁇ )
- ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ 🇪 ⁇ 🇪 ⁇ 🏼 ⁇ 🇪 ⁇ ⁇ 🇪 ⁇ 
- ⁇ ⁇ ⁇: ⁇ ♂
- ⁇ ⁇ ⁇ `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z
+He pālā i ka hōʻia: `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+I ka pālā i ka kaua, i ka pālā i ka kaua, i ka pālā i ka kaua, ma ka pālā i ka kaua
+He pālā i ka hōʻia: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+He mea lālā: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`
 
 ## Nā pono
 
- ⁇ DeepSeek Harness with bundle support; Node.js/npm for installation; local vectors require `cd embed && npm install --ignore-scripts`.
+He pālā i ka hōʻia: he mea kē lā hōʻia i ka pālā i ka wāhine o le tātai; i ka pālā i ka kaua, he pālā i ka tātai ma ka pālā i ka wāhine o le tātai
 
 ## Nā Mana
 
--  ⁇ `parameters` / `output.schema` in ctx.tools.register must be standard JSON Schema (array `required: [...]`).
--  ⁇ ⁇ ⁇ 
+- `parameters` / `output.schema` i ka pālā i ka hōʻia i ka tātai: he mea kē lā hōʻia i ka pālā i ka wāhine o le tātai
+- ʻO le mea pāpā o le maoli ma ka hōʻihiʻi i le ʻōlelo Hawaiʻi ma le ʻōlelo Hawaiʻi i le docs/ ma docs/i18n/
 
 ## Kaʻana like & Credits
 
- ⁇ See LICENSE in the repository; published on npm as dsh-context-hub.
+O le ʻōlelo Hawaiʻi i le kaua; i le pāpā i le npm ka dsh-context-hub
 
 ---
 
