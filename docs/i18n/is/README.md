@@ -2,38 +2,38 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Eitt viðbót sem kemur saman þéttingu, minni og innsýn í einu DSH-pakka: setja upp eina ferð, hreint ESM JavaScript á gestgjafi án byggingarskref og gögn geymdar í staðbundnum SQLite.
+Eitt viðbót sem kemur þéttingu, minni og innsýn saman í einum DSH pakka: setja upp einu sinni, hreint ESM JavaScript á gestgjafanum án byggingar skref, og gögn geymd í staðbundnum SQLite.
 
 ## Líkleikar
 
-- Minnis: í endalokum og lokum tekur núverandi módel fram skipulagðarminningar sem fara yfir 5 gæðakríter áður en þær eru skrifaðar til SQLite
-- Minni á: Týðlusprét + FTS5 þrífjarmælingar með samhljómsþéttingu, umfangsgæðslu og tímafalli, valkostlega í sameiningu við vekturslíkan; innblöndur í næsta skref aðeins til vísbendinga
-- Hægt að finna: context_hub_probe prófar topp-k hitfrekvendi með sjálfgefaðum fyrirspurnum; context_hub _ explain gefur niðurskurðar á stig fyrir atriði
-- Stjórn: fundar/verkefni/heimstig, TTL-skjalasafgreiningu, afþreying á getu og stríðshæli
-- Samþykking: endurnýtir innfædd DSH samþykking; með samþykki: hub það sveitir samanumerkja() og geymir samantekningar sem leitbar minningar
-- Folded range restore: leitar í alla sessíupallinn þar með talið folded ranges og endurreisnar upprunalegu texta eftir seq range, summary eða reversible unfold
-- Hægt er að nota notkunarvirkni til að taka fram álit á því hvernig við getum tekið þátt í því að hafa áhrif á samræmi og efnismyndun.
-- Mikil fjárhagsáætlun: ein hugarflutningur er takmörkuður á 1200 tegundir og 4000 ms; í tímaútgreiðslu er ekkert hugarfluttur og aðeins er skráð við hugarfresti
+- Minni: á snúa / lok, núverandi líkan dregur upp skipulagðar minningar sem fara 5 gæðakröfur áður en skrifað er í SQLite
+- Minnir: Hybrid leitarorð + FTS5 þrímerki metun með samheiti útbreiðslu, svigrúm weighting og tíma niðurbrot, valfrjálst sameinað við vektor svipað; injected í næsta skref sem tilvísun aðeins
+- Gæða endurheimt: context_hub_probe próf top-k hit hlutfall með sjálfstætt framleiddu fyrirspurnir; context_hub _explain gefur skora sundurliðun á hvert atriði
+- Stjórnsýsla: fundarfundur/verkefni/alþjóðleg stig, skjalasöfnun á TTL-tímabilinu, frávísun af getu og upplausn á átökum
+- Samdráttur: nýtir innfæddar DSH samdráttar; með þéttunaraðili: knútur það saman í samantekt og geymir samantektir sem leitarminni
+- Folded-svæði endurreisn: leitar í fullri fundarskránni, þar á meðal folded sviðum, og endurheimtir upprunalega texta eftir seq svæði, samantekt eða afturkræf unfold
+- Innlit og úttekt: samhengis yfirborð og heildartákn, sundurliðun á samsetningu, útgangsvara, vatnsmerki, folded svæði, nýleg þétting, minni samsetning, skilaboð vísitölu, kostnaðarferli, mjúkur eyða, endurskoðun keðja og JSON útflutning
+- Hard budget: ein innspýting er takmörkuð við 1200 token og 4000 ms; á timeout ekkert er innspýtt og aðeins innspýtur-timeout er skráður
 
 ## Hraða byrjun
 
-Sækja (npm, þunnur bundling): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Eða í gegnum Marketplace -> Add Index -> Context Hub; staðbundin heimildir og.tgz skjöl með háðstæðum eru einnig stydd.
-Endurhlaða eftir að hafa breytt uppspretta án endurstýringar: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Tilskipunar: `/context-hub compact`, `/context-hub status`, ZTF2Z, ZT3Z.
+Setja upp (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Eða í gegnum Marketplace -> Add Index -> Context Hub; staðbundnar skrár og.tgz skjalasafn með háðstöðu eru einnig studd.
+Endurhlaða eftir að breyta uppspretta án þess að setja aftur: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Stjórn: `/context-hub compact`, `/context-hub status`, ZPT2Z og `/context-hub forget/supersede/audit/log/export`.
 
 ## Þörf
 
-DeepSeek Harness með bundilstuðningi; Node.js/npm til uppsetningar; staðbundnir vegarar krefjast `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness með stuðningi við bundla; Node.js/npm fyrir uppsetningu; staðbundnir vektorar krefjast `cd embed && npm install --ignore-scripts`.
 
 ## Viðskiptablaði
 
-- `parameters` / `output.schema` í ctx.tools.register þarf að vera staðal JSON skema (array `required: [...]`).
-- Fylgleg heimild og tilgreiningar eru í einföldum kínverskum og ensku undir skjal/ og skjal/i18n/.
+- `parameters` / `output.schema` í ctx.tools.register verður að vera staðall JSON skema (array `required: [...]`).
+- Allar heimildir og skilgreiningar eru aðgengilegar á einfaldri kínversku og ensku undir docs/ og docs/ i18n/.
 
 ## Leyfingar og lán
 
-Sjá leyfi í skjalaforritinu; birt á npm sem dsh-context-hub.
+Sjá LICENSE í geymslunni; birt á npm sem dsh-context-hub.
 
 ---
 

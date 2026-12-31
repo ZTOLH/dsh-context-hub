@@ -2,38 +2,38 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Jedan plugin koji povezuje kompaktnost, memoriju i uvid u jedan DSH paket: jednom instalirati, čist ESM JavaScript na host bez izgradnje koraka, i podatke pohranjene u lokalnom SQLite.
+Jedan dodatak koji spaja kompakciju, memoriju i uvide u jedan DSH paket: instalirati jednom, čisti ESM JavaScript na domaćinu bez koraka izgradnje, i podaci pohranjeni u lokalnom SQLitu.
 
 ## Karakteristike
 
-- Memorija: na kraju/krajem trenutnog modela izvlače strukturirane memorije koje prolaze 5 kvalitetskih kriterijuma pre nego što budu napisane u SQLite
-- Podsjetite: hibridna ključna reč + FTS5 trigramska ocena sa sinonimom proširenja, težine obima i vremenskim raspadom, opcionalno kombinovana s vektorskom sličnostjo; upijenjena u sledeći korak samo kao referenca
-- Kvalitet prikupljanja: context_hub_probe testira top-k hit stopu sa samogradjenim upitima; context_hub _ explain daje razdvajanje bodova po elementu
-- Uprava: sesije/projekti/globalni nivo, arhivacija TTL-a, raspuštanje kapaciteta i zamena sukoba
-- Kompacija: ponovo koristi izvornu kompakciju DSH; sa kompaktorom: čvorom, obukava rezime() i skladišti rezime kao pretraživa memorija
-- Obnova složenog dometa: pretraži cijeli dnevnik sesije uključujući složene domete i vraća izvorni tekst po sekvenčnom dometu, povodom ili reverzibilnom odlaganjem
-- Uvidnosti i revizija: kontekstna površina i ukupni tokeni, razgradnja kompozicije, rezerva za izlazak, vodena oznaka, sklopljeni rasponovi, nedavno kompakcija, sastav memorije, indeks poruke, krivu troškova, soft delete, verifikacijski lanc i izvoz JSON
-- Neobični budžet: jedna injekcija povlačenja je ograničena na 1200 tokena i 4000 ms; u vremenskoj prekidnici ništa se ne uvlači, a samo se upisuje vrijeme povlačenja
+- Memorija: na početku/kraju, trenutni model izvlači strukturirane memorije koje prolaze 5 kriterijuma kvaliteta pre nego što budu napisane u SQLite
+- Podsećanje: hibridna ključna riječ + FTS5 trigramska ocjena s sinonimnim proširenjem, ponderiranjem opsega i vremenskim raspadom, po izboru u kombinaciji sa vektorskom sličnošću; uneta je u sljedeći korak samo kao referenca
+- Kvalitet pretraživanja: context_hub_probe testovi top-k hit stopa sa samostalno generisanim upitima; context_hub _ explain daje podelu poena po stavci
+- Upravljanje: sesija/projekat/globalni nivoi, arhiviranje TTL-a, iseljavanje kapaciteta i zamjena sukoba
+- Kompakcija: ponovna upotreba izvorne DSH kompakcije; sa kompaktorom: čvorom se omota sumira i pohranjuje sažetke kao memorije za pretraživanje
+- Obnova sa sklopljenim opsegom: pretražuje cijeli dnevnik sesije uključujući sklopljene opsega, i vraća izvorni tekst po seq opsegu, sažetku ili reverzibilnom odlaganju
+- Podaci i revizija: površina konteksta i ukupni tokeni, razgradnja kompozicije, izlazna rezerva, vodeni žig, preklopljeni opsegovi, nedavna kompakcija, sastav memorije, indeks poruka, krivulja troškova, mekano brisanje, lanac revizije i izvoz JSON-a
+- Tvrdi budžet: jednokratna injekcija povlačenja ograničena je na 1200 tokena i 4000 ms; pri prekidu trajanja ništa se ne ubrizgava, a samo se prijavljuje prekid trajanja
 
 ## Brz početak
 
-Instalacija (npm, šljaka): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Ili preko Marketplace -> Add Index -> Context Hub; lokalni direktoriji i.tgz arhivi sa zavisnostima su također podržani.
-Prenošenje nakon uređivanja izvor bez ponovnog instaliranja: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Komandovi: `/context-hub compact`, `/context-hub status`, ZTF2Z, ZT3Z.
+Instalacija (npm, slim paket): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Ili preko Marketplace -> Add Index -> Context Hub; lokalni direktorijumi i.tgz arhive sa zavisnostima su takođe podržani.
+Ponovno učitavanje nakon uređivanja izvora bez ponovnog instaliranja: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Zapovijedi: `/context-hub compact`, `/context-hub status`, ZMP2Z, ZPP3Z.
 
 ## Zahtjevi
 
-DeepSeek Harness sa podrškom za paket; Node.js/npm za instalaciju; lokalni vektori zahtevaju `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness sa paket podrške; Node.js/npm za instalaciju; lokalni vektori zahtijevaju `cd embed && npm install --ignore-scripts`.
 
 ## Uznake
 
-- `parameters` / `output.schema` u ctx.tools.registeru mora biti standardna JSON Schema (sporuka `required: [...]`).
-- Kompletna dokumentacija i specifikacije dostupne su na pojednostavljenom kineskom i engleskom jeziku pod dokument/ i dokument/i18n/.
+- `parameters` / `output.schema` u ctx.tools.register mora da bude standardna JSON shema (slika `required: [...]`).
+- Kompletna dokumentacija i specifikacije dostupni su na pojednostavljenom kineskom i engleskom jeziku pod docs/ i docs/i18n/.
 
 ## Licencje i krediti
 
-Pogledajte LICENSE u repozitoriju; objavljen na npm kao dsh-context-hub.
+Vidi LICENCE u repozitoriju; objavljeno na npm kao dsh-context-hub.
 
 ---
 

@@ -2,38 +2,38 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Jeden plugin, ktorý spája kompaktnosť, pamäť a vnímky do jedného balíka DSH: inštalácia raz, čistý ESM JavaScript na hostite bez stupňa výstavby a údaje uložené v lokálnom SQLite.
+Jeden plugin, ktorý spája kompaktnosť, pamäť a poznatky do jedného balíka DSH: inštalácia raz, čistý ESM JavaScript na hostiteľovi bez stavebného kroku a dáta uložené v lokálnom SQLite.
 
 ## Vytváranie
 
-- Pamäť: v závere/konci aktuálny model extrahuje štruktúrované pamäti, ktoré prechádzajú 5 kritériami kvality pred tým, ako ich napíše SQLite
-- Naznávacie informácie: hybridné kľúčové slovo + FTS5 trigramové skóre s synonymným rozšírením, vážením rozsahu a časovým rozpadom, prípadne kombinované s vektorovou podobnosťou; vstreknuté do ďalšieho kroku len ako referenčné údaje
-- Kvalita odberu: testy context_hub_probe s top-k hitom pomocou vlastne generovaných dotazov; context_hub _ explain poskytuje rozpätie skóre na položku
-- Riadenie: posedenie/projekt/globalné úrovne, archivovanie TTL, vylúčenie kapacít a nahradenie konfliktov
-- Kompakcia: opätovne využíva pôvodné kompaktovanie DSH; s kompaktérom: hub sa zavesí zhrnutie() a ukladá zhrnutia ako vyhľadateľné spomienky
-- Obnova zloženej diaľky: vyhľadáva celý protokol zasedania vrátane zložených diaľok a obnovuje pôvodný text podľa sekvenčného diaľky, súhrnu alebo reverzibilného rozširovania
-- Úhľad a audit: povrch kontextu a celkový tokeny, rozloženie zloženia, výstupný rezervátor, vodné značky, sklopené rozsahu, nedávna kompaktácia, kompozícia pamäte, index správy, krivka nákladov, soft delete, audítorský reťazec a vývoz JSON
-- Tvrdý rozpočet: jeden injekčný výhľad je obmedzený na 1200 tokens a 4000 ms; pri odkladaní času sa nič neinjektuje a zaznamenáva sa len časový odkladanie.
+- Pamäť: pri otáčaní / konci súčasný model extrahuje štruktúrované pamäte, ktoré prechádzajú 5 kritériami kvality pred napísaním do SQLite
+- Spomenutie: hybridné kľúčové slovo + FTS5 trigramové skóre s synonymom expanzie, vážením rozsahu a časovým rozpadom, voliteľne kombinované s vektorovou podobnosťou; vložené do ďalšieho kroku len ako odkaz
+- Kvalita vyhľadávania: context_hub_probe testuje top-k hit rate s vlastnými generovanými dotazmi; context_hub _explain poskytuje rozčlenenie skóre na položku
+- Riadenie: schôdza/projekt/globálne úrovne, archivácia TTL, vysťahovanie kapacity a nahradenie konfliktov
+- Kompakcia: opätovné použitie pôvodnej kompakcie DSH; s kompaktérom: hub to obaluje súhrn (() a ukladá súhrny ako vyhľadateľné spomienky
+- Obnovenie so sklopeným rozsahom: vyhľadáva celý denník relácie vrátane sklopených rozsahov a obnovuje pôvodný text podľa sekvenčného rozsahu, súhrnu alebo reverzibilného rozloženia
+- Údaje a audit: kontextový povrch a celkové tokeny, členenie zloženia, výstupná rezerva, vodná značka, sklopené rozsahy, nedávna zhutnotenosť, zloženie pamäte, index správ, krivka nákladov, soft delete, reťaz auditu a export JSON
+- Tvrdý rozpočet: jedna injekcia odvolania je obmedzená na 1200 žetónov a 4000 ms; pri time-out nie je vstreknuté nič a zaznamenáva sa len recall-time-out
 
 ## Rýchly začiatok
 
-Instalacia (npm, škrtý balík): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Alebo prostredníctvom Marketplace -> Add Index -> Context Hub; podporujú sa aj miestne adresáre a archívy.tgz s závislosťami.
-Pridanie po úpravách zdroj bez znovuinstaľovania: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Príkazy: `/context-hub compact`, `/context-hub status`, ZTF2Z, ZT3Z.
+Inštalácia (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Alebo prostredníctvom Marketplace -> Add Index -> Context Hub; lokálne adresáre a.tgz archívy s závislosťami sú tiež podporované.
+Preložiť po úprave zdroja bez reinstalling: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Príkazy: `/context-hub compact`, `/context-hub status`, ZMP2Z, ZPP3Z.
 
 ## Požiadavky
 
-DeepSeek Harness s podporou balíka; Node.js/npm na inštaláciu; lokálne vektory vyžadujú `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness s podporou balíkov; Node.js/npm na inštaláciu; lokálne vektory vyžadujú `cd embed && npm install --ignore-scripts`.
 
 ## Poznámky
 
-- `parameters` / `output.schema` v ctx.tools.register musí byť štandardný schéma JSON (smer `required: [...]`).
-- Kompletná dokumentácia a špecifikácie sú k dispozícii v zjednodušenom čínskom a anglickom jazyku pod písmenami doc/ a doc/i18n/.
+- `parameters` / `output.schema` v ctx.tools.register musí byť štandardná schéma JSON (množstvo `required: [...]`).
+- Úplná dokumentácia a špecifikácie sú k dispozícii v zjednodušenej čínštine a angličtine pod docs/ a docs/ i18n/.
 
 ## Licencia a kreditné prostriedky
 
-Pozri LICENSE v repositóriu; publikované na npm ako dsh-context-hub.
+Pozri LICENCIA v úložisku; zverejnené na npm ako dsh-context-hub.
 
 ---
 

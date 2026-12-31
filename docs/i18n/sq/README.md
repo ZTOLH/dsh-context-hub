@@ -2,38 +2,38 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Një shtojcë që sjell kompaktimin, kujtesën dhe njohurinë së bashku në një paketë të vetme DSH: instalojë një herë, JavaScript i pastër ESM në host pa asnjë hap ndërtimi, dhe të dhënat e ruajtur në SQLite lokale.
+Një shtojcë që sjell kompaktim, memorie dhe njohuri së bashku në një paketë të vetme DSH: instalohet një herë, ESM JavaScript i pastër në host pa hap ndërtimi dhe të dhënat e ruajtura në SQLite lokal.
 
 ## Karakteristikat
 
-- Memoria: në kthesë/fund, modeli aktual nxjerr kujtime të strukturuara që kalojnë 5 kriteret e cilësisë para se të shkruhen në SQLite
-- Përkujto: fjalë kyçe hibride + FTS5 trigram score me zgjerim sinonim, pesimin e fushës dhe rënien e kohës, opsionelisht të kombinuar me ngjashmëri vektorike; injektuar në hapin tjetër vetëm si referencë
-- Cilësia e marrjes: context_hub_probe tesht top-k hit rate me pyetjet e vetë gjeneruara; context_hub _ explain jep shpërbërje të rezultatit për element
-- Qeverisja: sesione/projekti/nive globale, arkivizimi i TTL-së, zhvendosja e kapaciteteve dhe zëvendësimi i konflikteve
-- Kompaktimi: ripërdor kompaktimin e DSH-së natiale; me kompaktor: hub ai mbulon përmbledhje() dhe ruh përmbledhje si kujtime të kërkueshme
-- Rritja e rrezeve të përbërë: kërkon regjistrimin e tërë të sesionit duke përfshirë rrezet e përbërë dhe rikonstrua tekstin origjinal nga rreza, përmbledhje ose zbritje reversibël
-- Shkenca dhe auditi: sipërfaqe kontekstuale dhe tokens totale, shpërbërje e përbërjes, rezervi i prodhimit, markë uji, rrethe të përmbysura, kompaktim i fundit, përbërje e memories, indeks i mesazhit, kurba e kostës, shkarkimi i butë, zinxhir i auditimit dhe eksport i JSON
-- Budgjetë e vështirë: një injeksion i vetëm i tërheqjes është i kufizuar në 1200 token dhe 4000 ms; në kohë të mbyllur asgjë nuk injizohet dhe regjistrohet vetëm koha e tërheqjes
+- Kujtesa: në kthesë / fund, modeli aktual nxjerr kujtime të strukturuara që kalojnë 5 kritere cilësie para se të shkruhen në SQLite
+- Kujtojmë: fjalë kyçe hibride + vlerësim i trigramit FTS5 me zgjerimin sinonim, peshimin e fushës dhe rënien kohore, të kombinuar opsionalisht me ngjashmërinë vektoriale; injektohet në hapin tjetër vetëm si referencë
+- Cilësia e marrjes: testet e context_hub_probe top-k shkalla e goditjes me kërkesa të vetë-gjeneruara; context_hub _ explain jep shpërndarjet e rezultatit për një artikull
+- Qeverisja: nivele sesioni/projekti/global, arkivim TTL, zhvendosje e kapaciteteve dhe zëvendësim i konfliktit
+- Kompaktimi: ripërdor kompaktimin DSH amtare; me kompaktuesin: qendra e mbështjellë përmbledh dhe ruan përmbledhjet si kujtime të kërkueshme
+- Rivendosja e rangut të palosur: kërkon regjistrin e plotë të sesionit duke përfshirë rangjet e palosura dhe rivendos tekstin origjinal sipas rangut seq, përmbledhjes ose shpalosjes së kthyeshme
+- Vlerësimet dhe auditi: tokens sipërfaqësore dhe totale të kontekstit, ndarje e përbërjes, rezervë e prodhimit, shenjë uji, nivele të palosura, kompaktim i kohëve të fundit, përbërja e memories, indeksi i mesazheve, kurba e kostos, fshirje e butë, zinxhir auditimi dhe eksport JSON
+- Buxheti i ngurtë: një injektim i vetëm i tërheqjes është i kufizuar në 1200 tokens dhe 4000 ms; në kohëzgjatje asgjë nuk injektohet dhe vetëm koha e tërheqjes regjistrohet
 
 ## Filloni shpejt
 
-Instalimi (npm, paketë e hollë): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Ose përmes Marketplace -> Add Index -> Context Hub; adresat lokale dhe arkivat.tgz me varësi gjithashtu mbështeten.
-Reload pas redaktimit burim pa ri-instalacion: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Komandimet: `/context-hub compact`, `/context-hub status`, ZTF2Z, ZFT3Z.
+Instalimi (npm, grumbull i hollë): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Ose përmes Marketplace -> Add Index -> Context Hub; katalogët lokalë dhe arkivat.tgz me varësi janë gjithashtu të mbështetura.
+Rilindje pas redaktimit të burimit pa ri-instaluar: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Komandë: `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z.
 
 ## Kërkesat
 
-DeepSeek Harness me mbështetje të bundive; Node.js/npm për instalim; vektorët lokalë kërkojnë `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness me mbështetje të paketës; Node.js/npm për instalim; vektorët lokalë kërkojnë `cd embed && npm install --ignore-scripts`.
 
 ## Notat
 
-- `parameters` / `output.schema` në ctx.tools.register duhet të jetë Shema standarde JSON (array `required: [...]`).
-- Dokumentacioni i plotë dhe specifikimet janë në dispozicion në gjuhën kineze e thjeshtë dhe anglisht në dokumentet / dhe docs/i18n/.
+- `parameters` / `output.schema` në ctx.tools.register duhet të jetë standard JSON Schema (array `required: [...]`).
+- Dokumentacioni i plotë dhe specifikimet janë në dispozicion në Kinezisht të thjeshtuar dhe Anglisht nën docs/ dhe docs/ i18n/.
 
 ## Licenca & Kredite
 
-Shih LICENSE në repositori; botuar në npm si dsh-context-hub.
+Shih LICENCE në depo; publikuar në npm si dsh-context-hub.
 
 ---
 
