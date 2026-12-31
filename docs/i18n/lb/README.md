@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub — Context Hub
+# dsh-context-hub ⁇ Context Hub
 
-Een Plugin, wat Kompaktion, Speicher an Einsicht verband, op e einzige DSH-Verpackung: installéiert e Mal, reiner ESM-JavaScript am Host, ohne Build-Schritt, an Daten gespeichert an lokal SQLite.
+Ee Plugin deen Kompaktioun, Erënnerung an Insights an engem eenzege DSH-Bundel zesumme bréngt: installéiert eemol, reines ESM JavaScript op dem Host ouni Build Schrëtt, a Daten déi an lokal SQLite gespäichert ginn.
 
 ## Features
 
-- Speicher: an der Runde/Ende extrahiert d'aktuellen Modell strukturierte Erinnerungen, déi 5 Qualitätskriterien erfüllt, bevor se an SQLite geschriwwen gëtt
-- Erinnerung: hybrider Schlüsselwort + FTS5 Trigramm-Score mat Synonymerweiterung, Umfangs-Weighting an Zeitabnahme, optional kombiniert mat Vektor-ähnlichkeit; injizéiert an d'Nëtsch Schritt als Referenz allein
-- Qualité vun der Retrëffung: context_hub_probe testet d'Hit-Rate fir top-k mat selbste Generéiert Query; context_hub_explain liefert Breakdown vun der Score pro Element
-- Governance: Session/Project/Global Eben, TTL Archivierung, Kapazitätswäschter an Konfliktsuperposition sinn d'Geschwër
-- Compaction: benotzt d'native DSH-Compaction; mat Compactor: Hub umhüllt summarize() an speichert d'Summarize als suchbare Méi
-- Wiederherstellung vun gefalteten Bereichen: sicht d'Gesamtsessionlog, eischlësse gefaltete Bereiche, an wäert den ursprünglichen Text d'Nach Seq Range, Summary oder umkehrbarer Unfold
-- Einsicht an Audit: Kontext-Oberfläche an Gesamt-Tokens, Zusammensetzung, Ausgabespeicher, Watermark, gefaltete Bereiche, zäitgen Compaction, Speicherzusammensetzung, Nachrichtenindex, Kostenkurve, Soft Delete, Audit-Chain an JSON-Export
-- Harte Budget: e Generierung vun Erinnerung is begrenzt op 1200 Tokens an 4000 ms; bei Timeout wird nix injizéiert an nur Erinnerungs-Timestamp loggéiert
+- Gedächtnis: am Schrëtt/Ende extrahéiert de aktuelle Modell strukturéiert Erënnerungen déi 5 Qualitéitskriterien passéieren ier se op SQLite geschriwwen ginn
+- Erënneren: Hybrid Schlësselwuert + FTS5 Trigramm Scoring mat Synonym Expansioun, Skalagewichtung a Zäitverfall, optional kombinéiert mat Vektorähnlechkeet; an de nächste Schrëtt als Referenz nëmmen injizéiert
+- Erhuelungsqualitéit: context_hub_probe Tester Top-k Hit Rate mat selbstgenerierten Ufroen; context_hub _explain gëtt Punkteverdeelungen pro Element
+- Gouvernement: Sessioun/Projet/global Niveau, TTL Archivéierung, Kapazitéit Entloossung an Konflikt Ersatz
+- Compaction: benotzt natierlech DSH Compaction; mat Compactor: Hub wrappelt et resuméieren() an speichert Resuméer als sichbar Erënnerungen
+- Folded-Range Restauratioun: Sicht de ganze Sessionslog inklusive gefouert Ranger, an restauréiert den Originaltext duerch Seq Range, Summary oder reversiblen Entfaltung
+- Inzichten an Audit: Kontextfläch a Gesamt Token, Kompositiounsabschlëssung, Ausgangsreserv, Waasserzeechen, gefouert Beräicher, rezent Kompaktéierung, Erënnerungskomposition, Messageindex, Käschtecurve, Soft Delete, Auditketten an JSON Export
+- Hard Budget: eng eenzeg Erënnerungsinjektioun gëtt op 1200 Token an 4000 ms begrenzt; bei Timeout gëtt näischt Injektioun an nëmmen Erënnerungstimeout registréiert
 
 ## Schnell Start
 
-Installéieren (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Oder via Marketplace -> Add Index -> Context Hub; lokal Direktorei an.tgz-Archive mat Abhängigkeite sinn och unterstützt
-Neulade nach Bearbeitung vun der Quelle ohne Wiederinstalléieren: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Befehle: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`
+Installatioun (npm, schlanken Bundel): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Oder iwwer Marketplace -> Add Index -> Context Hub; lokal Verzeichnisser a.tgz Archiven mat Ofhängegkeeten ginn och ënnerstëtzt.
+Reload no der Editioun Quelle ouni nei Installatioun: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Kommandoen: `/context-hub compact`, `/context-hub status`, ZTF2Z, `/context-hub forget/supersede/audit/log/export`.
 
 ## D'Erfuerderunge
 
-DeepSeek Harness mat Bundle-Unterstützung; Node.js/npm fir Installéier; lokal Vektore benotzen `cd embed && npm install --ignore-scripts`
+DeepSeek Harness mat Bündelunterstützung; Node.js/npm fir Installatioun; lokal Vektoren brauchen `cd embed && npm install --ignore-scripts`.
 
 ## Notzen
 
-- `parameters` / `output.schema` an ctx.tools.register muss Standard JSON Schema (Array `required: [...]`) sinn
-- D'Volle Dokumentation an Spezifikatiounen sinn verfuegbar an den Vereinigten Staaten an Simplified Chinese under docs/ an docs/i18n/.
+- `parameters` / `output.schema` am ctx.tools.register muss standard JSON Schema (Array `required: [...]`) sinn.
+- Déi komplett Dokumentatioun an d'Spezifikatiounen sinn op vereinfachtem Chinesesch a Englesch ënner docs/ an docs/i18n/ verfügbar.
 
 ## Lizenz & Kreditt
 
-Sech d'LICENSE an der Repository; veröffentlecht an npm als dsh-context-hub.
+Kuckt LICENSE am Repository; publizéiert op npm als dsh-context-hub.
 
 ---
 
