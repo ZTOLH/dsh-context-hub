@@ -2,38 +2,38 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Wanpela plugin i save bungim ol samting bilong kompilasen, memori na save long en wantaim insait long wanpela liklik hap bilong DSH: putim wanpela taim, yusim ESM JavaScript long host na no gat wok long wokim, na kisim data i stap long lokal SQLite.
+Wanpela plugin i save bungim compaction, memori na save wantaim long wanpela DSH bundle: putim wanpela taim tasol, ESM JavaScript stret long host na no gat wok bilong wokim, na data i stap long SQLite lokal.
 
 ## Ol samting
 
-- Memori: long taim bilong senis/lain, nau ol i kisim ol memori bilong ol samting ol i bin wokim na ol i winim 5-pela mak bilong gutpela pasin paslain long ol i raitim long SQLite
-- Tingim: Hybrid keyword + FTS5 trigram scoring wantaim synonym expansion, scope weighting na time decay, opsional combined with vector similarity; injected into the next step as reference only
-- Kwalita bilong kisim bek: kontekst_hub_probe i save traim namba wan seksen long ol askim em yet i kamapim; kontekst_hu_explain i givim displa mak bilong olgeta item
-- Ol lain i mekim wok bilong bosim ol samting: ol miting/projek/ol wok bilong helpim ol man long olgeta hap, ol i save putim ol tok bilong TTL long arsip, ol i rausim ol manmeri na pinisim ol hevi
-- Compaction: i yusim gen DSH compaction; long compactor: hub em i save pasim summarise() na putim ol summarises olsem ol samting inap painim
-- Folded range restoration: i save painim olgeta session log wantaim ol folded ranges, na kisim bek rait bilong pastaim long sekwen range, sumary o reversible unfold
-- Ol save na audit: konteksten hap na olgeta token, displa ol tokens, output reserve, watermark, folded ranges, nau tasol i stap long kompilasen, memory composition, message index, cost curve, soft delete, audit chain na JSON export
-- Ol samting bilong baim ol toksave i no inap long yu mas kisim taim yu laik lusim wok: wanpela toksave bilong tingim ol tokens bai stap antap long 1200 token na 4000 ms; sapos yu no laik lusim wok, yu no ken putim wanpela toksave long en.
+- Memori: long taim bilong turn/end, nau model i save kisim ol memori i pas long 5 kain mak pastaim long raitim long SQLite
+- Remind: hybrid keyword + FTS5 trigram scoring wantaim synonym expansion, scope weighting na time decay, optional i bungim wantaim vector similarity; injected into the next step as reference only
+- Gutpela wok bilong painim ol tok: context_hub_probe test top-k hit rate wantaim ol askim em yet i kamapim; context_hub _explain i givim score long wanwan item
+- Gavman: ol sesi/project/global lain, TTL arkim, rausim kapasiti na senisim pait
+- Compaction: yusim gen DSH compaction; wantaim compactor: hub em i save raunim sumarize (() na putim ol sumari olsem memori we yu ken painim long en
+- Folded-range restoration: i save painim long olgeta log bilong sesi wantaim ol folded ranges, na restore original teks long seq range, summary or reversible unfold
+- Ol save na audit: ol tokens bilong sait na total, komposisen, output reserv, watermark, folded ranges, recent compaction, memory composition, message index, cost curve, soft delete, audit chain na JSON export
+- Hard budget: wanpela recall injection i gat cap long 1200 tokens na 4000 ms; taim timeout i no gat wanpela samting i stap na em tasol recall-timeout i log
 
 ## Kisim Wok hariap
 
-Install (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-O long rot bilong Marketplace -> Add Index -> Context Hub; ol i save sapotim tu ol lokal direktori na.tgz arsip wantaim ol dependens.
-Reload bihain long edit source without reinstalling: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Ol komed: `/context-hub compact`, `/context-hub status`, ZTF2Z, ZT3Z.
+Instal (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+O yu ken yusim Marketplace -> Add Index -> Context Hub; ol lokol direkta na.tgz arkip wantaim ol samting i stap aninit long en tu.
+Loadim gen bihain long editing source without reinstalling: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Komanda: `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z.
 
 ## Ol samting ol i mas mekim
 
-DeepSeek Harness wantaim bunel support; Node.js/npm for installation; local vectors require `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness wantaim bundle sapotim; Node.js/npm bilong instalim; ol lokal vector i nidim `cd embed && npm install --ignore-scripts`.
 
 ## Ol not
 
-- `parameters` / `output.schema` long ctx.tools.register i mas stap olsem JSON Schema (array `required: [...]`).
-- Ol i gat olgeta tok bilong en na ol mak bilong en long Tok Saina na Inglis i No Gat Tok, long as bilong ol tok doc/ na tok doc/i18n/.
+- `parameters` / `output.schema` long ctx.tools.register mas stap olsem standard JSON Schema (array `required: [...]`).
+- Ol i raitim olgeta pepa na ol spesisen bilong dispela marasin long tokples Saina na Inglis, na yu ken lukim long dok/ na dok/ i18n/.
 
 ## Tok Pisin na Ol Kredit
 
-Lukim LICENSE long repository; ol i wokim long npm olsem dsh-context-hub.
+Lukim LICENSE long ples bilong ol; i kamap long npm olsem dsh-context-hub.
 
 ---
 

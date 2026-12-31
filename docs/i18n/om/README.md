@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub — Context Hub
+#  ⁇ Context Hub
 
-One plugin oo jirii dhaan, memory, iyo insights ina dhaan DSH: installaa jed, ESM JavaScript ina jirii dhaan, waa ku jirii build, iyo data ina jirii SQLite.
+ ⁇ ️ ⁇ ️ ⁇ One plugin that brings compaction, memory and insights together in a single DSH bundle: install once, pure ESM JavaScript on the host with no build step, and data stored in local SQLite. ⁇ ️ ⁇ 
 
 ## Fakkii
 
-- Memory: kaa dhaan, modeli yaqin kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kala
-- Dhiyaa: hybrid keyword + FTS5 trigram scoring with synonym expansion, scope weighting and time decay, optionally combined with vector similarity; injected into the next step as reference only
-- Käärä kärä: context_hub_probe waxaad ku 7aqaan in-kaynada qeexa in-kaynada; context_hub_explain waxaad ku 7aqaan in-kaynada in-kaynada
-- Dhaqaa: session, project, global kala, TTL kala, capacity eviction oo jiru dhaqaa
-- Kuuqaa: waxaad ku 7aqaan in-kaynada DSH; laa qeexa, hub waxaad ku 7aqaan summarize() oo qeexa in-kaynada kala in-kaynada
-- Qa’aa in-kaynada kuuqaa: waxaad ku 7aqaan in-kaynada kala in-kaynada kuuqaa, oo qeexa in-kaynada kala in-kaynada kuuqaa
-- Dhaqaa oo jiru: context surface oo jiru, total tokens, composition breakdown, output reserve, watermark, folded ranges, recent compaction, memory composition, message index, cost curve, soft delete, audit chain, JSON export
-- Qa’aa kala: in-kaynada qeexa kala waxaad ku 7aqaan 1200 tokens oo 4000 ms; laa in-kaynada qeexa, in-kaynada qeexa kala waxaad ku 7aqaan
+-  ⁇ Memory: at turn/end, the current model extracts structured memories that pass 5 quality criteria before being written to SQLite
+-  ⁇ Recall: hybrid keyword + FTS5 trigram scoring with synonym expansion, scope weighting and time decay, optionally combined with vector similarity; injected into the next step as reference only
+-  ⁇ Retrieval quality: context_hub_probe tests top-k hit rate with self-generated queries; context_Hub_explain gives per-item score breakdowns
+-  ⁇ Governance: session/project/global tiers, TTL archiving, capacity eviction and conflict supersede
+-  ⁇ Compaction: reuses native DSH compaction; with compactor: hub it wraps summarize ( ⁇ ) and stores summaries as searchable memories
+-  ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ 🏼 ⁇ ️ ⁇ ♀️ ⁇ ♂️ ⁇ 🏼
+-  ⁇ ️ Insights and audit: context surface and total tokens, composition breakdown, output reserve, watermark, folded ranges, recent compaction, memory composition, message index, cost curve, soft delete, audit chain and JSON export
+-  ⁇ Hard budget: a single recall injection is capped at 1200 tokens and 4000 ms; on timeout nothing is injected and only recall-timeout is logged
 
 ## Bituu Fuulaa
 
-Install (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Oo via Marketplace -> Add Index -> Context Hub; local directories oo.tgz archives waxaad ku 7aqaan in-kaynada kala in-kaynada
-Qa’aa in-kaynada kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala kala k
-Dhiyaan: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`.
+ ⁇ ⁇ ⁇ N/m2
+ ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ 
+ ⁇ ⁇ ⁇: ⁇ 
+ ⁇ `/context-hub compact`, `/context-hub status`, ZMP2Z, ZPP3Z.
 
 ## Filannoo
 
-DeepSeek Harness oo baaqaa inaa dhaan; Node.js/npm laa dhaan; vectors kaka laa `cd embed && npm install --ignore-scripts`.
+ ⁇ DeepSeek Harness with bundle support; Node.js/npm for installation; local vectors require `cd embed && npm install --ignore-scripts`.
 
 ## Xiqqaa
 
-- `parameters` / `output.schema` in ctx.tools.register must be standard JSON Schema (array `required: [...]`)
-- Dhaan ka kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dhaan ka waa ina kalaan oo dha
+-  ⁇ `parameters` / `output.schema` in ctx.tools.register must be standard JSON Schema (array `required: [...]`).
+-  ⁇ The full documentation and specifications are available in Simplified Chinese and English under docs/ and docs/ i18n/.
 
 ## Liiziinii fi Bu'aawwan
 
-Dhiyaaan kalaan kalaan in ku dhaan; kalaan kalaan in dhaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan kalaan
+ ⁇ See LICENSE in the repository; published on npm as dsh-context-hub.
 
 ---
 
