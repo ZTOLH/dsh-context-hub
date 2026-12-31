@@ -1,39 +1,39 @@
-[简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [हिन्दी](../hi/README.md) · [বাংলা](../bn/README.md) · [Bahasa Indonesia](../id/README.md) · [اردو](../ur/README.md) · [Nigerian Pidgin](../pcm/README.md) · [مصرى](../ar/README.md) · [मराठी](../mr/README.md) · [Tiếng Việt](../vi/README.md) · [తెలుగు](../te/README.md) · [Kiswahili](../sw/README.md) · [Hausa](../ha/README.md) · [Türkçe](../tr/README.md) · [لہندا پنجابی](../pa/README.md) · [தமிழ்](../ta/README.md) · [粵語](../yue/README.md) · [吳語](../wuu/README.md) · [فارسی (ایران)](../fa/README.md) · [ไทย](../th/README.md) · [ગુજરાતી](../gu/README.md) · [ಕನ್ನಡ](../kn/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Українська](../uk/README.md) · [Čeština](../cs/README.md) · [Svenska](../sv/README.md) · [Dansk](../da/README.md) · [Suomi](../fi/README.md) · [Norsk bokmål](../nb/README.md) · [Ελληνικά](../el/README.md) · [עברית](../he/README.md) · [Română](../ro/README.md) · [Magyar](../hu/README.md) · [Български](../bg/README.md) · [Bahasa Melayu](../ms/README.md) · [Filipino](../tl/README.md) · [မြန်မာဘာသာ](../my/README.md) · [ភាសាខ្មែរ](../km/README.md) · [नेपाली](../ne/README.md) · [മലയാളം](../ml/README.md) · [Azərbaycan](../az/README.md) · [Oʻzbekcha](../uz/README.md) · [繁體中文](../zh-TW/README.md) · [العربية (فصحى)](../ar-SA/README.md) · [ਪੰਜਾਬੀ](../pa-IN/README.md) · [Basa Jawa](../jv/README.md) · [Basa Sunda](../su/README.md) · [ଓଡ଼ିଆ](../or/README.md) · [سنڌي](../sd/README.md) · [پښتو](../ps/README.md) · [Kurdî (Kurmanjî)](../kmr/README.md) · [Soomaali](../so/README.md) · [Yorùbá](../yo/README.md) · [Igbo](../ig/README.md) · [isiZulu](../zu/README.md) · [isiXhosa](../xh/README.md) · [Afrikaans](../af/README.md) · [Malagasy](../mg/README.md) · [Afaan Oromoo](../om/README.md) · [ትግርኛ](../ti/README.md) · [ລາວ](../lo/README.md) · [සිංහල](../si/README.md) · [Монгол](../mn/README.md) · [བོད་སྐད](../bo/README.md) · [Қазақша](../kk/README.md) · [Кыргызча](../ky/README.md) · [Тоҷикӣ](../tg/README.md) · **Türkmençe** · [ئۇيغۇرچە](../ug/README.md) · [Татарча](../tt/README.md) · [Башҡортса](../ba/README.md) · [Нохчийн](../ce/README.md) · [ქართული](../ka/README.md) · [Հայերեն](../hy/README.md) · [Shqip](../sq/README.md) · [Српски](../sr/README.md) · [Hrvatski](../hr/README.md) · [Bosanski](../bs/README.md) · [Slovenščina](../sl/README.md) · [Slovenčina](../sk/README.md) · [Lietuvių](../lt/README.md) · [Latviešu](../lv/README.md) · [Eesti](../et/README.md) · [Íslenska](../is/README.md) · [Gaeilge](../ga/README.md) · [Cymraeg](../cy/README.md) · [Gàidhlig](../gd/README.md) · [Euskara](../eu/README.md) · [Català](../ca/README.md) · [Galego](../gl/README.md) · [Malti](../mt/README.md) · [Lëtzebuergesch](../lb/README.md) · [Беларуская](../be/README.md) · [Македонски](../mk/README.md) · [Setswana](../tn/README.md) · [Sesotho](../st/README.md) · [chiShona](../sn/README.md) · [Chichewa](../ny/README.md) · [Ikinyarwanda](../rw/README.md) · [Ikirundi](../rn/README.md) · [Luganda](../lg/README.md) · [Lingála](../ln/README.md) · [Wolof](../wo/README.md) · [Fulfulde](../ff/README.md) · [Bamanankan](../bm/README.md) · [Akan](../ak/README.md) · [Eʋegbe](../ee/README.md) · [Runasimi](../qu/README.md) · [Aymar aru](../ay/README.md) · [Avañeʼẽ](../gn/README.md) · [Nāhuatl](../nah/README.md) · [Maaya tʼaan](../yua/README.md) · [Kreyòl ayisyen](../ht/README.md) · [Sranantongo](../srn/README.md) · [Frysk](../fy/README.md) · [Corsu](../co/README.md) · [Sardu](../sc/README.md) · [Occitan](../oc/README.md) · [Brezhoneg](../br/README.md) · [ייִדיש](../yi/README.md) · [Ladino](../lad/README.md) · [ʻŌlelo Hawaiʻi](../haw/README.md) · [Te Reo Māori](../mi/README.md) · [Gagana Sāmoa](../sm/README.md) · [Lea faka-Tonga](../to/README.md) · [Na Vosa Vakaviti](../fj/README.md) · [Tetun](../tet/README.md) · [Bislama](../bi/README.md) · [Tok Pisin](../tpi/README.md) · [Hmoob](../hmn/README.md) · [Vahcuengh](../za/README.md) · [ꆈꌠꉙ](../ii/README.md) · [Тыва дыл](../tyv/README.md) · [Буряад хэлэн](../bxr/README.md) · [Хальмг келн](../xal/README.md) · [Авар мацӏ](../av/README.md) · [Лезги чӏал](../lez/README.md) · [Адыгэбзэ](../kbd/README.md) · [ދިވެހި](../dv/README.md) · [Ruáingga](../rhg/README.md)
+[简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub - Kontekst merkezi
+# dsh-context-hub — Context Hub
 
-Deke-täk DSH bukjasynda dykyzlygy, ýady we düşünjeleri birleşdirýän bir plugin: bir gezek guruň, hiç hili ädim ädilmedik arassa ESM JavaScript we ýerli SQLite-de saklanýan maglumatlar.
+Bütün kompaksiya, xeyrliyyat və təcrübələri bir DSH paketində birlikdə birləşdirən bir plugin: bir dəfə installe edilir, ana bilgisayarda tək build qaydası olmadan, sadə ESM JavaScript ilə işlənir və məlumatlar yerli SQLite-də saxlanır
 
 ## Öňki aýratynlyklar
 
-- Oryat: öz gezeginde / ahyrynda, häzirki model SQLite ýazylmazdan ozal 5 hil ölçeginden geçýän gurluşly ýatlamalary çykarýar
-- Rememberatda saklaň: sinonimi giňeltmek, göwrümiň agramy we wagtyň ýitmegi bilen gibrid açar söz + FTS5 trigram skor, islege görä wektor meňzeşligi bilen birleşdirilýär; indiki ädimde diňe salgylanma hökmünde sanjym edildi
-- Gözlegiň hili: kontekst_hub_probe, özbaşdak döredilen talaplar bilen iň ýokary k urgy derejesini barlaýar; kontekst_hub_explain her elemente bal bölünişini berýär
-- Dolandyryş: sessiýa / taslama / global derejeler, TTL arhiwi, mümkinçilikleri göçürmek we dawa-jenjel ýok
-- Gysyş: ýerli DSH gysyşyny gaýtadan ulanýar; kompaktor bilen: jemlenen jemleýji () jemleýär we gysgaça mazmuny gözlenýän ýatlar hökmünde saklaýar
-- Eplenen aralygy dikeltmek: eplenen aralyklary goşmak bilen doly sessiýa gündeligini gözleýär we asyl teksti seq diapazony, gysgaça mazmuny ýa-da tersine üýtgedip bolýar.
-- Düşünjeler we audit: kontekstiň üstü we jemi bellikler, kompozisiýanyň bölünişi, çykyş ätiýaçlygy, suw belligi, eplenen aralyklar, soňky gysyş, ýadyň düzümi, habar görkezijisi, çykdajy egri, ýumşak öçürmek, gözegçilik zynjyry we JSON eksporty
-- Gaty býudjet: bir gezek yzyna çagyryş sanjymy 1200 belgi we 4000 ms; wagty gutaranda hiç zat sanjym edilmeýär we diňe yzyna gaýtarmak wagty ýazylýar
+- Xeyrliyyat: əməlde və ya bitdikdə, hazır model strukturlaşdırılmış xeyrliyyatı çıxarır və 5 kvalitet kriteriyasına görə yazılır SQLite-də
+- Təqdim: hibrid sözdən + FTS5 trigram nəzərə alma, sinonim genişlənməsi, əsasın və zamanın azalması ilə, vektor mənfiyyətindən istifadə edilə bilər; sonrakı addım üçün yalnız referans kimi daxil edilir
+- Täküz qalıbı: context_hub_probe, öz təyin edilmiş sorgularla top-k hit nöqtəsini sinir; context_hub_explain, əsas elementlərin nöqtələrini təqdim edir
+- Qərariyyat: sessiya/projekt/global dərəcələri, TTL arxivləşməsi, kapasitetin çıxarılması və çatışma üstünlüyü qalıbı
+- Birləşmə: yerli DSH birləşməsini yenidən istifadə edir; kompaktor ilə: hub, summarize() funksiyasını əhatə edir və ötürülən əsasları axtarılabilir xəbərlər kimi saxlayır
+- Qısdırılmış ərzin qaytarma: tam sessiya logunu axtarır, qısdırılmış ərzini daxil edir və sıra ərzində, ötürülən əsasda və ya geri qaytarılabilir açma ilə əsas mətni qaytarmaq
+- Məlumatlar və nəzərə alma: kontekst səhifəsi və ümumi token, təşkilin tərkibini, çıxarılma qalıbını, suyu, qısdırılmış ərz, son birləşmə, xeyliyyatın tərkibini, mesaj indeksini, maliyyə nəzəriyyatını, yumuşaq silinməni, nəzərə alma zincirini və JSON eksportunu əhatə edir
+- Qısa qalıb: bir əsas qaytarma yığılmaz 1200 token və 4000 ms; səhvlər zamanında heç bir şey yığılmaz və yalnız qaytarma-səhvləri qeyd olunur
 
 ## Tizden başlamak
 
-Gurmak (npm, inçe bukja): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Marketa-da Marketplace arkaly -> Indeks goşuň -> Kontekst merkezi; baglylyklary bolan ýerli kataloglar we.tgz arhiwleri hem goldanýar.
-Gaýtadan gurmazdan çeşmäni redaktirländen soň täzeden ýükläň: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Buýruklar: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`.
+Yüklə (npm, minimal paket): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Yox, Market yerindən -> Index əlavə et -> Context Hub; yerli dizinlər və.tgz arxivləri ilə məlumatlar da dəstəklənir
+Mənbəni dəyişdikdə yenidən yükləmək üçün yenidən yükləmək olmadan: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Komandalar: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`
 
 ## Çykgytlar
 
-Toplama goldawy bilen “DeepSeek Harness”; Gurmak üçin Node.js / npm; ýerli wektorlar `cd embed && npm install --ignore-scripts` talap edýär.
+DeepSeek Harness, paket dəstəyi ilə; Node.js/npm üçün yükləmə; yerli vektorlar üçün `cd embed && npm install --ignore-scripts`
 
 ## Ýapyklamalar
 
-- Ctx.tools.register-de `parameters` / `output.schema` adaty JSON shemasy bolmaly (`required: [...]` massiw).
-- Doly resminamalar we spesifikasiýalar sadalaşdyrylan hytaý we iňlis dillerinde docs / and docs / i18n /.
+- ctx.tools.register-də `parameters` / `output.schema` standart JSON Schema (`required: [...]` massiv) olmalıdır
+- Tam doqulat va təyinatlar Simplified Chinese va Ingiliz dili dəstələrində docs/ va docs/i18n/ kataloqlarında yerləşir.
 
 ## Lisans we kreditler
 
-Ammarda LICENSE serediň; npm-de dsh-context-hub hökmünde çap edildi.
+Repositorydə LICENSE ni görün; npm-da dsh-context-hub kimi nəşr olunub.
 
 ---
 

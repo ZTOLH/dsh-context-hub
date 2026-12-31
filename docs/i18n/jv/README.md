@@ -1,39 +1,39 @@
-[简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [हिन्दी](../hi/README.md) · [বাংলা](../bn/README.md) · [Bahasa Indonesia](../id/README.md) · [اردو](../ur/README.md) · [Nigerian Pidgin](../pcm/README.md) · [مصرى](../ar/README.md) · [मराठी](../mr/README.md) · [Tiếng Việt](../vi/README.md) · [తెలుగు](../te/README.md) · [Kiswahili](../sw/README.md) · [Hausa](../ha/README.md) · [Türkçe](../tr/README.md) · [لہندا پنجابی](../pa/README.md) · [தமிழ்](../ta/README.md) · [粵語](../yue/README.md) · [吳語](../wuu/README.md) · [فارسی (ایران)](../fa/README.md) · [ไทย](../th/README.md) · [ગુજરાતી](../gu/README.md) · [ಕನ್ನಡ](../kn/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Українська](../uk/README.md) · [Čeština](../cs/README.md) · [Svenska](../sv/README.md) · [Dansk](../da/README.md) · [Suomi](../fi/README.md) · [Norsk bokmål](../nb/README.md) · [Ελληνικά](../el/README.md) · [עברית](../he/README.md) · [Română](../ro/README.md) · [Magyar](../hu/README.md) · [Български](../bg/README.md) · [Bahasa Melayu](../ms/README.md) · [Filipino](../tl/README.md) · [မြန်မာဘာသာ](../my/README.md) · [ភាសាខ្មែរ](../km/README.md) · [नेपाली](../ne/README.md) · [മലയാളം](../ml/README.md) · [Azərbaycan](../az/README.md) · [Oʻzbekcha](../uz/README.md) · [繁體中文](../zh-TW/README.md) · [العربية (فصحى)](../ar-SA/README.md) · [ਪੰਜਾਬੀ](../pa-IN/README.md) · **Basa Jawa** · [Basa Sunda](../su/README.md) · [ଓଡ଼ିଆ](../or/README.md) · [سنڌي](../sd/README.md) · [پښتو](../ps/README.md) · [Kurdî (Kurmanjî)](../kmr/README.md) · [Soomaali](../so/README.md) · [Yorùbá](../yo/README.md) · [Igbo](../ig/README.md) · [isiZulu](../zu/README.md) · [isiXhosa](../xh/README.md) · [Afrikaans](../af/README.md) · [Malagasy](../mg/README.md) · [Afaan Oromoo](../om/README.md) · [ትግርኛ](../ti/README.md) · [ລາວ](../lo/README.md) · [සිංහල](../si/README.md) · [Монгол](../mn/README.md) · [བོད་སྐད](../bo/README.md) · [Қазақша](../kk/README.md) · [Кыргызча](../ky/README.md) · [Тоҷикӣ](../tg/README.md) · [Türkmençe](../tk/README.md) · [ئۇيغۇرچە](../ug/README.md) · [Татарча](../tt/README.md) · [Башҡортса](../ba/README.md) · [Нохчийн](../ce/README.md) · [ქართული](../ka/README.md) · [Հայերեն](../hy/README.md) · [Shqip](../sq/README.md) · [Српски](../sr/README.md) · [Hrvatski](../hr/README.md) · [Bosanski](../bs/README.md) · [Slovenščina](../sl/README.md) · [Slovenčina](../sk/README.md) · [Lietuvių](../lt/README.md) · [Latviešu](../lv/README.md) · [Eesti](../et/README.md) · [Íslenska](../is/README.md) · [Gaeilge](../ga/README.md) · [Cymraeg](../cy/README.md) · [Gàidhlig](../gd/README.md) · [Euskara](../eu/README.md) · [Català](../ca/README.md) · [Galego](../gl/README.md) · [Malti](../mt/README.md) · [Lëtzebuergesch](../lb/README.md) · [Беларуская](../be/README.md) · [Македонски](../mk/README.md) · [Setswana](../tn/README.md) · [Sesotho](../st/README.md) · [chiShona](../sn/README.md) · [Chichewa](../ny/README.md) · [Ikinyarwanda](../rw/README.md) · [Ikirundi](../rn/README.md) · [Luganda](../lg/README.md) · [Lingála](../ln/README.md) · [Wolof](../wo/README.md) · [Fulfulde](../ff/README.md) · [Bamanankan](../bm/README.md) · [Akan](../ak/README.md) · [Eʋegbe](../ee/README.md) · [Runasimi](../qu/README.md) · [Aymar aru](../ay/README.md) · [Avañeʼẽ](../gn/README.md) · [Nāhuatl](../nah/README.md) · [Maaya tʼaan](../yua/README.md) · [Kreyòl ayisyen](../ht/README.md) · [Sranantongo](../srn/README.md) · [Frysk](../fy/README.md) · [Corsu](../co/README.md) · [Sardu](../sc/README.md) · [Occitan](../oc/README.md) · [Brezhoneg](../br/README.md) · [ייִדיש](../yi/README.md) · [Ladino](../lad/README.md) · [ʻŌlelo Hawaiʻi](../haw/README.md) · [Te Reo Māori](../mi/README.md) · [Gagana Sāmoa](../sm/README.md) · [Lea faka-Tonga](../to/README.md) · [Na Vosa Vakaviti](../fj/README.md) · [Tetun](../tet/README.md) · [Bislama](../bi/README.md) · [Tok Pisin](../tpi/README.md) · [Hmoob](../hmn/README.md) · [Vahcuengh](../za/README.md) · [ꆈꌠꉙ](../ii/README.md) · [Тыва дыл](../tyv/README.md) · [Буряад хэлэн](../bxr/README.md) · [Хальмг келн](../xal/README.md) · [Авар мацӏ](../av/README.md) · [Лезги чӏал](../lez/README.md) · [Адыгэбзэ](../kbd/README.md) · [ދިވެހި](../dv/README.md) · [Ruáingga](../rhg/README.md)
+[简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub - Hub Konteks
+# dsh-context-hub — Hub Konteks
 
-Siji plugin sing ndadekke compaction, memori lan wawasan bebarengan ing siji bundel DSH: nginstal sapisan, murni ESM JavaScript ing host tanpa langkah mbangun, lan data disimpen ing SQLite lokal.
+Satu plugin sing nggabungkan kompresi, memori, lan insight ing satu paket DSH: pasang sekali, JavaScript murni ESM ing host tanpa tahap build, data disimpan ing SQLite lokal
 
 ## Fitur
 
-- Memori: ing nguripake / mburi, model saiki extracts memori kabentuk sing pass 5 kritéria kualitas sadurunge ditulis kanggo SQLite
-- Ngelingake: tembung kunci hibrida + skor trigram FTS5 kanthi ekspansi sinonim, bobot ruang lingkup lan pembusukan wektu, bisa uga digabung karo kesamaan vektor; disuntikake menyang langkah sabanjure minangka referensi mung
-- Kualitas retrieval: context_hub_probe tes top-k hit rate karo pitakon sing digawe dhewe; context_hub _ explain menehi rincian skor saben item
-- Governance: sesi / proyek / tingkat global, arsip TTL, pengusiran kapasitas lan konflik sing diganti
-- Compaction: reuses native DSH compaction; karo kompaktor: hub iku mbungkus ngringkes (() lan nyimpen ringkesan minangka memori sing bisa digoleki
-- Restorasi rangkep: nggoleki log sesi lengkap kalebu rangkep, lan mulihake teks asli kanthi range seq, ringkesan utawa unfold reversibel
-- Wawasan lan audit: permukaan konteks lan total token, pamisahan komposisi, cadangan output, watermark, kisaran dilipat, kompak anyar, komposisi memori, indeks pesen, kurva biaya, mbusak alus, rantai audit lan ekspor JSON
-- Hard budget: siji injeksi recall diwatesi 1200 token lan 4000 ms; ing wektu mati ora ana sing disuntikake lan mung ngelingi-wektu metu
+- Memori: ing giliran/akhir, model saiki ekstrak inga memori struktur sing ngalami 5 kriteria kualitas sebelum ditulis ing SQLite
+- Pengingatan: penilaian gabungan kata kunci + skor FTS5 trigram, ekspansi sinonim, bobot cakupan, lan penurunan waktu, opsional dikombinasikan karo kesamaan vector; dimasukkan ing langkah setelah jadi referensi sekadar
+- Kualitas pengambilan data: test top-k hit rate kanggo pertanyaan sing dibuat sendiri dening context_hub_probe; context_hub_explain ngemot analisis skor per-item
+- Pengawasan: tingkat sesi/proyek/global, arsip TTL, pengosongan kapasitas, lan konflik mungkono ditempatake
+- Kompresi: mangkono gunakake kompresi native DSH; kanggo compactor: hub, iku mbalikake summarize() lan ngarepkeun ringkasan jadi memorinya sing bisa dicari
+- Pemulihan rentang yang dilipat: pencarian ing log sesi lengkap kalebu rentang yang dilipat, lan ngembalikan teks orisinil dening rentang seq, ringkasan, atawa pelipatan balik
+- Wawasan lan audit: permukaan konteks lan token total, analisis komposisi, cadangan output, watermark, rentang yang dilipat, kompresi anyar, komposisi memori, indeks pesan, kurva biaya, penghapusan lunak, rantai audit, lan ekspor JSON
+- Anggaran keras: satu injeksi pengingatan ditepatake maksimal 1200 token lan 4000 ms; ing kasus timeout, ana sing tak terkirim lan cuma dikiraake timeout pengingatan
 
 ## Wiwit cepet
 
-Instal (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Utawa liwat Marketplace -> Tambah Indeks -> Hub Konteks; direktori lokal lan arsip.tgz kanthi katergantungan uga didhukung.
-Reload sawise nyunting sumber tanpa nginstal maneh: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Prentah: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`.
+Instalasi (npm, bundle ringkas): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Atau lewat Marketplace -> Tambahkan Index -> Context Hub; direktori lokal lan arsip.tgz kana dependensi uga didukung
+Reload setelah diedit sumber tanpa di-reinstall: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Perintah: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`
 
 ## Syarat
 
-DeepSeek Harness kanthi dhukungan bundel; Node.js / npm kanggo instalasi; vektor lokal mbutuhake `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness kanggo dukungan bundle; Node.js/npm kanggo instalasi; vector lokal pentingake `cd embed && npm install --ignore-scripts`
 
 ## Cathetan
 
-- `parameters` / `output.schema` ing ctx.tools.register kudu standar JSON Schema (array `required: [...]`).
-- Dokumen lan spesifikasi lengkap kasedhiya ing basa Cina Sederhana lan Inggris ing docs / lan docs / i18n /.
+- `parameters` / `output.schema` ing ctx.tools.register mesti mungkono JSON Schema standar (array `required: [...]`)
+- Dokumen lan spesifikasi lengkap ana ing Simplified Chinese lan English di docs/ lan docs/i18n/
 
 ## Lisensi & Kredit
 
-Deleng LICENSE ing repositori; diterbitake ing npm minangka dsh-context-hub.
+Lihat LICENSE ing repositori; dipublikasikan ing npm sebaga dsh-context-hub
 
 ---
 

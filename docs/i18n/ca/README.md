@@ -1,39 +1,39 @@
-[简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [हिन्दी](../hi/README.md) · [বাংলা](../bn/README.md) · [Bahasa Indonesia](../id/README.md) · [اردو](../ur/README.md) · [Nigerian Pidgin](../pcm/README.md) · [مصرى](../ar/README.md) · [मराठी](../mr/README.md) · [Tiếng Việt](../vi/README.md) · [తెలుగు](../te/README.md) · [Kiswahili](../sw/README.md) · [Hausa](../ha/README.md) · [Türkçe](../tr/README.md) · [لہندا پنجابی](../pa/README.md) · [தமிழ்](../ta/README.md) · [粵語](../yue/README.md) · [吳語](../wuu/README.md) · [فارسی (ایران)](../fa/README.md) · [ไทย](../th/README.md) · [ગુજરાતી](../gu/README.md) · [ಕನ್ನಡ](../kn/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Українська](../uk/README.md) · [Čeština](../cs/README.md) · [Svenska](../sv/README.md) · [Dansk](../da/README.md) · [Suomi](../fi/README.md) · [Norsk bokmål](../nb/README.md) · [Ελληνικά](../el/README.md) · [עברית](../he/README.md) · [Română](../ro/README.md) · [Magyar](../hu/README.md) · [Български](../bg/README.md) · [Bahasa Melayu](../ms/README.md) · [Filipino](../tl/README.md) · [မြန်မာဘာသာ](../my/README.md) · [ភាសាខ្មែរ](../km/README.md) · [नेपाली](../ne/README.md) · [മലയാളം](../ml/README.md) · [Azərbaycan](../az/README.md) · [Oʻzbekcha](../uz/README.md) · [繁體中文](../zh-TW/README.md) · [العربية (فصحى)](../ar-SA/README.md) · [ਪੰਜਾਬੀ](../pa-IN/README.md) · [Basa Jawa](../jv/README.md) · [Basa Sunda](../su/README.md) · [ଓଡ଼ିଆ](../or/README.md) · [سنڌي](../sd/README.md) · [پښتو](../ps/README.md) · [Kurdî (Kurmanjî)](../kmr/README.md) · [Soomaali](../so/README.md) · [Yorùbá](../yo/README.md) · [Igbo](../ig/README.md) · [isiZulu](../zu/README.md) · [isiXhosa](../xh/README.md) · [Afrikaans](../af/README.md) · [Malagasy](../mg/README.md) · [Afaan Oromoo](../om/README.md) · [ትግርኛ](../ti/README.md) · [ລາວ](../lo/README.md) · [සිංහල](../si/README.md) · [Монгол](../mn/README.md) · [བོད་སྐད](../bo/README.md) · [Қазақша](../kk/README.md) · [Кыргызча](../ky/README.md) · [Тоҷикӣ](../tg/README.md) · [Türkmençe](../tk/README.md) · [ئۇيغۇرچە](../ug/README.md) · [Татарча](../tt/README.md) · [Башҡортса](../ba/README.md) · [Нохчийн](../ce/README.md) · [ქართული](../ka/README.md) · [Հայերեն](../hy/README.md) · [Shqip](../sq/README.md) · [Српски](../sr/README.md) · [Hrvatski](../hr/README.md) · [Bosanski](../bs/README.md) · [Slovenščina](../sl/README.md) · [Slovenčina](../sk/README.md) · [Lietuvių](../lt/README.md) · [Latviešu](../lv/README.md) · [Eesti](../et/README.md) · [Íslenska](../is/README.md) · [Gaeilge](../ga/README.md) · [Cymraeg](../cy/README.md) · [Gàidhlig](../gd/README.md) · [Euskara](../eu/README.md) · **Català** · [Galego](../gl/README.md) · [Malti](../mt/README.md) · [Lëtzebuergesch](../lb/README.md) · [Беларуская](../be/README.md) · [Македонски](../mk/README.md) · [Setswana](../tn/README.md) · [Sesotho](../st/README.md) · [chiShona](../sn/README.md) · [Chichewa](../ny/README.md) · [Ikinyarwanda](../rw/README.md) · [Ikirundi](../rn/README.md) · [Luganda](../lg/README.md) · [Lingála](../ln/README.md) · [Wolof](../wo/README.md) · [Fulfulde](../ff/README.md) · [Bamanankan](../bm/README.md) · [Akan](../ak/README.md) · [Eʋegbe](../ee/README.md) · [Runasimi](../qu/README.md) · [Aymar aru](../ay/README.md) · [Avañeʼẽ](../gn/README.md) · [Nāhuatl](../nah/README.md) · [Maaya tʼaan](../yua/README.md) · [Kreyòl ayisyen](../ht/README.md) · [Sranantongo](../srn/README.md) · [Frysk](../fy/README.md) · [Corsu](../co/README.md) · [Sardu](../sc/README.md) · [Occitan](../oc/README.md) · [Brezhoneg](../br/README.md) · [ייִדיש](../yi/README.md) · [Ladino](../lad/README.md) · [ʻŌlelo Hawaiʻi](../haw/README.md) · [Te Reo Māori](../mi/README.md) · [Gagana Sāmoa](../sm/README.md) · [Lea faka-Tonga](../to/README.md) · [Na Vosa Vakaviti](../fj/README.md) · [Tetun](../tet/README.md) · [Bislama](../bi/README.md) · [Tok Pisin](../tpi/README.md) · [Hmoob](../hmn/README.md) · [Vahcuengh](../za/README.md) · [ꆈꌠꉙ](../ii/README.md) · [Тыва дыл](../tyv/README.md) · [Буряад хэлэн](../bxr/README.md) · [Хальмг келн](../xal/README.md) · [Авар мацӏ](../av/README.md) · [Лезги чӏал](../lez/README.md) · [Адыгэбзэ](../kbd/README.md) · [ދިވެހި](../dv/README.md) · [Ruáingga](../rhg/README.md)
+[简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub — Centre de context
+# dsh-context-hub — Hub de context
 
-Un connector que reuneix compactació, memòria i coneixements en un únic paquet DSH: instal·leu una vegada, JavaScript ESM pur a l'amfitrió sense cap pas de creació i dades emmagatzemades a SQLite local.
+Un plugin que unifica compactació, memòria i insights en un sol paquet DSH: instal·la una vegada, JavaScript pur ESM al servidor sense pas de compilació, i dades emmagatzemades en SQLite local.
 
 ## Característiques
 
-- Memòria: al torn/final, el model actual extreu memòries estructurades que superen 5 criteris de qualitat abans de ser escrites a SQLite
-- Recorda: paraula clau híbrida + puntuació de trigrama FTS5 amb ampliació de sinònims, ponderació de l'abast i decadència temporal, combinada opcionalment amb semblança vectorial; s'injecta al següent pas només com a referència
-- Qualitat de la recuperació: context_hub_probe prova el percentatge d'èxits k superior amb consultes autogenerades; context_hub_explain ofereix desglossaments de la puntuació per element
-- Governança: nivells de sessió/projecte/globals, arxiu de TTL, desallotjament de capacitat i conflicte
-- Compactació: reutilitza la compactació DSH nativa; amb compactador: concentrador que embolcalla summarize() i emmagatzema resums com a memòries cercables
-- Restauració de l'interval plegat: cerca el registre complet de la sessió, inclosos els intervals plegats, i restaura el text original per interval de seqüències, resum o desplegament reversible
-- Estadístiques i auditoria: superfície de context i fitxes totals, desglossament de la composició, reserva de sortida, filigrana, rangs plegats, compactació recent, composició de memòria, índex de missatges, corba de costos, supressió suau, cadena d'auditoria i exportació JSON
-- Pressupost dur: una única injecció de recuperació té un límit de 1200 fitxes i 4000 ms; en el temps d'espera no s'injecta res i només es registra el temps d'espera de recuperació
+- Memòria: en cada torn o final, el model actual extrau memòries estructurades que passen 5 criteris de qualitat abans d'entrar a SQLite
+- Recollida: puntuació híbrida amb claus i FTS5 amb trigrams, amb ampliació de sinònims, ponderació de scope i descompte temporal, opcionalment combinada amb similaritat vectorial; injectada com a referència només al pas següent
+- Qualitat de recuperació: context_hub_probe prova la taxa d'impacte top-k amb consultes generades per l'usuari; context_hub_explain dona descomposició de puntuacions per element
+- Govern: nivells de sessió/projecte/global, arxivat amb TTL, evicció de capacitat i resolució de conflictes tenen prioritat
+- Compacació: reutilitza la compacació nativa DSH; amb compactor: hub envolta summarize() i emmagatzema resummes com a memòries cercables
+- Restauració de rangs recollits: realitza cerca al registre complet de sessió inclòs rangs recollits, i restaura el text original per rang seq, resum o desplegament reversible
+- Insights i auditoria: superfície de context i tokens totals, descomposició de composició, reserva d'output, watermark, rangs recollits, compactació recent, composició de memòria, índex de missatge, curva de cost, eliminació suau, cadena d'auditoria i exportació en JSON
+- Budget rígida: una injecció de recuperació es limita a 1200 tokens i 4000 ms; en temps de timeout no es fa cap injecció i només es registra el timeout de recuperació
 
 ## Un començament ràpid
 
-Instal·lació (npm, paquet prim): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-O mitjançant Marketplace -> Afegeix índex -> Context Hub; També s'admeten directoris locals i arxius.tgz amb dependències.
-Torneu a carregar després d'editar la font sense tornar a instal·lar: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Ordres: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`.
+Instal·lació (npm, paquet reduït): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+O via Marketplace -> Afegir Índex -> Context Hub; es poden també utilitzar directoris locals i arxius.tgz amb dependències.
+Recàrrega després d'editar la font sense reinstal·lar: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Comandes: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`
 
 ## Requisits
 
-Arnès DeepSeek amb suport de paquets; Node.js/npm per a la instal·lació; els vectors locals requereixen `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness amb suport de paquets; Node.js/npm per instal·lació; vectors locals requereixen `cd embed && npm install --ignore-scripts`
 
 ## Notes
 
-- `parameters` / `output.schema` a ctx.tools.register ha de ser un esquema JSON estàndard (matriu `required: [...]`).
-- La documentació i les especificacions completes estan disponibles en xinès simplificat i anglès a docs/ i docs/i18n/.
+- `parameters` / `output.schema` dins ctx.tools.register han de seguir el format JSON estàndard (array `required: [...]`)
+- La documentació completa i les especificacions estan disponibles en xinès simplificat i anglès a docs/ i docs/i18n/.
 
 ## Licència i crèdits
 
-Vegeu LLICÈNCIA al repositori; publicat a npm com a dsh-context-hub.
+Vegeu LICENSE al repositori; publicat a npm com a dsh-context-hub.
 
 ---
 
