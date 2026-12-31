@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-#  ⁇ Context Hub
+# dsh-context-hub - Context Hub
 
- ⁇ ️ ⁇ ️ ⁇ One plugin that brings compaction, memory and insights together in a single DSH bundle: install once, pure ESM JavaScript on the host with no build step, and data stored in local SQLite. ⁇ ️ ⁇ 
+Un plugin chì riunisce compattazione, memoria è insights in un unicu bundle DSH: installate una volta, JavaScript ESM puru nantu à l'ospite senza passu di creazione, è dati almacenati in SQLite locale.
 
 ## Carattiristichi
 
--  ⁇ Memory: at turn/end, the current model extracts structured memories that pass 5 quality criteria before being written to SQLite
--  ⁇ Recall: hybrid keyword + FTS5 trigram scoring with synonym expansion, scope weighting and time decay, optionally combined with vector similarity; injected into the next step as reference only
--  ⁇ Retrieval quality: context_hub_probe tests top-k hit rate with self-generated queries; context_Hub_explain gives per-item score breakdowns
--  ⁇ Governance: session/project/global tiers, TTL archiving, capacity eviction and conflict supersede
--  ⁇ Compaction: reuses native DSH compaction; with compactor: hub it wraps summarize ( ⁇ ) and stores summaries as searchable memories
--  ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ 🏼 ⁇ ️ ⁇ ♀️ ⁇ ♂️ ⁇ 🏼
--  ⁇ ️ Insights and audit: context surface and total tokens, composition breakdown, output reserve, watermark, folded ranges, recent compaction, memory composition, message index, cost curve, soft delete, audit chain and JSON export
--  ⁇ Hard budget: a single recall injection is capped at 1200 tokens and 4000 ms; on timeout nothing is injected and only recall-timeout is logged
+- Memoria: à u turnu / a fine, u mudellu attuale estrae memorie strutturate chì passanu 5 criteri di qualità prima di esse scritte in SQLite.
+- Ricurdativi: keyword hibrida + FTS5 trigram scoring cù espansione di sinonimu, ponderazione di l'ambitu è decadenza di u tempu, cumminata opzionalmente cù similarità di vettore; injected in u prossimu passu cum'è riferimentu solu
+- Qualità di ricuperazione: context_hub_probe teste u top-k hit rate cù dumande autogenerate; context_hub_explain dà spartiti di puntuazione per articulu
+- Governanza: sessione / prughjettu / livelli globale, archiviazione TTL, eviction di capacità è cunflittu rimpiazzate
+- Compattazione: riutilizza a compattazione DSH nativa; cù compactor: hub chì impacchetta summarize () è almacena riassunti cum'è ricordi ricercabili
+- Restaurazione di a gamma plegata: cerca in u logu di sessione cumpletu, cumprese i intervalli piegati, è restaurà u testu originale per intervallu seq, riassuntu o unfold reversibile
+- Insights è auditu: superficia di u cuntestu è tokens totali, scomposizione di cumpusizioni, riserva di output, filigrana, intervalli piegati, compattazione recente, cumpusizioni di memoria, indice di messagi, curva di costu, eliminazione dolce, catena di audit è esportazione JSON
+- Budget duru: una sola iniezione di ricurdamentu hè capped à 1200 tokens è 4000 ms; nantu à u timeout nunda hè injected è solu recall-timeout hè registratu
 
 ## Avviu rapidu
 
- ⁇ ⁇ ⁇ N/m2
- ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ 
- ⁇ ⁇ ⁇: ⁇ 
- ⁇ `/context-hub compact`, `/context-hub status`, ZMP2Z, ZPP3Z.
+Installa (npm, bundle slim): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+O via Marketplace -> Add Index -> Context Hub; I repertorii lucali è l'archivi.tgz cù dipendenze sò ancu supportati.
+Reload after editing source without reinstalling: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Cumandamenti: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`.
 
 ## Riquisiti
 
- ⁇ DeepSeek Harness with bundle support; Node.js/npm for installation; local vectors require `cd embed && npm install --ignore-scripts`.
+Harness DeepSeek cù supportu di bundle; Node.js/npm per a stallazione; i vettori lucali necessitanu `cd embed && npm install --ignore-scripts`.
 
 ## Note
 
--  ⁇ `parameters` / `output.schema` in ctx.tools.register must be standard JSON Schema (array `required: [...]`).
--  ⁇ The full documentation and specifications are available in Simplified Chinese and English under docs/ and docs/ i18n/.
+- `parameters` / `output.schema` in ctx.tools.register deve esse Schema JSON standard (array `required: [...]`).
+- A documentazione cumpleta è e specificazioni sò dispunibuli in cinese simplificatu è in inglese sottu docs/ è docs/i18n/.
 
 ## Licenza e crediti
 
- ⁇ See LICENSE in the repository; published on npm as dsh-context-hub.
+Vede LICENZA in u repository; publicatu in npm cum'è dsh-context-hub.
 
 ---
 

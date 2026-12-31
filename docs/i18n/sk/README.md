@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub — Kontextový stredisko
+# dsh-context-hub — Kontextové centrum
 
-Jeden plugin, ktorý spojí kompakciu, pamäť a analýzy do jedného balíka DSH: nainštaluj sa raz, čisté ESM JavaScript na hostiteľe bez kroku kompilácie a dáta sú uložené v lokálnej SQLite
+Jeden doplnok, ktorý spája zhutnenie, pamäť a prehľad v jednom balíku DSH: nainštalujte raz, čistý JavaScript ESM na hostiteľovi bez kroku zostavovania a údaje uložené v lokálnom SQLite.
 
 ## Vytváranie
 
-- Pamäť: pri zmene alebo konci, aktuálny model extrahuje štrukturované pamäti, ktoré prejdú 5 kritérií kvality, predtým ako budú uložené do SQLite
-- Spomienková funkcia: hybridná škála klúčových slov + FTS5 trigramu s rozšírením synonym, váhovým rozsahom a časovou dekadou, voľne kombinovaná s vektorovou podobnosťou; vložená do nasledujúceho kroku ako referenčná informácia iba
-- Kvalita výsledkov: testuje context_hub_probe úspešnosť top-k základných dotazov pomocou samostatne generovaných dotazov; context_hub_explain poskytuje rozbor hodnôt pre jednotlivé položky
-- Správa: úrovne sesíon, projektu a globálneho úrovne, archívovanie TTL, odstránenie kapacity a riešenie konfliktov prevádzkujú
-- Zjednodušenie: využíva natívne kompresné DSH; pri použití kompaktora: hub obaluje summarize() a ukladá zhrnutia ako hľadateľné pamäťové údaje
-- Vrátenie rozsahu zahraneného rozsahu: vyhľadávajú celý log sesie vrátane zahranených rozsahov a obnovuje pôvodný text podľa rozsahu sérií, zhrnutia alebo obráteného rozbalenia
-- Základné informácie a audit: povrch kontextu a celkové počty tokenov, rozbor zostavov, rezervácia výstupu, vodná čiarica, zahrané rozsahy, posledné kompresie, zostav pamäti, index správ, kúpová křivka, mierne odstránenie, auditová reťazica a export do JSON
-- Tvarový limit: jedna injekcia spomínania je ohraničená na 1200 tokenov a 4000 ms; pri prekročení času sa nič neinjektuje a zaznamenáva sa iba časový čas prekročenia
+- Pamäť: na prelome/konci aktuálny model extrahuje štruktúrované pamäte, ktoré pred zápisom do SQLite spĺňajú 5 kritérií kvality
+- Pripomeňme si: hybridné kľúčové slovo + hodnotenie trigramov FTS5 s rozšírením synonym, vážením rozsahu a poklesom v čase, voliteľne v kombinácii s vektorovou podobnosťou; vstrekne do ďalšieho kroku len ako referenciu
+- Kvalita získavania: context_hub_probe testuje mieru úspešnosti top-k pomocou samostatne generovaných dotazov; context_hub_explain poskytuje rozpis skóre podľa jednotlivých položiek
+- Správa: relácia/projekt/globálne úrovne, archivácia TTL, vysťahovanie kapacity a nahradenie konfliktov
+- Zhutňovanie: opätovne používa natívne zhutňovanie DSH; s compactor: hub zabalí sum() a uloží sumáre ako prehľadávateľné pamäte
+- Obnova zloženého rozsahu: prehľadá celý protokol relácie vrátane zložených rozsahov a obnoví pôvodný text podľa nasledujúceho rozsahu, súhrnu alebo reverzibilného rozvinutia
+- Štatistiky a audit: kontextový povrch a celkové tokeny, členenie zloženia, výstupná rezerva, vodoznak, zložené rozsahy, nedávne zhutnenie, zloženie pamäte, index správ, nákladová krivka, mäkké vymazanie, reťazec auditu a export JSON
+- Tvrdý rozpočet: jedna injekcia na stiahnutie je obmedzená na 1200 tokenov a 4000 ms; po uplynutí časového limitu sa nič nevloží a zaznamená sa iba časový limit vyvolania
 
 ## Rýchly začiatok
 
 Inštalácia (npm, tenký balík): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Alebo cez Marketplace -> Pridať index -> Context Hub; lokálne adresáre a.tgz archívy s závislosťami sú tiež podporované.
-Obnovenie po úprave zdrojov bez znovu inštalovania: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Príkazy: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`
+Alebo cez Marketplace -> Pridať index -> Kontextové centrum; Podporované sú aj lokálne adresáre a.tgz archívy so závislosťami.
+Opätovné načítanie po úprave zdroja bez preinštalovania: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Príkazy: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`.
 
 ## Požiadavky
 
-Profilový nástroj DeepSeek s podporou balíkov; Node.js/npm pre inštaláciu; lokálne vektory vyžadujú `cd embed && npm install --ignore-scripts`
+Postroj DeepSeek s podporou zväzku; Node.js/npm na inštaláciu; lokálne vektory vyžadujú `cd embed && npm install --ignore-scripts`.
 
 ## Poznámky
 
-- `parameters` / `output.schema` v ctx.tools.register musia byť štandardný JSON Schema (pole `required: [...]`)
-- Plná dokumentácia a specifikácie sú dostupné v jednoduchom čínskom a anglickom jazyku v priebehu docs/ a docs/i18n/.
+- `parameters` / `output.schema` v ctx.tools.register musí byť štandardná schéma JSON (pole `required: [...]`).
+- Úplná dokumentácia a špecifikácie sú dostupné v zjednodušenej čínštine a angličtine pod docs/ a docs/i18n/.
 
 ## Licencia a kreditné prostriedky
 
-Pozrite si LICENSE v repozitárii; publikované na npm ako dsh-context-hub.
+Pozrite si LICENCIU v úložisku; zverejnené na npm ako dsh-context-hub.
 
 ---
 

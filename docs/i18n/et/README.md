@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub — Kontekst Hub
+# dsh-context-hub — kontekstikeskus
 
-Üks plugin, mis kokku võtab kompaktse, mälu ja analüüs ühe DSH paketi: installeeritud ainult kord, täielik ESM JavaScript hostil, ilma eelkäivitamata, ja andmed salvestatakse looduses SQLite.
+Üks pistikprogramm, mis koondab tihendamise, mälu ja ülevaated ühte DSH-paketti: installige üks kord, puhas ESM JavaScript hostis ilma koostamisetappideta ja andmed salvestatakse kohalikku SQLite'i.
 
 ## Eesmärgid
 
-- Mälu: kui tuleb või lõppu, võtab praegune model ühendatud mälu, mis läheb 5 kvaliteedi kriteeriumi kaudu enne SQLite andmebaasi kirjutamist
-- Mälu: hibridvormi võtme + FTS5 trigrami arvutus, sõnastiku laiendusega, ulatusi ja aja kahjustusega, võimalikult kombinatsiooniga vektori analüüs; sisestatakse järgmiseks sammu täpsuseks ainult viitamiseks
-- Saamise kvaliteet: context_hub_probe testib top-k tulemuse tõhusust ise loodud küsimustega; context_hub_explain annab iga elemendi arvutatud tulemuse jaoks
-- Käsitluse juhtimine: sessioon/projekt/global tasemed, TTL arhivimine, kapasiteedi eemaldamine ja konflikti ülekirjutamine prevaadivad
-- Kompaktsemine: kasutab originaalset DSH kompaktsemit; kompaktori kasutamisel: hub pakub summarize() funktsiooni ja salvestab kokkuvõtteid kui otsitavaid määrust
-- Pärisvahetuse taastamine: otsib täieliku sessioonirekordi, sealhulgas püsitatud vahemikuid ning taastab algse teksti järjestusvahetuse, kokkuvõtte või korrutavalt laiendatud vormis
-- Analüüs ja kontroll: konteksti pinnas ja kogu tokenite arv, koostis analüüs, väljastuse varustus, voolu tase, püsitatud vahemikud, viimane kompaktsemine, määruste koostis, sõnumi indeks, kogumise kõver, hoida korduvaid, kontrolli jadus ja JSON eksport
-- Tugev piirang: üks kord kogutud tulemuse sisestamine on piiratud 1200 tokeni ja 4000 ms; timeout puhul ei sisesta midagi ja logitakse ainult kogumise timeout
+- Mälu: pöördel/lõpus ekstraheerib praegune mudel struktureeritud mälud, mis läbivad enne SQLite'i kirjutamist 5 kvaliteedikriteeriumi
+- Tuletame meelde: hübriidmärksõna + FTS5 trigrammi hindamine koos sünonüümi laiendamise, ulatuse kaalumise ja aja vähenemisega, valikuliselt kombineerituna vektori sarnasusega; süstitakse järgmisesse etappi ainult võrdlusalusena
+- Retrieval quality: context_hub_probe tests top-k hit rate with self-generated queries; context_hub_explain gives per-item score breakdowns
+- Governance: session/project/global tiers, TTL archiving, capacity eviction and conflict supersede
+- Tihendamine: taaskasutab loomulikku DSH tihendamist; koos tihendajaga: hub see mähib summarise() ja salvestab kokkuvõtted otsitavate mäludena
+- Volditud vahemiku taastamine: otsib kogu seansi logist, sealhulgas volditud vahemikud, ja taastab algteksti järjevahemiku, kokkuvõtte või pööratava lahtivoldimise järgi
+- Ülevaade ja audit: kontekstipind ja kogumärgid, koostise jaotus, väljundreserv, vesimärk, volditud vahemikud, hiljutine tihendamine, mälu koostis, sõnumiindeks, kulukõver, pehme kustutamine, auditi ahel ja JSON-i eksport
+- Hard budget: a single recall injection is capped at 1200 tokens and 4000 ms; on timeout nothing is injected and only recall-timeout is logged
 
 ## Kiire algus
 
-Installeerimine (npm, väike pakett): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Või Marketplace -> Lisada indeks -> Context Hub; lähedased kataloogid ja.tgz arhiivid, mis sisaldavad sõltuvusi, on ka toetatud.
-Uuendamine pärast allikas kirjutamist ilma uuesti installimata: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Komandid: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`
+Install (npm, õhuke komplekt): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Või läbi Marketplace -> Add Index -> Context Hub; local directories and.tgz archives with dependencies are also supported.
+Reload after editing source without reinstalling: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Käsud: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`.
 
 ## Nõuded
 
-DeepSeek Harness, millel on pakettide toetus; Node.js/npm toetab installimist; loodud vektorid nõuavad `cd embed && npm install --ignore-scripts`
+DeepSeek rakmed koos kimbu toega; Node.js/npm installimiseks; kohalikud vektorid nõuavad `cd embed && npm install --ignore-scripts`.
 
 ## Märkused
 
-- `parameters` / `output.schema` ctx.tools.register sisu peab olema standardne JSON Schema (array `required: [...]`)
-- Täielik dokumentatsioon ja speciifika on saadaval lihtsustatud keeles ja inglise keeles kataloogis docs/ ja docs/i18n/.
+- `parameters` / `output.schema` failis ctx.tools.register peab olema standardne JSON-skeem (massiiv `required: [...]`).
+- Täielik dokumentatsioon ja spetsifikatsioonid on saadaval lihtsustatud hiina ja inglise keeles jaotistes docs/ ja docs/i18n/.
 
 ## Litsents ja krediidid
 
-Vaata LICENSE repositorias; avaldatud npm-s kui dsh-context-hub.
+Vaata repositooriumist LITSENTS; avaldatud saidil npm kui dsh-context-hub.
 
 ---
 

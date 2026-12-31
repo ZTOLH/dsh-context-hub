@@ -2,38 +2,38 @@
 
 # dsh-context-hub — Context Hub
 
-Ee plugin wat kompresie, geheugen en inzichte samenbrèt in een DSH bundle: installeer eke, pure ESM JavaScript op de host mei no build stap, en data opslag in lokale SQLite.
+Ien plugin dy't kompaktering, ûnthâld en ynsjoch byinoar bringt yn ien inkele DSH-bondel: ienris ynstallearje, suver ESM JavaScript op 'e host sûnder boustap, en gegevens opslein yn lokale SQLite.
 
 ## Funksjes
 
-- Geheugen: op beurt/afslut, ekstraakt de huidige model strukturele geheugen die 5 kwaliteitskriteira passere foren in SQLite
-- Herinnering: hybride keyword + FTS5 trigram scoring mei synoniem uitbreiding, bereik gewicht en tijdsverloop, optioneel gecombineerd met vector similarity; geïnjecteerd in de volgende stap als referentie alleen
-- Retrievingskwaliteit: context_hub_probe toetsecht top-k hittaal mei zelfgegeneerde queries; context_hub_explain gevee per-item scoreopdeling
-- Beheer: sessie/project/geraade niveaus, TTL-archivering, kapasiteitsverwijdering en conflictklasse is oonderling boe
-- Compactering: bruikt inbouwige DSH-compactering; mei compactor: hub hâf summarize() opgevouwe en slaat de summaries as soekebare geheugen op
-- Herstelling vaan gefoldde bereik: zoeke de volle sessie-log, inbehaald gefoldde bereiken, en herstel de oorspronkelijke tekst door seq bereik, samenvatting of omkeerbaar ontvouwen
-- Inzichten en audit: contextoppervlak en totale tokens, samenstelling opdeling, outputreserve, watermark, gefoldde bereiken, recente compactering, geheugen samenstelling, berichtindex, kostencurve, zoeke delete, auditketting en JSON-export
-- Harde budget: in ‘t geval vaan eenduidige herinneringsinjection is de limiet op 1200 tokens en 4000 ms; op tijdsout: is nei injection en slet alleen recall-timeout logge
+- Unthâld: by beurt/ein ekstrakt it hjoeddeistige model strukturearre oantinkens út dy't 5 kwaliteitskritearia passe foardat se nei SQLite skreaun wurde
+- Recall: hybride kaaiwurd + FTS5 trigram skoare mei synonym útwreiding, omfang gewicht en tiid ferfal, opsjoneel kombinearre mei vector oerienkomst; ynjeksje yn 'e folgjende stap allinich as referinsje
+- Retrieval kwaliteit: context_hub_probe tests top-k hit rate mei sels-generearre queries; context_hub_explain jout per-item skoare ôfbraak
+- Bestjoer: sesje/projekt/globale tiers, TTL-argivearring, kapasiteitsútsetting en konflikt ferfange
+- Kompakt: werbrûkt native DSH-kompaksje; mei compactor: hub it wraps summarize () en bewarret gearfettings as sykjen oantinkens
+- Restauraasje fan foldberik: trochsykje it folsleine sesjelogboek ynklusyf foldbere berik, en herstelt orizjinele tekst per folchoarderberik, gearfetting of omkearber ûntfold
+- Ynsjoch en kontrôle: kontekst oerflak en totale tokens, gearstalling ferdieling, útfier reserve, wettermerk, foldbere berik, resinte kompaktering, ûnthâld gearstalling, berjocht yndeks, kosten kromme, sêft wiskjen, kontrôle keten en JSON eksportearje
+- Hurde budzjet: in inkele recall ynjeksje wurdt capped op 1200 tokens en 4000 ms; op time-out wurdt neat ynstutsen en allinich recall-timeout wurdt oanmeld
 
 ## Snelstart
 
-Installeer (npm, slim bundle): ZTP*Z
-Of via Marketplace -> Add Index -> Context Hub; lokale mappes en.tgz-archieven mei afhankelijkheden binne oondersteund.
-Herlaad na bewerking vaan bron zonder opnieuw installere: ZTP*Z
-Bevelen: ZTP*Z, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`
+Ynstallearje (npm, slim bondel): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Of fia Marketplace -> Add Index -> Context Hub; lokale mappen en.tgz-argiven mei ôfhinklikens wurde ek stipe.
+Ferfarskje nei it bewurkjen fan boarne sûnder opnij te ynstallearjen: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Kommando's: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`.
 
 ## Fersiken
 
-DeepSeek Harness mei bundleondersteuning; Node.js/npm foar installatie; lokale vectoren vereisje ZTP*Z
+DeepSeek Harness mei bondel stipe; Node.js/npm foar ynstallaasje; lokale vectors fereaskje `cd embed && npm install --ignore-scripts`.
 
 ## Notysje
 
-- ZTP*Z / `output.schema` in ctx.tools.register moet standaard JSON Schema (array `required: [...]`) weure
-- Gehele dokumentatie en spesifikasjes zyn beskikbaar in Eetskèn en Engels oonder docs/ en docs/i18n/.
+- `parameters` / `output.schema` yn ctx.tools.register moat standert JSON Schema (array `required: [...]`) wêze.
+- Folsleine dokumintaasje en spesifikaasjes binne beskikber yn ferienfâldige Sineesk en Ingelsk ûnder docs/ en docs/i18n/.
 
 ## Lisinsje en tankbewiis
 
-Sjie LICENSE ier in de repository; gepubliseerd op npm as dsh-context-hub.
+Sjoch LICENSE yn 'e repository; publisearre op npm as dsh-context-hub.
 
 ---
 

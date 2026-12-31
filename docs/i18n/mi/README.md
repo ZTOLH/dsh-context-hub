@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub — Context Hub
+# dsh-context-hub Pūnaha Kōrero
 
-One plugin that brings compaction, memory and insights together in a single DSH bundle: install once, pure ESM JavaScript on the host with no build step, and data stored in local SQLite.
+Kotahi te mono e kawe ana i te whakahiato, te mahara me nga tirohanga ki roto i te kohinga kotahi DSH: whakauru kotahi, pure ESM JavaScript i runga i te kaihautū kaore he waahanga hanga, me nga raraunga kua penapenahia ki SQLite a rohe.
 
 ## Ngā āhuatanga
 
-- Memory: at turn/end, the current model extracts structured memories that pass 5 quality criteria before being written to SQLite
-- Recall: hybrid keyword + FTS5 trigram scoring with synonym expansion, scope weighting and time decay, optionally combined with vector similarity; injected into the next step as reference only
-- Kī te whakauru: kī te tāwhai kōrero ki te whakamātau hāngai, me te whakapātua o te tāwhai i te whakamātau hāngai
-- Kāwanatanga: whakauru o te hāngai, te hāngai o te kōrero, te whakauru o te tīmata, me te whakapātua o te whakapātua
-- Whakauru: whakauru te whakauru hāngai i te DSH; i te whakauru, kī te whakauru i te whakamātau me te whakauru o te tāwhai ki te hāngai
-- Whakapātua o te whakauru: kī te whakaururuku ki te hāngai o te hāngai, me te whakapātua o te tāwhai i te tāwhai, me te whakapātua o te tāwhai
-- Whakapātua me te whakauru: kī te whakapātua o te hāngai, te tāwhai o te tāwhai, te whakapātua o te tāwhai, te whakapātua o te tāwhai, te whakapātua o te tāwhai, te whakapātua o te tāwhai, te whakapātua o te tāwhai, te whakapātua o te tāwhai, te whakapātua o te tāwhai
-- Whakauru hāngai: kī te whakauru o te tāwhai i te 1200 tāwhai me te 4000 ms; i te whakauru, kia tūhono te whakauru me te whakauru o te whakauru
+- Mahara: i te tahuri / mutunga, tangohia tauira o nāianei mahara hanganga e haere 5 paearu kounga i mua i te tuhituhia ki SQLite
+- Whakahoki: kupu matua hybrid + FTS5 tohu trigram ki te whakawhānui i te whakaraerae, te taumaha o te rohe me te wa e takahi ana, ka taea te hono atu ki te rite o te vector; kua whakauruhia ki te taahiraa e whai ake nei hei tohutoro anake
+- Kounga tiki: context_hub_probe whakamātautau top-k auau hit ki uiui whaiaro-whakaputaina; context_hub _ explain homai per-tuhi kaute momotuhi
+- Te whakahaere: te hui/kaupapa/te taumata o te ao, te TTL pūranga, te whakakorenga kaha me te pakanga
+- Whakakotahitanga: reuses taketake DSH whakakotahitanga; ki te compactor: hub reira takai whakarāpopoto (() me toa whakarāpopototanga rite mahara rapu
+- Whakahokia-whakapaia te wā: rapu i te rārangi o te wā katoa tae atu ki ngā whānuitanga takai, me te whakahoki kuputuhi taketake e te whānuitanga seq, whakarāpopototanga ranei unfold taea te tahuri
+- He tirohanga me te arotake: mata horopaki me nga tohu katoa, te wehenga o te hanganga, te rahui putanga, te waitohu wai, nga awhe pakaru, te whakapiri tata nei, te hanga mahara, te taurangi karere, te piko utu, te whakakore ngawari, te mekameka arotake me te kawe JSON
+- Hard pūtea: he kotahi whakaurunga fakamanatu te capped i 1200 tohu me 4000 ms; i runga i te wa mutu kahore e werohia, a anake fakamanatu-wa poto kua takiuru
 
 ## Te Tīmata Tere
 
-Whakauru (npm, whakauru hāngai): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-I te whakauru ki te Marketplace -> Kī te Hāngai -> Context Hub; kia tūhono te hāngai o te hāngai me te.tgz i te hāngai
-Whakauru i te whakauru o te hāngai, me te whakauru o te hāngai: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Kōrero: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`
+Tāuta (npm, kohinga paku): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Ranei mā Marketplace -> Tāpiri Index -> Context Hub; tautoko hoki ngā whaiaronga rohe me.tgz pūranga ki whakawhirinaki.
+Reload i muri i te whakatika pūtake kahore tāuta anō: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Ko nga wh `/context-hub compact` ak `/context-hub status` ahau: `/context-hub review`,, ZTF2 `/context-hub forget/supersede/audit/log/export` Z, ZFT3Z.
 
 ## Ngā whakaritenga
 
-DeepSeek Harness me te tāwhai o te hāngai; Node.js/npm i te whakauru; kia tūhono te hāngai o te tāwhai ki `cd embed && npm install --ignore-scripts`
+DeepSeek Harness me te tautoko kohinga; Node.js / npm mo te whakauru; Ko nga kaikawe a-rohe e hiahia ana ki te `cd embed && npm install --ignore-scripts`.
 
 ## Ngā mōhiohio
 
-- `parameters` / `output.schema` i te ctx.tools.register kei te whakauru o te JSON Schema (tāwhai `required: [...]`)
-- Kī ake te whakapua mō te tāwhai me te tūhono i te docs/ me te docs/i18n/
+- `parameters` / `output.schema` i roto i ctx.tools.register me waiho hei Mahere JSON Paerewa (mata `required: [...]`).
+- Kei te wātea ngā tuhinga me ngā whakaritenga katoa i roto i te reo Hainamana māmā me te reo Ingarihi i raro i te docs/ me te docs / i18n/.
 
 ## Raihana & Ngā Kaupapa
 
-Kī ana te LICENSE i te whare; kī ana i npm ki dsh-context-hub
+Tirohia te LICENSE i roto i te putunga; whakaputaina i runga i npm rite dsh-context-hub.
 
 ---
 

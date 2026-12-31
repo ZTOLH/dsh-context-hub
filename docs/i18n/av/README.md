@@ -19,8 +19,8 @@
 
 Устанавить (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
 Ёги Marketplace -> ХIадурай индекса -> Контекст хаб; локалиял каталогал ва.tgz архивал хIалтIизарулел руго.
-Парал
-Командаби: `/context-hub compact`, `/context-hub status`, ZZT2Z, ЗТ3З.
+Пара `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)` л
+Команда `/context-hub compact` б `/context-hub status` и:, `/context-hub review`, ZZT2 `/context-hub forget/supersede/audit/log/export` Z, ЗТ3З.
 
 ## Требования
 

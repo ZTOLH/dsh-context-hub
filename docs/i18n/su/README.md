@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub — Context Hub
+# dsh-context-hub - Hub Konteks
 
-Salah satu plugin yaitu gabungan kompresi, memori, lan insight di satu paket DSH: pasang sekali, JavaScript murni ESM di host tanpa tahap build, data disimpan di SQLite lokal
+Hiji plugin nu brings compaction, memori jeung wawasan babarengan dina hiji bungkus DSH tunggal: install sakali, murni ESM JavaScript dina host kalawan euweuh lengkah ngawangun, sarta data disimpen di SQLite lokal.
 
 ## Fitur-fitur
 
-- Memori: pada giliran/akhir, model sahaja mengekstrak memori struktur yaitu lewat 5 kriteria kualitas sebelum disimpan ke SQLite
-- Pengingatan: penilaian kombinasi kata kunci + skor FTS5 trigram, ekspansi sinonim, bobot lingkup, dan penurunan waktu, opsional dikombinasikan dengan kesamaan vektor; dimasukkan ke langkah berikutnya sebagai referensi semata
-- Kualitas perekaan: test top-k hit rate sareng query otomatis; context_hub_explain ngarepkeun skor per-item
-- Pengawasan: tier session/project/global, arsip TTL, penghapusan kapasitas, sareng konflik dianggo
-- Kompresi: mangarep kompresi native DSH; ngan kana compactor: hub, ieu mangrupakeun summarize() sareng nampung summary sebaga memorie carita
-- Panyimpenan range dihentikkeun: pencarian di luar log sesi lengkap termasuk range dihentikkeun, sareng mewangkeun teks orisinil dina range seq, summary, atawa pengekspresian balik
-- Wawasan dan audit: permukaan konteks sareng token total, pembagian komposisi, cadangan output, watermark, range dihentikkeun, kompresi baris, komposisi memorie, indeks pesan, kurva biaya, hapus lemah, rantai audit, sareng ekspor JSON
-- Anggaran keras: satu injeksi recall di batas 1200 token sareng 4000 ms; naon timeout, tiang tak diinjeksi sareng cuma dikirim log recall-timeout
+- Memori: di giliran / ahir, model ayeuna extracts memori terstruktur nu lulus 5 kriteria kualitas saméméh keur ditulis ka SQLite
+- Ngingetkeun: kecap konci hibrid + FTS5 trigram scoring sareng ékspansi sinonim, beurat ruang lingkup sareng karusakan waktos, opsional digabungkeun sareng kamiripan vektor; disuntik kana léngkah salajengna salaku rujukan wungkul
+- Kualitas retrieval: context_hub_probe tés top-k laju hit jeung queries timer dihasilkeun; context_hub _ explain méré per item peupeus skor
+- Governance: sési / proyék / tingkat global, TTL arsip, eviction kapasitas jeung konflik ngaganti
+- Compaction: reuses native DSH compaction; with compactor: hub it wraps summarize ((() and stores summaries as searchable memories
+- Pamulihan rangkep: milarian log sési lengkep kaasup rangkep anu dilipat, sareng mulangkeun téks aslina ku seq range, ringkesan atanapi unfold reversibel
+- wawasan jeung Inok: permukaan konteks jeung total tokens, komposisi ngarecah, output cadangan, watermark, ranges folded, compaction anyar, komposisi memori, talatah indéks, kurva ongkos, lemes ngahapus, ranté Inok jeung JSON ékspor
+- anggaran teuas: hiji injection recall tunggal ieu capped di 1200 tokens na 4000 ms; dina timeout nanaon anu disuntik jeung ngan recall-timeout ieu logged
 
 ## Mimiti Gancang
 
-Instalasi (npm, bundle ringkas): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Atawa melalui Marketplace -> Tambah Index -> Context Hub; direktori lokal sareng arsip.tgz ngan ketergantungan juga didukung
-Reload setelah diedit sumber tanpa di-reinstall: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Perintah: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`
+Pasang (npm, iket langsing): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Atawa via Marketplace -> Tambahkeun Index -> Kontéks Hub; diréktori lokal jeung arsip.tgz kalawan dependencies ogé dirojong.
+Ngamuat deui sanggeus ngédit sumber tanpa reinstalling: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Paréntah: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`.
 
 ## Syarat
 
-DeepSeek Harness ngan dukungan bundle; Node.js/npm pikeun instalasi; vector lokal menehkeun `cd embed && npm install --ignore-scripts`
+DeepSeek Harness kalayan pangrojong bundel; Node.js/npm pikeun instalasi; vektor lokal merlukeun `cd embed && npm install --ignore-scripts`.
 
 ## Catetan
 
-- `parameters` / `output.schema` di ctx.tools.register mesti standar JSON Schema (array `required: [...]`)
-- Dokumen lan spesifikasi paling lengkap bisa ditemukan dalam Bahasa Sederhana Tiongkok sareng Inggris di docs/ lan docs/i18n/.
+- `parameters` / `output.schema` di ctx.tools.register kudu jadi standar JSON Schema (array `required: [...]`).
+- Dokuméntasi jeung spésifikasi lengkep aya dina basa Cina Sederhana jeung Inggris di docs/ and docs/ i18n/.
 
 ## Lisénsi & Kredit
 
-Lihat LICENSE di repositori; dipublikasikan di npm sebagai dsh-context-hub.
+Tingali LICENSE di gudang; diterbitkeun dina npm salaku dsh-context-hub.
 
 ---
 

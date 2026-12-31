@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub — Контекст Хаб
+# dsh-context-hub — Context Hub
 
-Бер плагин, күп җылын, мемори һәм инсайтларны бер DSH бандында бирә: һәм җылын җылын җылын җылын җылын.
+A plugin that brings compaction, memory and insights together in a single DSH bundle: install once, pure ESM JavaScript on the host with no build step, and data stored in local SQLite.
 
 ## Функции
 
-- Мемори: җылын җылын җылын җылын җылын җылын җылын җылын җылын җылын.
-- Үзенә җылын: гибрид җылын + FTS5 триграмм җылын, синонимларны күрәтә, җылын җылын җылын, җылын җылын җылын; җылын җылын җылын җылын.
-- Илгаштәр қайта: context_hub_probe төбәк күрсәтмәләр белән сәләт җылынган; context_hub_explain һәм һәр күрсәтмәнең баллларын күрсәтә
-- Илгаштәр: сессия/проект/глобаль төбәк, TTL архивлау, күрсәтмәләр һәм конфликтларны җылынган
-- Күрсәтмәләр: дәвам итәлән җылынган DSH күрсәтмәләре; компактор булып җылынган, hub-да summarize() һәм күрсәтмәләрне ашыу өчен табигать күрсәтмәләр күрсәтә
-- Күрсәтмәләр җылынган күрсәтмәләре: сессияның төбәк күрсәтмәләренә һәм җылынган күрсәтмәләрне күрсәтә, һәм җылынган күрсәтмәләрне сәләт җылынган күрсәтмәләр белән җылынган
-- Илгаштәр һәм аудит: контекст үзенә, төбәк күрсәтмәләре, үзенә була, җылынган күрсәтмәләр, җылынган күрсәтмәләр, аудит һәм JSON үзенә
-- Төбәк қайта: һәр җылынган күрсәтмә 1200 төбәк һәм 4000 мс күрсәтмәләренә җылынган; җылынган күрсәтмәләрне җылынган күрсәтмәләрне җылынган
+- Мемори: at turn/end, the current model extracts structured memories that pass 5 quality criteria before being written to SQLite (Memoria: a turno / endorse, el modelo actual extrae memorias estructuradas que pasan 5 criterios de calidad antes de ser escritas al SQL)
+- Recall: hybrid keyword + FTS5 trigram scoring with synonym expansion, scope weighting and time decay, optionally combined with vector similarity; injected into the next step as reference only
+- Kвалитет на извличање: context_hub_probe тестира топ-к хит рата со самогенерирани запитувања; context_Hub_Explain дава по-итеме резултатски разбивки
+- Governance: session/project/global tiers, TTL archiving, capacity eviction and conflict supersede
+- Compression: reuses native DSH compaction; with compactor: hub it wraps summarize() and stores summaries as searchable memories
+- Folded-range restoration: searches the full session log including folded ranges, and restores original text by seq range, summary or reversible unfold
+- Insights and audit: context surface and total tokens, composition breakdown, output reserve, watermark, folded ranges, recent compaction, memory composition, message index, cost curve, soft delete, audit chain and JSON export
+- Hard budget: a single recall injection is capped at 1200 tokens and 4000 ms; on timeout nothing is injected and only recall-timeout is logged
 
 ## Quick Start
 
-Илгаштәр (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-һәм Marketplace -> Add Index -> Context Hub; локаль директорияләр һәм.tgz архивлары күрсәтмәләре белән дә җылынган
-Илгаштәрне үзгәреш була, җылынган күрсәтмәләрне җылынган: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Командалар: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`
+Install (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Или via Marketplace -> Add Index -> Context Hub; локални директории и.tgz архива со зависимости исто така се поддържат.
+Reload after editing source without reinstalling: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Командаш: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`.
 
 ## Рекомендации
 
-DeepSeek Harness булып җылынган; Node.js/npm өчен илгаштәр; локаль векторлар җылынган `cd embed && npm install --ignore-scripts`
+DeepSeek Harness with bundle support; Node.js/npm for installation; local vectors require `cd embed && npm install --ignore-scripts`.
 
 ## Ноты
 
-- `parameters` / `output.schema` ctx.tools.register дә җылынган стандарт JSON Schema (массив `required: [...]`)
-- Нэг кэй аркэй таулаш һәм төрлән күрсәтмәләр дәвам итә, docs/ һәм docs/i18n/ күрсәтмәләрдә.
+- `parameters` / `output.schema` in ctx.tools.register must be standard JSON Schema (array `required: [...]`).
+- Full documentation and specifications are available in Simplified Chinese and English under docs/ и docs / i18n /.
 
 ## Licence & Credits
 
-Лайцензияны репозиториенда күрә; npm-та dsh-context-hub күрсәтмәләре булган.
+See LICENSE in the repository; published on npm as dsh-context-hub.
 
 ---
 

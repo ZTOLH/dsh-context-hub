@@ -17,10 +17,10 @@
 
 ## ПIалъэ кIэщIым и щыхьэт
 
-Iуащхьэмахуэ
+Iуащхьэмах `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")` уэ
 Iэмал имыIэу,.tgz-р ипэ къихуэу, ди фIэщ мэхъу а файлыр щIыпIэ купщIафIэхэм я деж щылажьэу щытын хуейуэ.
 IуэрыIуатэр здытегъэкIа нэужь, и зыужьыкIэр къэдгъэувэнукъым: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Командэхэр: `/context-hub compact`, `/context-hub status`, ztp2z, zt3z.
+Командэ `/context-hub compact` хэ `/context-hub status` р:, `/context-hub review`, ztp2 `/context-hub forget/supersede/audit/log/export` z, zt3z.
 
 ## Iэмалхэр
 

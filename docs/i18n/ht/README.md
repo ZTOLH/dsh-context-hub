@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub — Hub Kontekst
+# dsh-context-hub — Kontèks Hub
 
-Un plugin ki genyen kompresyon, memoire ak refleksyon tout moun nan un bann DSH: instale yon fo, JavaScript pur ESM sou host ak sans etap konstru, ak donn pou genyen nan SQLite lokal
+Yon sèl plugin ki pote konpaksyon, memwa ak konesans ansanm nan yon sèl pake DSH: enstale yon fwa, pi bon kalite JavaScript ESM sou lame a ki pa gen okenn etap konstriksyon, ak done ki estoke nan SQLite lokal yo.
 
 ## Karakteristik
 
-- Memoire: a lè tour oswa fin, model aktuel ekstrèye memoire struktè, ki genyen 5 kriteriyon kualite avan genyen nan SQLite
-- Rekòl: ekspansyon klè koupli + pèmèt trigram FTS5 ak ekspansyon sinonim, pondere eske ak dekay temp, seyans kombiné ak similitud vektor; injekte nan etap sèl pou referans moun genyen
-- Kalite fèt: context_hub_probe teste ta kote ak kote genyen ak kote genyen; context_hub_explain pral genyen pèmèt kote ak kote genyen
-- Gouvman: nivo session/projet/global, archivaj TTL, evikyon kapasite ak konflik genyen
-- Compaction: genyen genyen DSH; ak compactor: hub genyen genyen summarize() ak mèt sou kote genyen kote genyen
-- Restauration fòs rang: chache tout log session, mèt fòs rang ak restablis tekst original ak rang seq, resume ak dekòl genyen
-- Pèmèt ak audit: sòt kontekst ak tok, dekompozisyon, rezerv output, watermark, fòs rang, kompaktasyon, kompozisyon mèt, index mesaj, kourbe kote, soft delete, chain audit ak eksport JSON
-- Budget hard: un injeksyon kote genyen kap 1200 tok ak 4000 ms; si pas kote genyen, genyen genyen kote genyen genyen
+- Memwa: nan vire / nan fen, modèl aktyèl la ekstrè memwa estriktire ki pase 5 kritè bon jan kalite anvan yo te ekri nan SQLite.
+- Rapèl: mo kle ibrid + nòt trigram FTS5 ak ekspansyon sinonim, ponderasyon dimansyon ak pouri tan, opsyonèlman konbine avèk resanblans vektè; sou fòm piki nan pwochen etap la kòm referans sèlman
+- Kalite rekiperasyon: context_hub_probe teste to top-k hit ak rekèt pwòp tèt ou pwodwi; context_hub_explain bay dekonpozisyon nòt pou chak atik
+- Gouvènans: sesyon/pwojè/niveau global, achiv TTL, degèpisman kapasite ak konfli ranplase
+- konpaksyon: reutilize natif natal konpaksyon DSH; ak konpakteur: mwaye li vlope rezime () ak magazen rezime kòm memwa rechèch
+- Retablisman ki plwaye: rechèch plen sesyon an ki gen ladan seri ki plwaye, epi restore tèks orijinal pa seri sek, rezime oswa revèsib.
+- Insights ak kontwòl kontèks: sifas kontèks ak siy total, dekonpozisyon konpozisyon, rezèv pwodiksyon, filigran, chenn ki plwaye, konpaksyon resan, konpozisyon memwa, endèks mesaj, koub pri, efase mou, chèn odit ak ekspòtasyon JSON.
+- Bidjè difisil: yon sèl piki rapèl limite nan 1200 marqueur ak 4000 ms; sou timeout pa gen anyen sou fòm piki epi sèlman rapèl-timeout konekte
 
 ## Kòmanse rapid
 
-Instale (npm, bundle slim): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Oswa via Marketplace -> Add Index -> Context Hub; direkòl lokal ak arkev.tgz ak dependen genyen genyen
-Rechargè apre modifikasyon sòt kote genyen: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Komand: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`
+Enstale (npm, pake mens): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Oswa atravè Marketplace -> Ajoute Endèks -> Kontèks Hub; Anyè lokal yo ak achiv.tgz ak depandans yo sipòte tou.
+Rechaje apre koreksyon sous san re-enstale: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Kòmandman: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`.
 
 ## Rechèch
 
-DeepSeek Harness ak destwòl; Node.js/npm pou instale; vektè lokal kapab `cd embed && npm install --ignore-scripts`
+DeepSeek Harness ak sipò pake; Node.js/npm pou enstalasyon; vektè lokal yo mande pou `cd embed && npm install --ignore-scripts`.
 
 ## Nòt
 
-- `parameters` / `output.schema` nan ctx.tools.register dwe genyen standar JSON Schema (array `required: [...]`)
-- Dokimenasyon ak spesifikasyon tout moun yo te genyen nan Chino Simplifye ak Angliz lan sou docs/ ak docs/i18n/.
+- `parameters` / `output.schema` nan ctx.tools.register dwe estanda JSON Schema (etalaj `required: [...]`).
+- Dokimantasyon konplè ak espesifikasyon yo disponib nan Chinwa senplifye ak angle anba docs/ ak docs/i18n/.
 
 ## Lisans & Kredi
 
-Pèmèt li nan reyòt; publik lan sou npm komo dsh-context-hub.
+Gade LISANS nan depo a; pibliye sou npm kòm dsh-context-hub.
 
 ---
 

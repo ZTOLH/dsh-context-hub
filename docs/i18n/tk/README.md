@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub — Context Hub
+# dsh-context-hub - Kontekst merkezi
 
-Bütün kompaksiya, xeyrliyyat və təcrübələri bir DSH paketində birlikdə birləşdirən bir plugin: bir dəfə installe edilir, ana bilgisayarda tək build qaydası olmadan, sadə ESM JavaScript ilə işlənir və məlumatlar yerli SQLite-də saxlanır
+Deke-täk DSH bukjasynda dykyzlygy, ýady we düşünjeleri birleşdirýän bir plugin: bir gezek guruň, hiç hili ädim ädilmedik arassa ESM JavaScript we ýerli SQLite-de saklanýan maglumatlar.
 
 ## Öňki aýratynlyklar
 
-- Xeyrliyyat: əməlde və ya bitdikdə, hazır model strukturlaşdırılmış xeyrliyyatı çıxarır və 5 kvalitet kriteriyasına görə yazılır SQLite-də
-- Təqdim: hibrid sözdən + FTS5 trigram nəzərə alma, sinonim genişlənməsi, əsasın və zamanın azalması ilə, vektor mənfiyyətindən istifadə edilə bilər; sonrakı addım üçün yalnız referans kimi daxil edilir
-- Täküz qalıbı: context_hub_probe, öz təyin edilmiş sorgularla top-k hit nöqtəsini sinir; context_hub_explain, əsas elementlərin nöqtələrini təqdim edir
-- Qərariyyat: sessiya/projekt/global dərəcələri, TTL arxivləşməsi, kapasitetin çıxarılması və çatışma üstünlüyü qalıbı
-- Birləşmə: yerli DSH birləşməsini yenidən istifadə edir; kompaktor ilə: hub, summarize() funksiyasını əhatə edir və ötürülən əsasları axtarılabilir xəbərlər kimi saxlayır
-- Qısdırılmış ərzin qaytarma: tam sessiya logunu axtarır, qısdırılmış ərzini daxil edir və sıra ərzində, ötürülən əsasda və ya geri qaytarılabilir açma ilə əsas mətni qaytarmaq
-- Məlumatlar və nəzərə alma: kontekst səhifəsi və ümumi token, təşkilin tərkibini, çıxarılma qalıbını, suyu, qısdırılmış ərz, son birləşmə, xeyliyyatın tərkibini, mesaj indeksini, maliyyə nəzəriyyatını, yumuşaq silinməni, nəzərə alma zincirini və JSON eksportunu əhatə edir
-- Qısa qalıb: bir əsas qaytarma yığılmaz 1200 token və 4000 ms; səhvlər zamanında heç bir şey yığılmaz və yalnız qaytarma-səhvləri qeyd olunur
+- Oryat: öz gezeginde / ahyrynda, häzirki model SQLite ýazylmazdan ozal 5 hil ölçeginden geçýän gurluşly ýatlamalary çykarýar
+- Rememberatda saklaň: sinonimi giňeltmek, göwrümiň agramy we wagtyň ýitmegi bilen gibrid açar söz + FTS5 trigram skor, islege görä wektor meňzeşligi bilen birleşdirilýär; indiki ädimde diňe salgylanma hökmünde sanjym edildi
+- Gözlegiň hili: kontekst_hub_probe, özbaşdak döredilen talaplar bilen iň ýokary k urgy derejesini barlaýar; kontekst_hub_explain her elemente bal bölünişini berýär
+- Dolandyryş: sessiýa / taslama / global derejeler, TTL arhiwi, mümkinçilikleri göçürmek we dawa-jenjel ýok
+- Gysyş: ýerli DSH gysyşyny gaýtadan ulanýar; kompaktor bilen: jemlenen jemleýji () jemleýär we gysgaça mazmuny gözlenýän ýatlar hökmünde saklaýar
+- Eplenen aralygy dikeltmek: eplenen aralyklary goşmak bilen doly sessiýa gündeligini gözleýär we asyl teksti seq diapazony, gysgaça mazmuny ýa-da tersine üýtgedip bolýar.
+- Düşünjeler we audit: kontekstiň üstü we jemi bellikler, kompozisiýanyň bölünişi, çykyş ätiýaçlygy, suw belligi, eplenen aralyklar, soňky gysyş, ýadyň düzümi, habar görkezijisi, çykdajy egri, ýumşak öçürmek, gözegçilik zynjyry we JSON eksporty
+- Gaty býudjet: bir gezek yzyna çagyryş sanjymy 1200 belgi we 4000 ms; wagty gutaranda hiç zat sanjym edilmeýär we diňe yzyna gaýtarmak wagty ýazylýar
 
 ## Tizden başlamak
 
-Yüklə (npm, minimal paket): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Yox, Market yerindən -> Index əlavə et -> Context Hub; yerli dizinlər və.tgz arxivləri ilə məlumatlar da dəstəklənir
-Mənbəni dəyişdikdə yenidən yükləmək üçün yenidən yükləmək olmadan: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Komandalar: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`
+Gurmak (npm, inçe bukja): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Marketa-da Marketplace arkaly -> Indeks goşuň -> Kontekst merkezi; baglylyklary bolan ýerli kataloglar we.tgz arhiwleri hem goldanýar.
+Gaýtadan gurmazdan çeşmäni redaktirländen soň täzeden ýükläň: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Buýruklar: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`.
 
 ## Çykgytlar
 
-DeepSeek Harness, paket dəstəyi ilə; Node.js/npm üçün yükləmə; yerli vektorlar üçün `cd embed && npm install --ignore-scripts`
+Toplama goldawy bilen “DeepSeek Harness”; Gurmak üçin Node.js / npm; ýerli wektorlar `cd embed && npm install --ignore-scripts` talap edýär.
 
 ## Ýapyklamalar
 
-- ctx.tools.register-də `parameters` / `output.schema` standart JSON Schema (`required: [...]` massiv) olmalıdır
-- Tam doqulat va təyinatlar Simplified Chinese va Ingiliz dili dəstələrində docs/ va docs/i18n/ kataloqlarında yerləşir.
+- Ctx.tools.register-de `parameters` / `output.schema` adaty JSON shemasy bolmaly (`required: [...]` massiw).
+- Doly resminamalar we spesifikasiýalar sadalaşdyrylan hytaý we iňlis dillerinde docs / and docs / i18n /.
 
 ## Lisans we kreditler
 
-Repositorydə LICENSE ni görün; npm-da dsh-context-hub kimi nəşr olunub.
+Ammarda LICENSE serediň; npm-de dsh-context-hub hökmünde çap edildi.
 
 ---
 
