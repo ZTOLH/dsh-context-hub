@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub ⁇ Context Hub
+# dsh-context-hub — Context Hub
 
-Aon plugan a tha a 'toirt dlùthadh, cuimhne agus lèirsinn còmhla ann an aon bhuidseat DSH: stàlaich aon uair, JavaScript ESM fìor-ghlan air an aoigh gun cheum togail, agus dàta air a stòradh ann an SQLite ionadail.
+Àirdhean a’ fàilte a’ fàilte a’ fàilte, a’ bheir, agus a’ fàilte gu bheir i dàin DSH; buidhe iomadh, ESM JavaScript airde gu bheir, agus a’ fàilte a’ fàilte i dàin SQLite.
 
 ## Feartan
 
-- Cuimhne: aig tionndadh / deireadh, bidh am modail gnàthach a 'toirt a-mach cuimhneachan structaraichte a bhios a' dol seachad air 5 slatan-tomhais càileachd mus tèid an sgrìobhadh gu SQLite
-- Cuimhnich: prìomh fhacal hibridean + sgòradh trigram FTS5 le leudachadh co-ionann, cuideam farsaingeachd agus crìonadh ùine, air a mheasgachadh gu roghainneil le coltas vectar; air a thoirt a-steach don ath cheum mar iomradh a-mhàin
-- Càileachd fhaighinn air ais: tha deuchainnean context_hub_probe a 'toirt seachad ìre buailteachd top-k le ceistean fèin-ghineadh; tha context_Hub_explain a' toirt seachad sgaradh sgòr gach nì
-- Riaghladh: ìre seisean/proiseact/global, clàraidh TTL, dì-chuir comas agus àite co-fharpais
-- Compaction: ath-chleachdadh dùthchasach DSH compaction; le compactor: hub e wraps geàrr-chunntas (() agus stòran geàrr-chunntais mar searchable cuimhneachan
-- Ath-bheothachadh raon fillte: a 'lorg log seisean iomlan a' toirt a-steach raointean fillte, agus a 'toirt air ais teacsa tùsail le raon seq, geàrr-chunntas no sgaoileadh ath-sheachanta
-- Fiosrachadh agus sgrùdadh: uachdar co-theacsa agus comharran iomlan, sgaoileadh co-dhèantais, stòras toraidh, comharra uisge, raointean fillte, dlùthadh o chionn ghoirid, co-dhùnadh cuimhne, clàr teachdaireachd, lùb cosgais, sguabadh às bog, slabhraidh sgrùdaidh agus às-mhalairt JSON
-- Buidseat cruaidh: tha aon stealladh ath-ghairm air a chuingealachadh aig 1200 comharra agus 4000 ms; aig àm-saoraidh chan eil dad air a stealladh agus chan eil ach cuimhneachadh ùine-saoraichte air a chlàradh
+- Bheir: i dàin a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’ fàilte, a’
+- Tàmhna: cùl a’ chlàr agus fàilte FTS5 agus cùl a’ chlàr, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’ chlàr agus fàilte, agus cùl a’
+- Bìr a’ chuid: context_hub_probe air an t-àireamh dhuibhgeuladh agus fàiltean a’ chuid; context_hub_explain b’ ann an t-àireamh a’ chuid agus an t-àireamh a’ chuid
+- Tàmhnaichte: tìr de bhith, tìr project, tìr global, archaing TTL, eviction a’ ceannan agus fàiltean a’ chuid
+- Compaction: b’ ann an t-àireamh dhuibhgeuladh DSH; gu b’ ann an t-ògair, hub a’ bheiridh summarize() agus a’ ghabhail an t-àireamh mar a’ chuid a’ chuid
+- Tàmhnaichte a’ fàiltean: a’ bheiridh an t-àireamh a’ chuid agus a’ chuid, agus a’ ghabhail an t-àireamh mar a’ chuid a’ chuid
+- Tàmhnaichte agus audit: a’ chuid a’ chuid, a’ chuid a’ chuid, bìr a’ chuid, output reserve, watermark, fàiltean a’ chuid, compaction a’ chuid, composition a’ chuid, message index, cost curve, soft delete, audit chain agus JSON export
+- Bùidh a’ chuid: a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid a’ chuid
 
 ## Tòisich luath
 
-Cuir a-steach (npm, cnap caol): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-No tro Marketplace -> Add Index -> Context Hub; tha clàran ionadail agus.tgz clàran-tasgaidh le cleachdaidhean cuideachd a 'faighinn taic.
-Ath-luchdachadh às dèidh a bhith a 'deasachadh stòr gun ath-stàladh: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Àithnean: `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z.
+Install (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Gu b’fheum an t-sùil a’ chlàr, agus iad a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr agus an t-àrd a’ chlàr ag
+Tàlaidh an t-soràid agus cuimhneachadh dhuine: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Comhaid: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`.
 
 ## Riatanasan
 
-DeepSeek Harness le taic bundle; Node.js/npm airson stàladh; tha feum air vectaran ionadail `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness le bùsail de dhèanamh; Node.js/npm i ghlèidh; fàiltean locaideach airde `cd embed && npm install --ignore-scripts`.
 
 ## Notaichean
 
-- Feumaidh `parameters` / `output.schema` ann an ctx.tools.register a bhith na sgeama JSON àbhaisteach (array `required: [...]`).
-- Tha làn sgrìobhainnean agus sònrachaidhean ri fhaighinn ann an Sìnis sìmplidh agus Beurla fo docs/ and docs/ i18n/.
+- `parameters` / `output.schema` i gceàrr a’ chlàr i ctx.tools.register bhi dàin dòcha (array `required: [...]`)
+- Tàl an t-òrùn agus an t-sùiltean airde in Gàidhlig agus Sìoladh Chineas in docs/ agus docs/i18n/.
 
 ## Cead & Crìdean
 
-Faic LICENSE anns an tasglann; foillsichte air npm mar dsh-context-hub.
+B’ ann an t-òrùn; b’ ann i npm as dsh-context-hub.
 
 ---
 

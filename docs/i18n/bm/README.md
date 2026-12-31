@@ -2,38 +2,38 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Plugin dɔ min bɛ ka ɲɛtaga, hakiliɲagami ani dɔnniya lajɛ ɲɔgɔn fɛ DSH jɛkulu kelen na: install siɲɛ kelen, ESM JavaScript saniyalen sɔrɔna a tigi la ni sen tɛ a kan, ani kunnafoniw mara yɔrɔ SQLite kɔnɔ.
+Plugin min bɛ compaction, memory ani insights fara ɲɔgɔn kan DSH bundle kelen kɔnɔ: i bɛ ESM Javascript dɔrɔn sigi senkan siɲɛ kelen ni a ma jɔli kɛ, ani ka dataw mara SQLite la.
 
 ## Fɛɛrɛw
 
-- Hakili: a daminɛ/laban, modɛli sisanlama bɛ hakili jakabɔw bɔ minɛn 5 ka kan ka tɛmɛ o kan sani u ka sɛbɛn SQLite la
-- Hakili: hybrid keyword + FTS5 trigram scoring ni synonym expansion, range weighting and time decay, optionally combined with vector similarity; injected into the next step as reference only
-- Kɔrɔtaaya: context_hub_probe bɛ ɲɛtaga hakɛ sɛgɛsɛgɛ ni ɲininkali minnu kɛra u yɛrɛ ye; context_hub _ explain bɛ pikiri kɛcogow jira
-- Mara: session/projet/global tiers, TTL archive, capacity eviction and conflict substitution
-- Compaction: a bɛ DSH compaction nataw ta tuguni; ni compactor: hub a bɛ summarize wrappiled() ani a bɛ sumariw mara i n'a fɔ ɲinini kɛlenw
-- Fanga-faralen la: a bɛ session bɛɛ lakana yɔrɔ ɲini, o ni a ye a ka faralenw fara ɲɔgɔn kan, ani a bɛ sɛbɛn ɲɛ fɔlɔw bila sira minnu na, u ka jatiminɛ kɛcogo, u ka sumaya wala u ka yɛlɛmabali jira
-- Kɛnɛya ni sɛgɛsɛgɛli: yɔrɔ ni tagamasiɲɛ bɛɛ, danfarali, bɔyɔrɔ sɔrɔ, ji dabɔ, danfaraw, a ma mɛn, hakili jakabɔ, kunnafoniw ka sɛbɛn ɲɛ, warijigin, nɔgɔya, JSON feere
-- Bajeti farati: weleli kelen kɛlen bɛ se ka kɛ 1000 ni 4000 ms ye; waati min na, foyi tɛ se ka kɛ ani weleli dɔrɔn de bɛ sɛbɛn
+- Hakili: a yɛlɛma/a laban na, sisan model bɛ hakilijagabɔ labɛnnenw bɔ minnu bɛ tɛmɛ sariyakolo 5 kan sani u ka sɛbɛn SQLite la
+- Hakili: daɲɛ dorokolen + FTS5 trigram scoring ni kɔrɔɲɔgɔnma yiriwali, yɔrɔ lahalaya ani waati tiɲɛni, ka fara ɲɔgɔn kan ni vectoriel bɔlenya ye; a bɛ don ɲɛ nata la i n'a fɔ tali dɔrɔn
+- Jiginni cogoya: context_hub_probe bɛ sɛgɛsɛgɛli kɛ top-k sɔrɔ hakɛ ni ɲininkaliw ye minnu dilanna u yɛrɛ ma; context_hub _explain bɛ fɛn o fɛn jatew di
+- Sigiyɔrɔko: kalan/baara/dugukolo kan, TTL sɛbɛn marali, selifɛn tiɲɛni ani bɛnbaliya
+- Compaction: bɛ ka DSH compaction kɛ; ni compactor: hub a bɛ sumariw kɛ ani ka u mara i n'a fɔ hakilijiginw
+- Folded-range restoration: bɛ ɲinini kɛ session log bɛɛ la hali ni ranges folded, ani ka original text sɔrɔ seq range, summary walima reversible unfold
+- Kalanw ani sɛgɛsɛgɛli: ɲɛda kɛnɛ ni ɲɔgon hakɛ, labɛncogo jɛlenya, bɔli maraka, ji tagamaseere, yɔrɔlajɛlenw, kɔrɔlen jali, hakilila labɛnni, kunnafoni sɛbɛnni, wariko kurulen, fiɲɛ nɔgɔman, sɛgɛsɛgɛli siratigɛ ani JSON ka bɔ
+- Baara gɛlɛnw: jateminɛ kelen bɛ kɛ ni 1200 ye ani 4000 ms; waati min na, foyi tɛ donni kɛ ani jateminɛ-waati dɔrɔn de bɛ mara
 
 ## Aw bɛ aw ka baara daminɛ joona
 
-Fɛɛrɛ min bɛ sɔrɔ yɔrɔ bɛɛ:
-Wala Marketplace -> Add Index -> Context Hub; sigida sɛbɛn ɲɛw ni.tgz sɛbɛnw ni laadaliw fana bɛ dɛmɛ don.
-Ka segin ka taa yɔrɔ wɛrɛ la, o tɛ se ka yɛlɛma: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Fanga: `/context-hub compact`, `/context-hub status`, ZTF2Z, ZT3Z.
+Sigiyɔrɔ (npm, jɛkulu fitini): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Wala Marketplace -> Add Index -> Context Hub; sigida directoryw ani.tgz archive ni dependencyw fana bɛ dɛmɛ.
+Reload after editing source without reinstalling: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)` (Kɛnɛbɔyɔrɔ)
+Kumandaw: `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z.
 
 ## Kanw ni kanw
 
-DeepSeek Harness ni bundle support; Node.js/npm ka sigi yɔrɔ la; sigida kɔnɔ fɛtiriw mako bɛ `cd embed && npm install --ignore-scripts` la.
+DeepSeek Harness ni jɛkulu dɛmɛ; Node.js/npm sigili kama; yɔrɔ ɲatilenw mako bɛ `cd embed && npm install --ignore-scripts` la.
 
 ## Fɛɛrɛ min bɛ fɔ
 
-- `parameters` / `output.schema` ctx.tools.register kɔnɔ, o ka kan ka kɛ JSON schema standard ye (zTP2Z jatikalan).
-- Sɛbɛn ɲɛci ni fɔcogo dafalen bɛ sɔrɔ sinsin kɛnɛyalen ani anglɛkan na dokisiw/ ani dokisiw /i18n/.
+- `parameters` / `output.schema` ctx.tools.register kan ka kè JSON schéma normalisé yé (array `required: [...]`).
+- Kunnafoni dafalen ani a ɲɛfɔli bɛ sɔrɔ Sinsinkan ni angilɛkan na docs/ ani docs/ i18n/ kɔrɔ.
 
 ## Lisiɛnsi ni juruw
 
-A filɛ LICENSE kɔnɔ; a dafara npm kan i ko dsh-context-hub.
+A filɛ LICENSE kɔnɔ; a sɛbɛnna npm kan inafo dsh-context-hub.
 
 ---
 

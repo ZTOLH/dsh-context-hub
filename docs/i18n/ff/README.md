@@ -2,38 +2,38 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Gooto plugin je ɗon haɓɓii ɓesngu, memory e hakkilantaaku nder go'o DSH: rakki go'o, ESM JavaScript purugo dow host bee walaa laawol maɓɓa, e data ɗo ɗum jaabirta nder SQLite.
+Plugin go'o je ɗon wadda jamɗol, koftol be andal hauti nder DSH bundel gootum: nastinugo nde woore, ESM JavaScript laaɓuɗum dow jaɓɓoowo je wala babal nyiɓaaki, be matinolji je ɗon ɗo ɓesda ha SQLite je gal.
 
 ## Feddeeji
 
-- Memory: to turn/end, model jooni ɗon ƴetti memoryji je ɗon ɓadi 5 criteriya njannguki ngam ɓe mbinndira to SQLite
-- Woni dow: keyword hybrid + FTS5 trigram scoreing be synonym expansion, scope weighting e time decay, optionally combined with vector similarity; injected into the next step as reference only
-- Ɓaɗde jaɓɓude: context_hub_probe teski kiita ɓurɗo-k bee ƴamɗe ɗe maaki; context_hub _ explain hokkata ko faati e dow daliila
-- Goomu: session/project/global tiers, TTL archiving, capacity eviction and conflict substitution
-- Compaction: huutoroo compaction DSH asli; e compactor: hub o wurtina summarize() nden o jaɓɓortoo summarises bana seeki ngam habaru
-- Fuligo-ngol fuɗɗam: ɗaɓɓitaama nder goomu seediya fuu hawti e fuɗɗam fuɗɗam, nden o warta defte asli e fuɗɗamu, summarize malla reversible unfold
-- Hakkilantaaki e jaaynde: ko'e dowla e jeyaaɗe fuu, jaaynde jeyaade, jawdi jeyaade e jeyaade jiyaaje, watermark, jeyaade jeyaade be jeyaade bee jeyaadeji, ɓesngu jeyaade nder memory, indeese habaru, cost curve, soft delete, audit chain e json export
-- Fedde ceede: koɗol go'o nder ɓoyma haɓɓugo ɗum je ɗon haɓɓii 1200 token e 4000 ms; to timeout walaa ko ɓe haɓɓoo, be tan recall-timeout ɗon haɓɓito
+- Memory: ha turn/end, model je jonta ɗon wurtina memoriesji je mari dabareji 5 hiddeko ɗum winnda nder SQLite
+- Yejjitugo: kalimawol maɓɓoore hybrid + FTS5 tigram scoring be ɓesdugo synonym, darnugo babal e nyaɗugo wakkati, je ɗum footi hawta bee nanndal vector; ha nder dabareji feere bana sappinol tan
+- Ɗaɗol ɗaɓɓitugo: context_hub_probe foondi top-k hit rate be ƴamɗe je ɓe waɗata hoore maɓɓe; context_hub _explain ɗon hokka darnuki limtol ngam kala kuje
+- Governance: session/project/global tiers, TTL archiving, capacity eviction and conflict supersede
+- Compaction: ɗon huwida be compaction DSH; be compactor: hub it wraps summarize (en) e store summaries bana memories je footi ɗaɓɓita
+- Wurtinol dabareji je ɓooyma: ɗon ɗaɓɓita defte hauti be dabareji ɓooymaaje, nden e moftina ɗerewol asli be dabareeji ɓooymanɗe, ko laarata ko bo ɗum wurtinta
+- Njamndi e jaangirde: dabareji je ɗon nder babal be jaangirde fuu, feccol jaangirde, resorde ko wurtata, fijirde ndiyam, wakkereji je ɓoornaama, jaangirde kesum, jaangire hautiinde, inde message, curve cost, soft delete, jaangirdu jaangirde be JSON export
+- Hard budget: go'o je memmugo je ɗon maɓɓa ha 1200 tokens be 4000 ms; to wakkati timmi wala ko ɗon maɓda be limta tan remmugo-wakkati timmi
 
 ## Fedde fuɗɗam
 
-Installation (npm, dun dun bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Koo to Marketplace -> Add Index -> Context Hub; ko'e directories e.tgz arhives bee dependences maa ɗon wallita.
-Fuuɗugo caggal nde foondirde fuɗɗoode ɓaawo reinstalling: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Ko'e umrooje: `/context-hub compact`, `/context-hub status`, ZTF2Z, ZFT3Z.
+Wurtinugo (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Koo gal Marketplace -> Add Index -> Context Hub; directoryji ha wakkere be.tgz archives je mari ko ɗo mari.
+Reload ɓaawo waylugo source bila reinstalling: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Ummaatooje: `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z.
 
 ## Kootol
 
-DeepSeek Harness be support bundle; Node.js/npm ngam rakki; vectorji nokkuure ɗon yiɗi `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness be wallugo bundle; Node.js/npm ngam nastol; vectorji wakkere yiɗi `cd embed && npm install --ignore-scripts`.
 
 ## Nootaaji
 
-- `parameters` / `output.schema` nder ctx.tools.register fotaaki JSON Schema (array `required: [...]`).
-- Fuu defte e haalaji ɗon haandi nder ɗemngal Chinese e English nder docs/ e docs/i18n/.
+- `parameters` / `output.schema` ha nder ctx.tools.register doole laato JSON Schema (array `required: [...]`).
+- Binndiji be tinndolji je ɗon nder Chinese e English ha docs/ be docs/ i18n/.
 
 ## License & Credits
 
-Ndaa LICENSE nder deftere; wurtinaama e npm bana dsh-context-hub.
+Yi'e LICENSE ha repository; wurtinaa ha npm bana dsh-context-hub.
 
 ---
 

@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub — Kontekst Hub
+#  ⁇ Context Hub
 
-Wan plugin di e tyari kompresi, memre nanga insight kon makandra na ini wan tu DSH bundel: installi wan leisi, pure ESM JavaScript na a host noso server èn no abi build stappi.
+ ⁇ ️ ⁇ ️ ⁇ One plugin that brings compaction, memory and insights together in a single DSH bundle: install once, pure ESM JavaScript on the host with no build step, and data stored in local SQLite. ⁇ ️ ⁇ 
 
 ## Feiti
 
-- Memre: na a ten/enki, a deige model e teki strukture memori di pasa 5 krintiri fu bun-ati fosi den skrifi na ini SQLite
-- Recall: hybrid keyword + FTS5 trigram scoring with synonym expansion, scope weighting and time decay, optionally combined with vector similarity; injected into the next step as reference only
-- Rekursie-kwalitet: context_hub_probe e teki a top-k trefi-rati nanga self-generated queries; context_Hub_Explain gi deki-ati fu den item
-- Governance: session/project/global tiers, TTL archiveing, capacity eviction and conflict supersede
-- Kompakti: e gebroiki native DSH-kompresi; nanga komprimisi: a hub wrap summarize() èn e lasti sumari leki wan memre di kan hori
-- Resa fu a folde-area: e suku na ini den heri sesi-logboki, srefi den folde area, èn e sori a original teks baka nanga seq range, summary noso reversible unfold
-- Insights and audit: context surface and total tokens, composition breakdown, output reserve, watermark, folded ranges, recent compaction, memory composition, message index, cost curve, soft delete, audit chain and JSON export
-- Hard budget: wan tra recall injection de na 1200 tokens and 4000 ms; te a timeout e kon, dan nowan sani ben o de injected èn nomo a call-timeout ben o log
+-  ⁇ Memory: at turn/end, the current model extracts structured memories that pass 5 quality criteria before being written to SQLite
+-  ⁇ Recall: hybrid keyword + FTS5 trigram scoring with synonym expansion, scope weighting and time decay, optionally combined with vector similarity; injected into the next step as reference only
+-  ⁇ Retrieval quality: context_hub_probe tests top-k hit rate with self-generated queries; context_Hub_explain gives per-item score breakdowns
+-  ⁇ Governance: session/project/global tiers, TTL archiving, capacity eviction and conflict supersede
+-  ⁇ Compaction: reuses native DSH compaction; with compactor: hub it wraps summarize ( ⁇ ) and stores summaries as searchable memories
+-  ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ 🏼 ⁇ ️ ⁇ ♀️ ⁇ ♂️ ⁇ 🏼
+-  ⁇ ️ Insights and audit: context surface and total tokens, composition breakdown, output reserve, watermark, folded ranges, recent compaction, memory composition, message index, cost curve, soft delete, audit chain and JSON export
+-  ⁇ Hard budget: a single recall injection is capped at 1200 tokens and 4000 ms; on timeout nothing is injected and only recall-timeout is logged
 
 ## Start
 
-Installeer (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Efu yu wani, dan yu kan teki a waktiman-menu fu di den e sori yu fa fu meki wan wachtwoord.
-Reload after editing source without reinstalling: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Den legre-oso fu a kontren de: Z1, Z2, Z3.
+ ⁇ ⁇ ⁇ N/m2
+ ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ 
+ ⁇ ⁇ ⁇: ⁇ 
+ ⁇ `/context-hub compact`, `/context-hub status`, ZMP2Z, ZPP3Z.
 
 ## Reki
 
-DeepSeek Harness nanga bundel-suppoisi; Node.js/npm fu a instalashon; lokale vektoren abi fanowdu `cd embed && npm install --ignore-scripts`.
+ ⁇ DeepSeek Harness with bundle support; Node.js/npm for installation; local vectors require `cd embed && npm install --ignore-scripts`.
 
 ## Noti
 
-- `parameters` / `output.schema` in ctx.tools.register musu de wan JSON Schema (array `required: [...]`).
-- Fu ala den dokumeni nanga spesrutu sani de na ini Simpler Chinees en Ingrisi leki docs/ and docs /i18n/.
+-  ⁇ `parameters` / `output.schema` in ctx.tools.register must be standard JSON Schema (array `required: [...]`).
+-  ⁇ The full documentation and specifications are available in Simplified Chinese and English under docs/ and docs/ i18n/.
 
 ## Lisensi & Credits
 
-Si LICENSE na ini a repository; skrifi na npm leki dsh-context-hub.
+ ⁇ See LICENSE in the repository; published on npm as dsh-context-hub.
 
 ---
 
