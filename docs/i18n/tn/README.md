@@ -2,38 +2,38 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Plugin e le nngwe e e kopanyang go kgokaganyetsa, go gakologelwa le go tlhaloganya dilo mmogo mo sephuthelwaneng se le sengwe sa DSH: tsenya gangwe fela, go dirisa ESM JavaScript ka phepa mo mogaleng o o sa direng sepe, le tshedimosetso e e bolokilweng mo SQLite ya lefelo.
+Plugin e le nngwe e e tlisang kgokaganyo, segopodiso le temogo mmogo mo DSH bundle e le nngwe: tsenya gangwe fela, ESM JavaScript e e itshekileng mo mothong yo o e tsayang mme go sena kgato ya go e aga, le data e e bolokilweng mo SQLite ya selegae.
 
 ## Dikarolo
 
-- Mogopolo: Kwa bofelong jwa modelo o o mo nakong, o ntsha megopolo e e rulagantsweng e e fetang ditekanyetso tse 5 tsa boleng pele ga e kwalwa go ya kwa SQLite
-- Gakologelwa: lefoko la konokono la hybrid + FTS5 trigram scoring le tshwaetso ya go atolosa, kgetsego ya bogolo jwa bokao le go senyega ga nako, fa e le gore go ka dirwa jalo le go tshwana ga vector; tsentse mo kgatong e e latelang jaaka referense fela
-- Boleng jwa go bona: context_hub_probe e leka gore go dirwe eng ka dipotso tse di itiretsweng; context_hub _ explain e naya dipalo tsa ntlha nngwe le nngwe
-- Puso: dipokano/ditiro/dikgaolo tsa lefatshe, go boloka TTL, go ntshiwa ga bokgoni le go emisediwa ga dikgotlhang
-- Compaction: e dirisa DSH compaction ya tlholego; ka compactor: hub e phutha summary() mme e boloka dikakantsho jaaka souvenir tse di ka batlisisiwang
-- Go busetsa dilo kwa morago: go senka log ya thulaganyo yotlhe go akaretsa le mafelo a a bofitlha, mme go busetsa mafoko a ntlhantlha ka go latelana ga mafelo, kakaretso kgotsa go phutholola dilo ka tsela e e sa fetogeng
-- Go bona le go tlhatlhoba: bogodimo jwa seemo le palo ya matshwao, go kgaoganngwa ga dikwalo, poloko ya dipholo, letshwao la metsi, mefuta e e boletsweng, go kgomaretsa bosheng jaana, go tlhamiwa ga memori, index ya molaetsa, sekgoreletsi sa ditshenyegelo, go phimolwa ka bonolo, ketane ya tlhatlhobo le go romelwa ga JSON
-- Tekanyetso e e thata: go tsenngwa ga letshwao la go golola le le lengwe fela go lekanyeditswe mo go 1200 tokens le 4000 ms; ka nako ya go khutla ga tshupo ga go dirisiwe sepe mme go kwalwa fela nako ya go golola
+- Memori: ka go fetola / bofelo, ya jaanong ya sekao extracts ageletsweng dikgakologelo tse di fetang 5 boleng ditlhoko pele ga e ntse e ngotsweng go SQLite
+- Gakologelwa: lefoko la konokono le le kopaneng + FTS5 trigram scoring ka go atolosa se se tshwanang, bokete jwa pharologano le go nyelela ga nako, fa go tlhokega e kopanngwa le go tshwana ga vector; e tsenngwa mo kgatong e e latelang jaaka tshupiso fela
+- Boleng jwa go batla: context_hub_probe e leka top-k hit rate ka dipotsiso tse di itiretsweng; context_hub _explain e naya dipharologano tsa maduo a ntlha nngwe le nngwe
+- Tsamaiso: mananeo/diporojeke/maemo a lefatshe ka bophara, go bolokiwa ga diakhaefe tsa TTL, go ntshiwa ga bokgoni le go emisediwa ga dikgotlhang
+- Compaction: reuses native DSH compaction; ka compactor: hub e phuthela summary (() mme e boloka dikakgelo jaaka dikgakologelo tse di ka batliwang
+- Go busetsa mo maemong a a phuthetsweng: e batla log ya kopano yotlhe go akaretsa le maemo a a phutsitsweng, mme e busetsa mokwalo wa tshimologo ka seq range, summary kgotsa unfold e e ka fetolwang
+- Tshedimosetso le tshekatsheko: matshwao a bokafantle le palogotlhe, go kgaoganngwa ga popego, poloko ya tlhagiso, letshwaokemetsi, dipaka tse di phuthilweng, go pataganngwa ga bosheng, popego ya segopotso, tshupetso ya molaetsa, lekgoro la tlhotlhwa, phimola ka bonolo, ketane ya tshekatshekô le JSON
+- Tekanyetsokabo e e thata: go tsenngwa ga letshwao le le lengwe fela go lekanyeditswe go 1200 tokens le 4000 ms; ka nako ya go khutla ga go na sepe se se tsentsweng mme ke letshwao la go khutla fela le le kwadiwang
 
 ## Simolola ka Bonako
 
-Go tsenya (npm, kgolokwe e tshesane): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Kana ka Marketplace -> Add Index -> Context Hub; direkhoto tsa mo lefelong le diarchiviki tsa.tgz tse di nang le dilo tse di ikaegileng le tsone di a tshegediwa.
-Tsaya gape fa o sena go fetola motswedi wa tshedimosetso kwantle ga go e tsenya sesha: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Taolo: `/context-hub compact`, `/context-hub status`, ZTF2Z, ZT3Z.
+Tsenya (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Kgotsa ka Marketplace -> Add Index -> Context Hub; di-directory tsa selegae le.tgz archives tse di ikaegileng mo go tsone le tsona di a tshegediwa.
+Reload after editing source without reinstalling: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)` [Tlhatlhoba fa o batla go tsenya sesha]
+Ditaolo: `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z.
 
 ## Ditlhokego
 
-DeepSeek Harness e na le tshegetso ya kgokagano; Node.js/npm go tsenngwa; di-vector tsa mo lefelong di tlhoka `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness ka tshegetso ya kgogedi; Node.js/npm go tsenngwa; di-vector tsa selegae di tlhoka `cd embed && npm install --ignore-scripts`.
 
 ## Dintlha
 
-- `parameters` / `output.schema` mo ctx.tools.register e tshwanetse ya nna JSON Schema (array `required: [...]`).
-- Ditokomane tse di feletseng le ditlhaka tsa tsone di teng ka Se-China se se Tlhofofaditsweng le ka Seesemane mo go docs/ le docs/i18n/.
+- `parameters` / `output.schema` mo ctx.tools.register e tshwanetse go nna tekanyetso ya JSON Schema (setlhopha sa `required: [...]`).
+- Go na le ditlankana tse di feletseng tsa tshedimosetso le dintlha ka botlalo ka Se-China se se Tlhofofaditsweng le ka Seesemane mo go docs/ le docs/ i18n/.
 
 ## Laesense & Dikadimo
 
-Bona LENTSE mo go rekhoto; e gatisitswe ka npm jaaka dsh-context-hub.
+Bona LICENSE mo bobolokelong; e gatisitswe mo npm jaaka dsh-context-hub.
 
 ---
 

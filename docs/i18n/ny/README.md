@@ -2,38 +2,38 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Pulogalamu imodzi yomwe imabweretsa compaction, kukumbukira ndi kuzindikira pamodzi mu gulu limodzi la DSH: kukhazikitsa kamodzi, ESM JavaScript yoyera pa wolandila popanda sitepe yomanga, ndi deta yosungidwa mu SQLite yakomweko.
+Pulagi imodzi yomwe imabweretsa compaction, kukumbukira ndi kuzindikira palimodzi mu phukusi limodzi la DSH: kukhazikitsa kamodzi, ESM JavaScript yoyera pa wolandila popanda sitepe yomanga, ndi deta yosungidwa mu SQLite yakomweko.
 
 ## Zinthu Zake
 
-- Memory: pa turn/end, chitsanzo panopa kuchotsa kukumbukira structured kuti pass 5 khalidwe mfundo pamaso polembedwa SQLite
-- Kumbukirani: mawu ofunikira a hybrid + FTS5 trigram scoring ndi kutambasula kwa synonym, kulemera kwa kukula kwake ndi kuwonongeka kwa nthawi, moyenera kuphatikizidwa ndi kufanana kwa vector; kulowetsedwa mu sitepe yotsatira ngati chidziwitso chokha
-- Mtundu wa kufufuza: context_hub_probe amayesa kuchuluka kwa kukumana ndi mafunso omwe amapangidwa pawokha; context_hub _explain imapereka kuswa kwa mphambu pa chinthu chilichonse
-- Kulamulira: magawo a msonkhano/ polojekiti/magulu apadziko lonse, kusungidwa kwa TTL, kuthamangitsidwa kwa mphamvu ndi kusintha kwa mikangano
-- Compaction: amagwiritsanso ntchito native DSH compaction; ndi compactor: hub izo amazungulira mwachidule() ndipo amasunga mwachidule monga kukumbukira kufufuza
-- Kubwezeretsa kwazinthu zopindika: kumafufuza tsiku lonse la msonkhano kuphatikizapo magawo opindika, ndikubwezeretsanso zolemba zoyambirira ndi kuchuluka kwa sequence, mwachidule kapena kutsegula kopanda kusintha
-- Zambiri ndi Audit: gawo la nkhani ndi tokeni yonse, kuswa kwa kapangidwe kake, kusungidwa kwa zotuluka, watermark, magawo opindika, kupanikizana posachedwa, kapangidwe ka kukumbukira, index ya uthenga, mtengo wa ndalama, kuchotsa kosavuta, unyolo wowunikira ndi kutumiza JSON
-- Bajeti yolimba: jekeseni umodzi wokumbukira umakhala ndi malire a ma tokeni 1200 ndi 4000 ms; panthawi yopuma palibe chilichonse chomwe chimalowetsedwa ndipo nthawi yokumbukira yokha ndiyo imalembedwa
+- Memory: pa kutembenuka / mapeto, chitsanzo panopa akuchotsa kukumbukira structured kuti pochitika 5 khalidwe muyezo asanalembedwe SQLite
+- Remember: hybrid keyword + FTS5 trigram scoring with synonym expansion, scope weighting and time decay, optionally combined with vector similarity; injected into the next step as reference only
+- Kupeza khalidwe: context_hub_probe mayesero pamwamba-k bwino mlingo ndi mafunso kudzikonda kwaiye; context_hub _ kufotokoza amapereka per-mfundo mphambu breakdowns
+- Ulamuliro: gawo / polojekiti / magawo apadziko lonse lapansi, kusungidwa kwa TTL, kuthamangitsidwa kwa mphamvu ndi kusamvana
+- Compaction: reuses mbadwa DSH compaction; ndi compactor: likulu izo mapeto mwachidule (() ndipo m'masitolo mwachidule monga kukumbukira searchable
+- Folded-osiyanasiyana kubwezeretsa: amafufuza lonse gawo chipika kuphatikizapo folded ranges, ndipo abwezeretse choyambirira lemba ndi seq osiyanasiyana, mwachidule kapena reversible unfold
+- Kuzindikira ndi kuwunika: mawonekedwe am'mbali ndi ma tokeni athunthu, kupatulidwa kwa kapangidwe kake, malo otulutsira, watermark, magawo opindidwa, kusakanikirana kwaposachedwa, kapangidwe ka kukumbukira, cholozera cha uthenga, mtengo wamtengo wapatali, kuchotsa kosavuta, unyolo wowunikira komanso kutumiza kwa JSON
+- Olimba bajeti: limodzi kuitana jekeseni ndi capped pa 1200 zizindikiro ndi 4000 ms; pa nthawi yopuma kanthu ndi jekeseni ndipo kokha kuitana-nthawi yopuma amalembedwa
 
 ## Yambani Mwamsanga
 
-Kukhazikitsa (npm, gulu laling'ono): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Kapena kudzera pa Marketplace -> Add Index -> Context Hub; ma directories am'deralo ndi.tgz archives okhala ndi zodalira zimathandizidwanso.
-Kutsitsimutsa pambuyo kusintha gwero popanda kukhazikitsa: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Malangizo: `/context-hub compact`, `/context-hub status`, ZTF2Z, ZFT3Z.
+Kukhazikitsa (npm, woonda mtolo): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Kapena kudzera Marketplace -> Add Index -> Nkhani Hub; m'deralo Directories ndi.tgz yachokera ndi kudalira amathandizidwanso.
+Kutsegula pambuyo kusintha gwero popanda reinstalling: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Malamulo: `/context-hub compact`, `/context-hub status`, ZMP2Z, ZPM3Z.
 
 ## Zofunika
 
-DeepSeek Harness ndi gulu thandizo; Node.js/npm kwa unsembe; vectors m'dera amafuna `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness ndi chithandizo cha bundle; Node.js / npm kwa kukhazikitsa; malo am'deralo amafuna `cd embed && npm install --ignore-scripts`.
 
 ## Zosonyeza
 
-- `parameters` / `output.schema` mu ctx.tools.register ayenera kukhala Standard JSON Schema (mzere `required: [...]`).
-- Zolemba zonse ndi malongosoledwe ake zilipo m'Chichewa chosavuta ndiponso mu Chingelezi pansi pa madokodo/ ndi madokodo /i18n/.
+- `parameters` / `output.schema` mu ctx.tools.register iyenera kukhala Standard JSON Schema (array `required: [...]`).
+- Zolemba zonse ndi malongosoledwe akupezeka m'Chitchaina Chosavuta ndi Chingelezi pansi pa docs/ ndi docs/ i18n/.
 
 ## Chilolezo & Zopatsidwa
 
-Onani LICENSE mu repository; lofalitsidwa pa npm monga dsh-context-hub.
+Onani LICENSE m'malo osungira; lofalitsidwa pa npm monga dsh-context-hub.
 
 ---
 
