@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub ⁇ Kontestuaren hub
+# dsh-context-hub — Context Hub
 
-Plugin bat, konpaktua, memoria eta ikuspuntuak biltzen dituena DSH-ko multzo bakar batean: behin instalatu, ESM JavaScript garbia ostalaritzan eraikitzeko urratsik gabe, eta datuak SQLite tokikoan gordetzen dira.
+Batzuk, kompaktazioa, memoria eta azalpenak batu zuten DSH bundlean: instalatu bat, hostean ESM JavaScripta, ez duen konpilazioa, eta datuak lokalako SQLitean gordetzen dira.
 
 ## Berezitasunak
 
-- Memoria: txanda/amaierakoan, egungo eredua 5 kalitate irizpide gainditzen dituzten memoria egituratutakoak ateratzen ditu SQLite-ri idatzita egon aurretik
-- Gogoratu: hitza hibridoa + FTS5 trigramaren puntuazioa, hedapen sinonimarekin, esparru-pisuarekin eta denbora-desagertzearekin, aukeran bektore antzekotasunarekin konbinatuta; hurrengo urratsera erreferentzia gisa soilik injektatzen da
-- Bilaketa kalitatea: context_hub_probe-k auto sortutako galderekin gehien jotzen dituen tasak probatzen ditu; context_hub-ek azalpenak puntu bakoitzeko puntuazioaren zatituak ematen ditu
-- Gobernuak: saio/proiektuak/maila globalak, TTL-en artxibatzea, gaitasuna kentzea eta gatazkak konpontzea
-- Kompakzioa: DSH konpakzio natiboa birrabiatzen du; kompaktagailuarekin: hub-a biltzen du laburpena ((() eta laburpenak bila daitezkeen oroitzapenak bezala gordetzen ditu
-- Eremu tolesdura-berreskuratzea: saioaren eguneroko osoa bilatzen du, eremu tolesdurak barne, eta jatorrizko testua berreskuratzen du segidan, laburbilduz edo atzera egin daitekeen zabalkunde bidez
-- Informazioa eta ikuskatzea: testuinguruaren azalera eta token guztiak, konposizioaren zatitzea, irteerako erreserba, ur-markak, eremu tolesgarriak, azkeneko konpaktua, memoria osatzea, mezuen indizea, kostuen kurba, ezabatu biguna, audituko katea eta JSON esportazioa
-- Aurrekontu gogorra: atzera-aldaketa injekzio bakar bat 1200 token eta 4000 ms-ean mugazturik dago; denbora-pasa batean ez da ezer injektatzen eta atzera-aldi bakarra erregistratzen da
+- Memoria: zeharkada/erabiltzailearen amaiera, modeloa estrukturaltzat jotzen du, 5 kalitate egitura bidez, eta SQLitean idatzi daiteke.
+- Erantzun: mota hibrida, izena + FTS5 trigramen balioa, sinonimoak zehaztuta, zeharkaduraren balioa eta denbora desegitea, ekintza batzuk, vector similarityren bidez; hurrengoko pasatzean, erreferentzia bakarrik sartzen da.
+- Erabiltzailearen kualitatea: context_hub_probe zehaztutako kategoria bateko hitzeko erabilera egitea zehaztutako kategoria bateko hitzeko erabilera egitea; context_hub_explain ematen du elementu bakoitzeko balioak
+- Gobernuak: sesioa, proiektua eta globala maila, TTL arketasuna, kapacitatea kendu eta konfliktoen supersede
+- Komprimazioa: DSH komprimazioa erabili; kompaktorekin: huba, summarize() funtzioa erabili eta azalpenak bilaketa egiteko memoria batzuk sortzen ditu
+- Zerbitzuak: oinarizko loga bilatu eta zuzeneko testua itzartu, seq rangoa, azalpena edo berriztatzeko desfakturaz
+- Azalpenak eta auditua: kontzeptuaren azalpena eta total token, komposizioaren zerrenda, iragazkia, watermak, zuzeneko zeregaitzak, komprimazioa, memoria komposizioa, mesajen indizea, kostua, ezabatzeko, audit-zerbitzuak eta JSON exporta
+- Bidezko balioa: erabiltzailea 1200 token eta 4000 ms batekin zehaztuta dago; ordua iritsi bada, ez da erabiltzen eta soilik erabiltzaile-iritsi logotan dago
 
 ## Azkar hasi
 
-Instalazioa (npm, pakete mehe bat): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Edo Marketplace -> Add Index -> Context Hub bidez; tokiko galderak eta.tgz artxiboak ere babesten dira.
-Berriro kargatzea editatutakoan berriz instalatu gabe: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-`/context-hub compact`, `/context-hub status`, ZTF2Z, ZT3Z aginduak.
+Instalatu (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Oraingoan Marketplace -> Ezarri Index -> Context Hub; kokapen lokalak eta.tgz arketak dependentzia dituztenekin ere onartzen dira.
+Erabiltzailea edizioa egiten denean, ez da beharrezkoa instalatu: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Komandoak: `/context-hub compact`, `/context-hub status`, `/context-hub review`, `/context-hub forget/supersede/audit/log/export`
 
 ## Beharrezkoak
 
-DeepSeek Harness multzoaren laguntzaz; Node.js/npm instalazioetarako; tokiko vektorrek `cd embed && npm install --ignore-scripts` behar dute.
+DeepSeek Harness, bundle-ekin; Node.js/npm instalatzeko; kokapen lokalak `cd embed && npm install --ignore-scripts` behar dituzte.
 
 ## Oharrak
 
-- `parameters` / `output.schema` ctx.tools.register-eko json-eskemak (array `required: [...]`) estandarra izan behar du.
-- Dokumentazio eta espezifikazio osoa txinatar sinplifikatuetan eta ingelesez daude eskuragarri docs/ eta docs/i18n/ izenburupean.
+- `parameters` / `output.schema` ctx.tools.register batean, JSON Schema estandarra da (array `required: [...]`).
+- Denboran dokumentazioa eta espezifikazioak docs/ eta docs/i18n/ bezalakoan, sinplifikatutako sinboloa eta ingelesezkoan daude.
 
 ## Lizentzia eta kredituak
 
-Ikus LICENSE errepositarioan; npm-en argitaratua dsh-context-hub gisa.
+Lehenengo, LICENSEa ikusi; npm-ean dsh-context-hub izan du.
 
 ---
 
