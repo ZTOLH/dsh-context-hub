@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub ⁇ Context Hub
+# dsh-context-hub ⁇ Faʻamatalaga Hub
 
-O se plugin e aumaia ai le faʻapipiʻiina, manatua ma malamalamaaga i totonu o se tasi DSH bundle: faʻapipii faʻatasi, mama ESM JavaScript i luga o le talimalo e aunoa ma se laasaga fausiaina, ma faʻamaumauga teuina i SQLite lotoifale.
+O se tasi plugin e aumaia compaction, manatua ma malamalamaaga faatasi i se tasi DSH fusi: faapipii le taimi e tasi, mama ESM JavaScript i luga o le 'au e aunoa ma fausia laasaga, ma faamatalaga teuina i totonu o SQLite lotoifale.
 
 ## Vaega
 
-- Manatua: i le fesuiaiga / faaiuga, o le faataitaiga nei aveesea manatua faatulagaina e pasia 5 tulaga lelei ao lei tusia i SQLite
-- Faamanatu: hybrid keyword + FTS5 trigram scoring ma faʻaopoopoga tutusa, lautele mamafa ma taimi decay, e filifili e tuʻufaʻatasia ma vector resemblance; tui i le isi laasaga na o se faʻasino
-- Tulaga o le toe maua mai: context_hub_probe suʻega maualuga-k fua faatatau o osofaʻiga ma fesili e fausia ai oe lava; context_hub _ explain faʻaalia ai togi i le mea
-- Pulega: sauniga/galuega/tulaga i le lalolagi atoa, TTL archiving, capacity eviction and conflict substitution
-- Compaction: toe faʻaaogaina le DSH compaction natives; ma le compactor: hub e ufiufi ai le aotelega() ma teuina aotelega o manatua e mafai ona sailia
-- Toe faafoi i le va o vaega: saili le tusiga atoa sauniga e aofia ai va o vaega, ma toefuatai mai tusitusiga uluai e ala i se va o vaega mulimuli, aotelega po o reversible tatala
-- Malamalamaaga ma le suʻega: tulaga o luga ma faʻailoga atoa, vaevaeina o le tuufaatasiga, teuina o galuega faatino, watermark, fusia vaega, lata mai compaction, manatua composition, savali faasino igoa, tau curve, vaivai aveesea, suʻega filifili ma JSON auina atu i fafo
-- Faatulagaina o tupe teu: e tapulaa i le 1200 tokens ma 4000 ms se tui recall tasi; i taimi faatuai leai se mea ua tuiina ma na o le toe valaau-timeout ua faamauina
+- Manatua: i le liliu / faaiuga, o le faataitaiga i le taimi nei extracts manatua faatulaga e pasia 5 tulaga lelei i luma o le tusia i SQLite
+- Manatua: upu autu hybrid + FTS5 trigram scoring ma synonym expansion, scope weighting and time decay, e mafai ona tuufaatasi ma vector similarity; injected into the next step as reference only
+- Faʻamatalaga lelei: context_hub_probe tofotofoga pito i luga-k sao fua faatatau ma fesili na faia e le tagata lava ia; context_hub _ explain maua ai togi faʻavasega mo aitema taʻitasi
+- Pulega: sauniga/galuega faatino/laasaga o le lalolagi, teuina o faamaumauga TTL, aveeseina o le malosi ma le suia o feteenaiga
+- Compaction: reuses native DSH compaction; with compactor: hub it wraps summarize ((() ma teuina aotelega o ni manatua e mafai ona suʻesuʻeina
+- Toefuataiina-vaega gaugauina: saili le ogalaau sauniga atoa e aofia ai vaega gaugau, ma toefuatai mau uluai e seq tele, aotelega po o le unfold mafai ona suia
+- Faʻamatalaga ma suʻesuʻega: faʻasologa o le laualuga ma le aofaʻi o faʻailoga, tuʻufaʻatasia o vaega, faʻamaumauga o galuega faatino, vai faʻailogaina, vaʻaia o laina, faʻapipiʻiina talu ai nei, fatuga o manatua, faʻasino igoa o feau, tau o le tau, sologa lelei, filifili suʻetusi ma JSON auina atu i fafo
+- Hard paketi: o se tasi faamanatu tui ua capped i 1200 faailoga ma 4000 ms; i luga o le taimi e alu ai i fafo e leai se mea ua tuiina ma na manatua-taimi e alu ese ua logged
 
 ## Amata vave
 
-Faapipiiina (npm, fusi manifinifi): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Pe e ala i le Marketplace -> Faaopoopo Faasino Upu -> Context Hub; o loo lagolagoina foi faʻamaumauga i le lotoifale ma.tgz faila ma faalagolago.
-Toe utaina ina ua uma ona faasaʻoina punavai e aunoa ma le toe faatuina: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Poloaiga: `/context-hub compact`, `/context-hub status`, ZTF2Z, ZFT3Z.
+Faʻapipiʻi (npm, manifinifi fusi): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Pe ala i le Maketi -> Faʻaopopo Faasino Upu -> Context Hub; o faʻamaumauga a le lotoifale ma.tgz archives ma faʻalagolagoina e lagolagoina foi.
+Toe uta ina ua uma ona faasaʻo puna e aunoa ma le toe faapipii: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Faʻatonuga: `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z.
 
 ## Manaoga
 
-DeepSeek Harness ma le lagolago faaputuga; Node.js / npm mo le faapipiiina; vectors lotoifale manaomia `cd embed && npm install --ignore-scripts`.
+DeepSeek Harness ma le lagolago o fusi; Node.js / npm mo le faʻapipiʻiina; vectors i le lotoifale manaʻomia `cd embed && npm install --ignore-scripts`.
 
 ## Faʻamatalaga
 
-- `parameters` / `output.schema` i ctx.tools.register tatau ona Standard JSON Schema (array `required: [...]`).
-- O loo maua faamatalaga ma auiliili uma i le gagana Saina faafaigofie ma le Igilisi i lalo o le pepa aloaia/ ma le pepa aloaie/i18n/.
+- `parameters` / `output.schema` i ctx.tools.register tatau ona avea ma tulaga masani JSON Schema (array `required: [...]`).
+- O loo maua faamatalaga ma faʻamatalaga atoatoa i le gagana Saina Faigofie ma le Igilisi i lalo o le docs/ ma le docs / i18n/.
 
 ## Laisene & Faaunetupe
 
-Tagaʻi i le LISENSE i le nofoaga teu oloa; lolomiina i npm o dsh-context-hub.
+Vaʻai i le LICENSE i totonu o le fale teu oloa; lomia i luga o le npm e pei o le dsh-context-hub.
 
 ---
 

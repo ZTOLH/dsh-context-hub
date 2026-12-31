@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub — Ko e ngaahi me'a fakangatangata
+#  ⁇ Context Hub
 
-Ko e plugin taha 'oku ne faka'aonga'i ha compaction, me'angaue mo e ngaahi fakamatala kotoa pē ki he DSH: fa'u ia taimi, ESM pure JavaScript ki he tataki 'o e tafa'aki ʻe aunoa, pea ko e ngaahi tohi kuo nau mavahe mei SQLite.
+ ⁇ ️ ⁇ ️ ⁇ One plugin that brings compaction, memory and insights together in a single DSH bundle: install once, pure ESM JavaScript on the host with no build step, and data stored in local SQLite. ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 
 
 ## Faka'aonga'i
 
-- Me'a: ki he tuunga / 'aho, ko e ngaahi me'a fakangatangata kuo fokotu'u 'oku hoko mai mei he founga ni ke mavahe 5 criteria lelei ʻi mua o e tohi ki he SQLite
-- Recall: hybrid keyword + FTS5 trigram scoring with synonym expansion, scope weighting and time decay, optionally combined with vector similarity; injected into the next step as reference only
-- ʻOku fakaʻaongaʻi e ngaahi founga ke tokoni ki he 'oatu ha fakamatala lahi ange, hange ko e context_hub_probe mo e context _hub_explain.
-- Pule'anga: ngaahi tu'unga tafa'aki/fakamo'ui/global, TTL archiving, e fakahu 'o e ngaahi me'angaue mo e ongoongo supersede
-- compaction: faka'aonga'i 'a e DSH compaction native; mo e compactor: hub ko ia kuo ne fokotu'u summarize () pea ke mavahe ai ha ngaahi fakamatala lahi ange ki he me'angaue
-- Faka'aonga'i 'o e ngaahi tu'unga fakasiaki: te ke lava ʻo siofi hono fokotuʻu ʻo e taʻu kotoa pē, pea mo e ngaahi faʻahinga fakasiakinaua kuo fakamavaheʻi.
-- Insights mo e auditing: ngaahi me'angaue tafa'aki pea mo e kau ngaue kotoa pē, fakangatangata 'o e fokotu'utu'u, totongi hono mo'ua ʻo e fakamatala, māhina, tuifio lahi, compaction kuo hili ange, ko ha konga mei he me'akai, index meʻa, tau'ataina, toenga mafola, pule'anga chain mo e JSON export
-- Fakangatangata: ko ha injectable faka'aonga'i taha 'oku fa'u ki he 1200 ngaahi me'angaue mo e 4000 ms; ʻi he taimi kuo pau ke fai, ʻe lava pe ke fakasi'isi'i ia pea ko hono fakasiʻisi'iga-timeout pē te ne fokotu'u
+-  ⁇ Memory: at turn/end, the current model extracts structured memories that pass 5 quality criteria before being written to SQLite
+-  ⁇ ⁇ ⁇: ⁇ ♀ ⁇ ♂ ⁇ ‬ ⁇ ⁇ 
+-  ⁇ ⁇ ⁇: ⁇ ♀ ⁇ ♂ ⁇ ‬
+-  ⁇ Governance: session/project/global tiers, TTL archiving, capacity eviction and conflict supersede
+-  ⁇ Compaction: reuses native DSH compaction; with compactor: hub it wraps summarize ( ⁇ ) and stores summaries as searchable memories
+-  ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ 🏼 ⁇ 🏼 ⁇ 🏻 ⁇ 🏻 ⁇ ♀️ ⁇ 🏼 ⁇ ♂️ ⁇ 🏼 ⁇ 🏼 ⁇ ♀️
+-  ⁇ ️ Insights and audit: context surface and total tokens, composition breakdown, output reserve, watermark, folded ranges, recent compaction, memory composition, message index, cost curve, soft delete, audit chain and JSON export
+-  ⁇ Hard budget: a single recall injection is capped at 1200 tokens and 4000 ms; on timeout nothing is injected and only recall-timeout is logged
 
 ## Fakahingoa ʻo e Faʻahinga
 
-Faka'aonga'i (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Pea mo e ngaahi me'a 'oku faka'aonga'i ai ha.tgz, ʻo fakatatau ki he founga ngaue ko ia.
-Faka'aonga'i 'o e ngaahi me'a fakangatangata ʻoku ke lavaʻaki:
-Ngaahi fekau: `/context-hub compact`, `/context-hub status`,`/context-hub review`,
+ ⁇ ⁇ ⁇ ( ⁇ ) ⁇ √ ( ⁇ )
+ ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ 🇪 ⁇ 🇪 ⁇ 🏼 ⁇ 🇪 ⁇ ⁇ 🇪 ⁇ 
+ ⁇ ⁇ ⁇: ⁇ ♂
+ ⁇ ⁇ ⁇ `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z
 
 ## Requirements
 
-DeepSeek Harness mo e tokoni ki he ngaahi meʻangaue; Node.js / npm ke fokotu'u; fakangatangata fonua 'oku fiema'u `cd embed && npm install --ignore-scripts`.
+ ⁇ DeepSeek Harness with bundle support; Node.js/npm for installation; local vectors require `cd embed && npm install --ignore-scripts`.
 
 ## Fakahinohino
 
-- `parameters` / `output.schema` ki ctx.tools.register tatau ai pe ko e JSON Schema faka-Standard (array `required: [...]`).
-- Ko e ngaahi fakamatala mo e ngaahi fokotu'utu'u kotoa pe kuo nau ma'u 'i he Simplified Chinese pea mo e English ki lalo docs/ mo docs / i18n/.
+-  ⁇ `parameters` / `output.schema` in ctx.tools.register must be standard JSON Schema (array `required: [...]`).
+-  ⁇ ⁇ ⁇ 
 
 ## Laiseni mo e ngaahi totongi
 
-Kainga LICENSE ki he ngaahi me'angaue; fakasi'isi'i 'i npm ko e dsh-context-hub.
+ ⁇ See LICENSE in the repository; published on npm as dsh-context-hub.
 
 ---
 
