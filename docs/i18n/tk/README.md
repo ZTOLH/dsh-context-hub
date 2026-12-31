@@ -1,39 +1,39 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# dsh-context-hub ⁇ Kontexti Hub
+# dsh-context-hub ⁇ Context Hub
 
-Bir plugin kompaktlyk, ýatlatma we düşünjeleri bir DSH paketinde birleşdirýär: bir gezek gurulmak, öý eýesine bina stepsiz arassa ESM JavaScript we ýerli SQLite-de saklanan maglumatlar.
+Birden bir DSH paketinde birleşdirmek, ýatda saklamak we düşünjeleri getirýän bir plugin: bir gezek sazlaň, gurluşyk ädimleri ýok we ýerli SQLite-de saklanýan maglumatlar bilen öýünde saf ESM JavaScript.
 
 ## Öňki aýratynlyklar
 
-- Ýady: burunda / soňunda, häzirki model SQLite ýazylmazdan öň 5 sany hasyl kriteriýesini geçen gurluşykly ýadamylar çykaryp alýar
-- Ýadyňyzdamy: hibrid açar söz + FTS5 trigramlary, synonim uzalmagy, älem-deňsilik we wagtly-dazalanmagy bilen deňeşdirilýän, mümkin boldugyndan vektor meňzeşligi bilen birleşdirilen; diňe bir görkezme hökmünde indiki ädimde seret
-- Çykyş kalitesi: context_hub_probe özbaşdak döredilen sorawlar bilen üst-k barlama derejesini synlaýar; context_hub _ explain her bir element üçin skorlary bölýär
-- Ýolbaşçylyk: sessiýa/projek/global derejeler, TTL arhiwlenmegi, kapasityň kowulmagy we çatışmalaryň ýitirilmegi
-- Compaction: DSH kompaktasyny gaýta ulanýar; kompakty bilen: hub ony guýýar gysgaça ((() we gysgaçalary gözleýän ýatlamalar ýaly saklaýar
-- Gümüşlenilen aralygyň gaýtarylmagy: gümşüli sessiýa günotaryny, şol sanda ýapyşlan aralyklary barlap, esasy metni serişde aralyk, gysgaça ýa-da gaýd edilýän açylmak bilen gaýtarýar
-- Öwrenme we seret: kontekst ýüzi we jem tokenleri, düzüm bölegi, çykyş rezervleri, suw mertibi, ýapylýan aralyklar, soňky kompaktlyk, ýatlama kompozytsiýasy, habar indeksiniň, baha kömegi, ýönekeý silmek, seretme zähmetini we JSON esbaplaryny eksport etmek
-- Gaty budjet: bir ýatyrma süpüri 1200 token we 4000 ms bilen bagly; wagtdan soň hiç zat süpürilmeýär we diňe ýatyrma süresi ýazylýar
+- Ýatlama: aýrylyşda/soñunda, häzirki nusga SQLite ýazylmazdan öň 5 sany siňis mejlisi geçýän guramaçylykly ýadylary çykarýar
+- Ýatlatma: hybridi açar sözi + FTS5 üçlem netijesini synonim giňişleýin, meýdança möhümligi we wagt kemçiligi bilen, mümkin bolsa vektor meňzeşligi bilen birleşdirilen; indiki ädimde diňe referans hökmünde girizilýär
+- Gaýd edilme siňiri: context_hub_probe testleri top-k hiti derejesi öz-özünden döredilen sorawlar bilen; context_hub _explain her bir madda üçin ballary bölekleýär
+- Hökümdarlyk: sessiýa/proýekt/global dereje, TTL arhiwlenmesi, ýeterlik serişdäniň boşadylmagy we dawanyň deregine
+- Kiçirmeklik: ýerli DSH kiçirmekligi gaýdalanýar; Kiçirgiçi bilen: köpräk gysgalamagy üýşürýär we gysgalamalary agtarylýan ýadylar hökmünde saklaýar
+- Katlanan meýdança dikeltme: Katlanýan meýdançalary hem girdirmek bilen doly oturyşlyk ýazgysyny agtarýar we orjinal metini yzygiderli meýdança, jemleýji ýa-da yzly-yzyna açylýan görnüşi boýunça dikeldirýär
+- Görkezmeler we barlag: kontekstli ýüz we umumy jetonlar, kompozitsiýa bölegi, çykyş rezerwi, suw belgisi, egri meýdançalar, soňky kompaktlaşmak, ýatyk kompozisiýasy, habar indeksi, bahaly egrilik, ýuwaşlyk bilen aýyrmak, barlag zynjyry we JSON eksporti
+- Gaty byudjet: bir recall injection 1200 tokens we 4000 ms bilen çäklendirilýär; wagtdan geçmekde hiç zat injeksiýa edilmeýär we diňe ýada salynýan wagtdan geçilmegi niýetlenýär
 
 ## Tizden başlamak
 
-Installaç (npm, ýüklü paket): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Ýa-da Marketplace -> Add Index -> Context Hub arkaly; ýerli direktoriýeler we.tgz arhiwleri hem baglanyşyklylyklar bilen goldalýar.
-Edit edeninden soň gaýd et: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Buýruklar: `/context-hub compact`, `/context-hub status`, ZTF2Z, `/context-hub forget/supersede/audit/log/export`.
+Oýnaşdyr (npm, slim bundle): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
+Ýa-da Marketplace -> Add Index -> Context Hub arkaly; lokal direktoriýalar we.tgz arşiwleri hem gollanýar.
+&amp; quot; % s &amp;quot; faýly açylyp başarmady.
+Buýruklar: `/context-hub compact`, `/context-hub status`, ZMP2Z, ZPP3Z.
 
 ## Çykgytlar
 
-DeepSeek Harness bilen bagly goldaw; Node.js/npm quraşdyrmak üçin; ýerli vektorlar `cd embed && npm install --ignore-scripts` talap edýär.
+DeepSeek Harness paket bilen goldaýar; Node.js/npm gurulmak üçin; ýerli wektorlary `cd embed && npm install --ignore-scripts` talap edýär.
 
 ## Ýapyklamalar
 
-- ctx.tools.registerde `parameters` / `output.schema` standart JSON Şkemasy (`required: [...]` serik) bolmaly.
-- Täze maglumat we täzedenlik sadalatly çin we iňlis dilinde doks/ we doks/i18n/ diýen bölümde bar.
+- `parameters` / `output.schema` in ctx.tools.register must be standard JSON Schema (array `required: [...]`).
+- Dokumantasiýa we aýratynlyklar doly görnüşi bilen sadalaşdyrylan hytaý we iňlis dilinde docs/ we docs/ i18n/ astynda elýeterli.
 
 ## Lisans we kreditler
 
-Npm-de dsh-konteks-hub hökmünde çap edilen depgoriýadaky LISENSÝA serediň.
+Gör LICENSE; npm-de dsh-context-hub hökmünde çap edildi.
 
 ---
 
