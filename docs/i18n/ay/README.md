@@ -2,38 +2,38 @@
 
 # dsh-context-hub ⁇ Context Hub
 
-Mä plugin ukax compactación, memoria ukat amuyt'awinak mayacht'i mä sapa DSH paquete ukaru: mä kutiw instalatäni, ESM JavaScript purak host ukan jan luräwimpi, ukatx datos almacenados en SQLite local.
+Mä plugin ukax compactación, memoria ukatx amuyt'awinak mayacht'i mä paquete DSH ukaru: mä kutiw instalatäni, JavaScript ESM purak host ukan jan luräwimpi, ukatx datos almacenados en SQLite local.
 
 ## Características
 
-- Amtaña: turn/end uksanxa, jichha modelox amtanak apst'i, ukax 5 criterios de calidad ukanak apt'i SQLite ukar qillqantayañkama
-- Amuyasiñataki: Keyword híbrido + FTS5 trigrama puntuación expansión sinónima, peso del alcance y desintegración temporal, opcionalmente combinada con similitud vectorial; akax mä referencia ukjamakiw qhipa t'aqa tuqirux apkatata
-- Qhiptayaña: contex_hub_probe yant'awinaka top-k hit tasa auto generación de consultas ukampi; context_hub_explain uñachayirixa sapa item puntuaciones ukanak churi
-- Gobierno: sesion/proyecto/niveles globales, TTL archivado, desalojo de capacidad ukat jan walt'awinakat arxataña
-- Compactación: reutiliza la compactación nativa de DSH; con compactador: hub sumariza (suma) y almacena resúmenes como memorias buscadas
-- Jisk'achat wakichäwi: taqpacha wakichäw qillqatanak uñakipi, ukjamaraki jisk'achata wakichäwinaka, ukatx nayrïr qillqaw kutkatayasi, juk'achat uñakipäwi jan ukax maysar kutt'ayat uñakipäwirjama
-- Uñt'awinaka ukat uñakipawinaka: superficies de contexto ukat tokenes totales, desglose de composición, reserva de salida, marca de agua, rangos plegados, compactación reciente, composición de memoria, índice de mensajes, curva de costos, borrado suave, cadena de auditoría ukat JSON export
-- Jark'a qullqi: mä sapa mayt'äwix 1200 fichas ukat 4000 ms ukch'apxiwa; pachanakatx janiw kunas mayt'atäkiti, ukatx pachanakakiw mayt'asixa.
+- Amtaña: tukuyawi/ tukusiwinxa, jichha modelox amtanak apsuwimpiwa, ukax 5 aski amtawinak phuqhi SQLite ukaru qillqañat nayrjaxa
+- Amuyasiñataki: Keyword híbrido + FTS5 trigram puntuación expansión sinónima, peso de alcance y tiempo de desintegración, opcionalmente combinado con similitud vectorial; ukjamasti akax mä referencia ukjamakiw qhipïr pasaruxa
+- Qhipürutxa, akax mä aski wakichäwiwa: may maya chiqanak uñakipañataki.
+- Gobierno: sesion/proyecto/niveles globales, TTL archivado, desalojo de capacidad ukatx conflicto ukanaka
+- Compactación: reutiliza nativa compactación DSH; con compactador: hub sumariza (sumazamiento) y almacena resúmenes como memorias de búsqueda
+- Qhiptaña: qillqata uñakipawi, qhiptaña qillqawinaka uñakipawina.
+- Uñt'awinaka ukat uñakipawinaka: uñakipañanaka, uñakipañanakata, uñakipawi t'aqanuqaña, mistuñ wakichäwi, uma chimpu, p'akintat ayllunaka, jichhapach ch'ullqhichaña, amtatayäwi, yatiyäwi index, qhawqha qullqisa, k'achachaña, uñakipaña ukat JSON apsuña
+- Jakañ yänaka: maya mayt'asiwixa 1200 token ukat 4000 ms ukhawja; pachax tukuski ukhax janiw kunas mayt'asiti, ukatx pachanakakiw amtasiski
 
 ## Inicio Rápido
 
-Wakichata (npm, jisk'a chani): `plugin_manager install_bundle(target="dsh-context-hub@1.8.1")`
-Jan ukax Marketplace -> Add Index -> Context Hub; directorios locales ukatx archivos.tgz ukanakamp dependencias ukanakax yanapt'atarakiwa.
-Jisk'a chimpur wakichata: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
-Amtawinaka: `/context-hub compact`, `/context-hub status`, ZMP2Z, ZPP3Z.
+Qhipürut uksarux, akax mä suma uñjatäñ muni.
+Jan ukax Marketplace -> Add Index -> Context Hub; directorios locales ukat archivos.tgz ukanakamp dependencias ukanakar yanapt'atarakiwa.
+Jani wakichata wakichäwi qhipatxa wasitat jist'araña: `plugin_manager set_plugin(target="include:dsh-context-hub", enabled=true)`
+Ukax `/context-hub compact`, `/context-hub status`, ZPT2Z, ZTT3Z.
 
 ## Requerimientos
 
-DeepSeek Harness ukamp yanapt'äwimpi; Node.js/npm instalación ukataki; vectores locales ukanakax `cd embed && npm install --ignore-scripts` uka mayiña.
+DeepSeek Harness ukamp yanapt'äwimp chinthapit; Node.js/npm wakichata instalación; vectores locales `cd embed && npm install --ignore-scripts` wakisiri.
 
 ## Nota
 
-- Ctx.tools.register ukan `parameters` / `output.schema` ukax JSON Schema estándar ukjamäñapawa (array `required: [...]`).
-- Taqpach documentonakampi, especificaciones ukanakampix chino simplificado ukat inglés arunakanw utji: docs/ ukat docs/ i18n/.
+- `parameters` / `output.schema` ukanx ctx.tools.register ukax JSON Schema estándar ukjamäñapawa (array `required: [...]`).
+- Taqi documentonakampi, especificaciones ukanakampix chino simplificado ukat inglés arunakanw utji: docs/ ukat docs/ i18n/.
 
 ## Licencia & Créditos
 
-Uñt'ama LICENCIA ukanxa; npm uksan uñt'ayata dsh-context-hub.
+Uñt'ama LICENCIA ukanxa; npm ukan uñt'ayata dsh-context-hub.
 
 ---
 
